@@ -18,10 +18,10 @@ real costs, real mistakes.
 | Item | Decision |
 |---|---|
 | URL | `https://newjourney.mynewwish.com` |
-| Repo | `MyNewWish/newjourney`, public. The default branch is **`master`**. |
+| Repo | `MyNewWish/newjourney`, the default branch is **`main`**. **Private for now**, to be made public before launch, after the level text is edited. |
 | Production | **Cloudflare Pages**, using Git integration with **`release`** as the production branch. Builds for other branches are turned off. It is served at `newjourney.mynewwish.com`. |
-| Promote | A manual GitHub Actions workflow, **"Promote to release"** (`workflow_dispatch`), fast-forwards `release` to `master`, and Cloudflare then deploys. No Cloudflare token is stored anywhere. `release` always equals what is live. |
-| Live preview | **GitHub Pages**, built by GitHub Actions from `master` on every push, **every 6 hours** (cron), and on manual dispatch. It is served at `mynewwish.github.io/newjourney/`. |
+| Promote | A manual GitHub Actions workflow, **"Promote to release"** (`workflow_dispatch`), fast-forwards `release` to `main`, and Cloudflare then deploys. No Cloudflare token is stored anywhere. `release` always equals what is live. |
+| Live preview | **GitHub Pages**, built by GitHub Actions from `main` on every push, **every 6 hours** (cron), and on manual dispatch. It is served at `mynewwish.github.io/newjourney/`. GitHub Pages on a private repo needs a paid GitHub plan, so the preview goes live when the repo is made public. Until then, use `astro preview` locally; Cloudflare Pages works with private repos. |
 | Build target | The environment variable `DEPLOY_TARGET=production\|ghpages` sets the Astro `site`/`base` (the `/newjourney/` prefix on GitHub Pages) and the SEO mode (Section 4). |
 | DNS | Domain registered at Squarespace, DNS on Cloudflare: a CNAME `newjourney` record pointing to the Pages project |
 | Analytics | Cloudflare Web Analytics: no cookies, no consent banner |
@@ -200,4 +200,4 @@ Built-in mini-games, a Chinese translation, automatic subscriber counts (YouTube
 
 ## 14. Content workflow
 
-Claude drafts each level page and its lessons from these facts. Canhua edits them for voice before launch. Adding a level or charge later means editing one data file and pushing to `master`, which updates GitHub Pages within minutes. When the preview looks right, run "Promote to release" to update production.
+Claude drafts each level page and its lessons from these facts. Canhua edits them for voice before launch. Adding a level or charge later means editing one data file and pushing to `main`, which updates GitHub Pages within minutes. When the preview looks right, run "Promote to release" to update production.
