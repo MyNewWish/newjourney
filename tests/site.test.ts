@@ -166,6 +166,79 @@ describe('built site', () => {
   });
 });
 
+// The level card for one slug, as rendered into home.
+const cardFor = (home: string, slug: string) => {
+  const start = home.indexOf(`data-card="${slug}"`);
+  expect(start).toBeGreaterThan(-1);
+  return home.slice(start, home.indexOf('</dialog>', start));
+};
+
+describe('level card and level page', () => {
+  let home = '';
+  let boss = '';
+  beforeAll(() => {
+    home = readBuiltHtml('');
+    boss = readBuiltHtml('levels/the-off-key-old-macdonald/');
+  });
+
+  it('renders each level card as a modal dialog with badge, story, lesson, links and full-story link', () => {
+    const card = cardFor(home, 'the-off-key-old-macdonald');
+    expect(card).toContain('role="dialog"');
+    expect(card).toContain('aria-modal="true"');
+    expect(card).toContain('Level 16 · Boss');
+    expect(card).toContain('Day 51');
+    expect(card).toContain('The off-key Old MacDonald');
+    expect(card).toContain('always set keyscale for a known tune');
+    expect(card).toContain('href="https://github.com/MyNewWish/comfy-gateway/pull/74"');
+    expect(card).toMatch(/href="\/levels\/the-off-key-old-macdonald"[^>]*>Read the full story →/);
+    expect(card).toMatch(/aria-label="Close"[^>]*class="[^"]*size-11/);
+  });
+
+  it('shows the cost line on a card for a level that cost money', () => {
+    expect(cardFor(home, 'gemini-sent-me-to-the-wrong-google-console')).toContain('This level cost −$25.00 · refund pending');
+    expect(cardFor(home, 'the-off-key-old-macdonald')).not.toContain('This level cost');
+  });
+
+  it('shows a private level as a card with no repo or site links', () => {
+    const card = cardFor(home, 'videoagent');
+    expect(card).toContain('VideoAgent');
+    expect(card.match(/href="[^"]*"/g)).toEqual(['href="/levels/videoagent"']);
+  });
+
+  it('builds the level page article in the approved layout', () => {
+    expect(boss).toMatch(/aria-label="Breadcrumb"[\s\S]*Timeline[\s\S]*World · Dec 7–13[\s\S]*Level 16/);
+    expect(boss).toMatch(/Dec 11, 2026(<\/time>)? · Day 51 · \d+ min read/);
+    expect(boss).toMatch(/<h1[^>]*>The off-key Old MacDonald<\/h1>/);
+    expect(boss).toContain('Two hours later: it was the key.');
+    expect(boss).toContain('Lesson · AI tools');
+    expect(boss).toMatch(/← Level 15[\s\S]*chorus-tts[\s\S]*Level 17 →[\s\S]*Shipped Bear Bright/);
+  });
+
+  it('has level stats and the hire button in the side column', () => {
+    expect(boss).toMatch(/<aside[\s\S]*Level stats[\s\S]*Views[\s\S]*564/);
+    expect(boss).toMatch(/href="https:\/\/www\.linkedin\.com\/in\/licanhua"[^>]*>\s*Hiring an AI engineer\? Let(’|'|&#39;)s talk/);
+  });
+
+  it('omits previous on the first level and next on the last', () => {
+    const first = readBuiltHtml('levels/laid-off-from-microsoft/');
+    expect(first).not.toContain('← Level');
+    expect(first).toContain('Level 2 →');
+    const last = readBuiltHtml(`levels/${numbered.at(-1)!.slug}/`);
+    expect(last).not.toContain('Level 19 →');
+    expect(last).toContain('← Level 17');
+  });
+
+  it('loads nothing from YouTube until play is pressed, and starts the boss video at 0:41', () => {
+    for (const html of [home, boss]) {
+      expect(html).not.toContain('<iframe');
+      expect(html).not.toMatch(/src="[^"]*(youtube|ytimg)/);
+    }
+    expect(boss).toContain('data-video="TBDkyA8UYWI"');
+    expect(boss).toContain('data-start="41"');
+    expect(boss).toContain('plays from 0:41');
+  });
+});
+
 describe.each(['production', 'ghpages'] as const)('SEO on %s', (target) => {
   const pages = () => pagePaths(target).map((path) => ({ path, html: read(target, `${path.slice(1)}index.html`) }));
 
