@@ -1,0 +1,198 @@
+# newjourney.mynewwish.com — Spec
+
+Status: **draft, awaiting confirmation** · Agreed in the design interview on 2026-12-13
+
+## 1. Purpose
+
+A public, game-style journal of Canhua Li's journey after being laid off from Microsoft
+(last day 2026-10-21): looking for a new job while building MyNewWish LLC. Real dates,
+real costs, real mistakes.
+
+- **Primary audience:** people going through a layoff. They get encouragement and practical, reusable lessons.
+- **Secondary audience:** recruiters, hiring managers and potential MyNewWish customers. A short "Hire me / Work with me" block near the HUD.
+- **Tone:** honest and calm. The layoff is stated plainly. Mistakes are shown, not hidden. Only Microsoft is named; no teams, no other people, no severance details.
+- **Language:** English only in v1, with all text in data files so a Chinese toggle can be added later.
+
+## 2. Hosting & repo
+
+| Item | Decision |
+|---|---|
+| URL | `https://newjourney.mynewwish.com` |
+| Repo | `MyNewWish/newjourney`, public |
+| Host | Cloudflare Pages, using its built-in Git integration (deploys on push to `main`, a preview for each PR) |
+| DNS | Domain registered at Squarespace, DNS on Cloudflare: a CNAME `newjourney` record pointing to the Pages project |
+| Daily rebuild | A GitHub Actions cron job (06:00 Pacific) calls a Cloudflare Pages deploy hook, plus a manual `workflow_dispatch` trigger. The hook URL is stored in Actions secrets and never committed. |
+| Analytics | Cloudflare Web Analytics: no cookies, no consent banner |
+| Contact | Links only: email, LinkedIn, GitHub, profile site. No backend. |
+
+## 3. Stack
+
+- **Astro** with static output and **TypeScript**, **Tailwind CSS**, and **React islands** for the interactive parts: the level map, cards that open, HUD counters, and the cost breakdown.
+- Framer Motion for level animations, used only inside islands.
+- A lightweight YouTube embed that shows a thumbnail until clicked, supports a start time, and loads nothing from YouTube until play is pressed.
+- Visual style matches the profile site (licanhuadev.github.io/profile):
+  - Light theme: bg `#fbfaf7`, surface `#fff`, text `#1c1d21`, muted `#5d6170`, line `#e6e3dc`, accent `#2f5bd3`, accent-soft `#e9eefc`.
+  - Dark theme via `prefers-color-scheme`: bg `#111317`, surface `#181b21`, text `#e9eaee`, accent `#8aa8ff`.
+  - System-ui fonts, 14px corner radius.
+- The two sites link to each other. The profile site stays the career résumé, and this site is the live post-layoff journey.
+
+## 4. SEO (from day one)
+
+- Real static HTML for every page; all level text stays in the HTML even when a World is collapsed.
+- A unique `<title>`, meta description and canonical URL on every page. `sitemap.xml`, `robots.txt` and an RSS feed (one item per level).
+- Open Graph and Twitter tags, with a **share image generated for each level at build time** (a game-style "Level N cleared" card with HUD stats).
+- JSON-LD: `Person` (Canhua Li), `Organization` (MyNewWish LLC), and a `BlogPosting` for each level.
+- Semantic HTML, full keyboard and screen-reader access, and a Lighthouse target of 95+ in every category.
+- Home page title: "Laid Off from Microsoft → Building MyNewWish: A Real Restart Journey | Canhua Li".
+- Target phrases: "laid off from Microsoft", "tech layoff journey", "starting a business after layoff", "AI engineer job search 2026". Each level page also targets its own topic phrase.
+
+## 5. Pages & URLs
+
+| Path | Content |
+|---|---|
+| `/` | 🗺️ Timeline (home) |
+| `/lessons` | 📖 Lessons, grouped by topic |
+| `/achievements` | 🏆 Achievements: badges and the full list of automatic items |
+| `/levels/<slug>` | One page per level, 300–800 words. **These URLs are flat and never change.** |
+| `/worlds/<id>` | Thin hub page for each World (for example `2026-11` or `2026-w50`), with a canonical URL |
+
+On the timeline, clicking a level opens its card in place and updates the URL to `/levels/<slug>` (history push), so every card can be shared.
+
+## 6. HUD (sticky top bar)
+
+| Stat | Rule |
+|---|---|
+| 💸 Spent | Sum of **actual ledger charges**, to the cent. Refunds marked pending are shown as "(incl. $X refund pending)". When 💸 is tapped, a breakdown by category appears. |
+| 📅 Day N | Days since 2026-10-21 (Day 0). It is calculated in the browser, and the HTML holds the build-time value. |
+| 🪙 Earned | Income from own work only: business revenue, YouTube revenue, contract work. Excludes severance and benefits. It is $0 today, shown as "$0 — so far". |
+| 🏆 Achievements | Count of achievements |
+
+Tabs below the HUD: **🗺️ Timeline | 📖 Lessons | 🏆 Achievements**.
+
+## 7. Timeline (level map)
+
+- A vertical, winding path, **newest at the top**, ordered by date in reverse.
+- At the top: up to **3 🔒 Goal** levels, then **▶ In progress** (current status).
+- **Worlds** are calculated at build time from dates. A month with 6 or fewer levels is one World. A month with more than 6 levels is split into ISO weeks (starting Monday), clipped to that month.
+- The current World is expanded. Past Worlds are collapsed banners showing dates, number of levels, $ spent in that World, days covered, and an optional "Boss:" line you name by hand. A collapsed banner expands on click.
+- Automatic achievements (Section 9) appear between levels as small 🪙 **pickups**, not as full levels.
+- A "Starting inventory" card sits at the bottom, before Day 0.
+
+### Level model
+
+Each level has:
+- **`type`** (badge and color): `cleared` ✅ · `boss` ⚔️ · `experiment` 🧪 · `trap` 🪤 · `goal` 🔒
+- **`opens`**: `card` (expands in place) · `game` (links to or embeds a playable game) · `link` (external site)
+
+## 8. Lessons
+
+- Each level has 0 or more lessons (a one-line takeaway plus an optional note).
+- `/lessons` groups them by topic: **AI tools · Starting a business · Content creation · Job search · Money**.
+- Every lesson links back to the level it came from.
+
+## 9. Achievements
+
+- **Automatic, fetched at build time:**
+  - **GitHub:** public, non-fork repos created after 2026-10-21 in `MyNewWish` and `licanhuadev`, read from the unauthenticated REST API. Private repos are left out automatically.
+  - **YouTube:** each channel's public RSS feed, which gives the latest ~15 videos.
+  - If a fetch fails, the build uses the last successful snapshot committed to `src/data/cache/` instead of failing.
+- **Hand-entered:** LLC filed, domain claimed, Bear Bright on itch.io, 1,000 subscribers, and similar.
+- **Badges:** first repo, 5 repos, first video, 10, 50 and 100 videos, first dollar earned, and similar.
+- Subscriber counts are typed by hand with an "as of" date. RSS does not include them.
+
+## 10. Data files (the only things to edit)
+
+```
+src/data/levels.ts      Level[]        hand-written story
+src/data/ledger.ts      Charge[]       actual charges, to the cent
+src/data/income.ts      Income[]       earnings (empty for now)
+src/data/achievements.ts Achievement[] hand-entered achievements
+src/data/channels.ts    Channel[]      YouTube channels plus subscribers "as of"
+src/data/site.ts        start date, links, goals
+```
+
+```ts
+type LevelType = 'cleared' | 'boss' | 'experiment' | 'trap' | 'goal';
+type Opens = 'card' | 'game' | 'link';
+
+interface Level {
+  slug: string;              // permanent URL
+  date: string;              // ISO; `endDate?` for ranges
+  title: string;
+  type: LevelType;
+  opens: Opens;
+  summary: string;           // one line on the map
+  body: string;              // markdown, 300–800 words
+  url?: string;
+  links?: { label: string; href: string }[];
+  video?: { id: string; start?: number };
+  experiment?: { hypothesis: string; a: string; b: string; result: string };
+  goal?: { progress?: number; target?: number; unit?: string };
+  lessons?: { text: string; topic: Topic; note?: string }[];
+  stats?: { label: string; value: string; asOf: string }[];
+  private?: boolean;         // card only, never link the repo
+  seo: { title: string; description: string; keyphrase: string };
+}
+
+type Category = 'ai-tools' | 'company-legal' | 'domain-web' | 'publishing' | 'traps';
+interface Charge {
+  date: string; item: string; amount: number; category: Category;
+  level?: string;            // slug
+  status?: 'paid' | 'refund-pending' | 'refunded' | 'refund-denied';
+  recurring?: { every: 'month' | 'year'; next?: string }; // hint only, never added to totals
+}
+```
+
+## 11. Cost ledger (as of 2026-12-13)
+
+| Date | Day | Item | Amount | Category | Status |
+|---|---|---|---|---|---|
+| 2026-10-24 | 3 | Claude Pro, month 1 | 22.06 | AI tools | paid |
+| 2026-11-09 | 19 | Washington LLC registration | 200.00 | Company & legal | paid |
+| 2026-11-11 | 21 | mynewwish.com domain (Squarespace, renews yearly) | 59.56 | Domain & web | paid |
+| 2026-11-18 | 28 | WA Department of Revenue | 82.37 | Company & legal | paid |
+| 2026-11-24 | 34 | Claude Pro, month 2 | 22.06 | AI tools | paid |
+| 2026-12-03 | 43 | Claude Max upgrade | 94.82 | AI tools | paid |
+| 2026-12-12 | 52 | Google Play Console account | 25.00 | Publishing & stores | paid |
+| 2026-12-12 | 52 | Google developer account (not needed; Gemini's advice) | 25.00 | Traps | refund pending |
+| | | **Total** | **530.87** | | incl. $25 pending |
+
+Starting inventory ($0, owned before Day 0): RTX 4080 GPU (powers video creation and the YouTube channels), the Doodle Family Sing-Along and Kids' Bedtime Picture Book Stories channels, and the OpenMontage pipeline.
+
+## 12. Initial levels (newest first)
+
+| Date | Day | Type | Opens | Level |
+|---|---|---|---|---|
+| — | — | 🔒 goal | card | Publish Bear Bright on Google Play (Android build ready) |
+| — | — | 🔒 goal | link | Kids' Bedtime Picture Book Stories: 1,000 subscribers for monetization (568/1000 as of Dec 13) |
+| now | 53 | ▶ | card | In progress: job hunting and building MyNewWish |
+| Dec 7–13 | 47–53 | 🧪 experiment | card | Ink vs crayon: Doodle Family (A, ink, 214 videos, not catching on) vs Kids' Bedtime (B, crayon, +5 subs this week). Crayon feels friendlier to moms. Pipeline: OpenMontage. |
+| Dec 12 | 52 | 🪤 trap | card | Gemini sent me to the wrong Google console: −$25, refund pending |
+| Dec 12 | 52 | ✅ cleared | game | Shipped Bear Bright: web ✅ · itch.io ✅ · Android build ✅ · Google Play 🔒 |
+| Dec 11 | 51 | ⚔️ boss | card | The off-key Old MacDonald: ACE-Step's hard-coded E minor; fixed with E major at 96 bpm; PR comfy-gateway#74; video embedded starting at 0:41 (564 views as of Dec 13) |
+| Dec 9 | 49 | ✅ cleared | link | chorus-tts: self-hosted GPU text-to-speech |
+| Dec 8–11 | 48–51 | ✅ cleared | card | Rebuilt my résumé with ai-job-search + Claude Code (private copy → link to upstream) |
+| Dec 8 | 48 | ✅ cleared | link | Launched my profile site |
+| Dec 4 | 44 | ✅ cleared | game | games.mynewwish.com: free, ad-free browser games |
+| Dec 4 | 44 | ✅ cleared | link | comfy-gateway: local ComfyUI as an OpenAI API and MCP server |
+| Dec 3 | 43 | ✅ cleared | card | Upgraded to Claude Max: spending more because I'm building more |
+| Dec 1 | 41 | ✅ cleared | card | VideoAgent: AI story-to-video studio (private, card only) |
+| Nov 18 | 28 | ✅ cleared | card | Got my WA business license and launched the GitHub org |
+| Nov 16 | 26 | 🪤 trap | card | Failed the Stripe OA → built a HackerRank practice app (with demo video) |
+| Nov 11 | 21 | ✅ cleared | card | Claimed my corner of the internet: mynewwish.com |
+| Nov 9 | 19 | ✅ cleared | card | Filed MyNewWish LLC in Washington |
+| Oct 26 | 5 | ✅ cleared | link | Started The AI Engineer Interview channel (13 videos, 4 subscribers) |
+| Oct 24 | 3 | ✅ cleared | card | Enrolled in Claude Pro |
+| Oct 21 | 0 | ✅ cleared | card | Laid off from Microsoft |
+
+Resulting Worlds: **October 2026** (3 levels) · **November 2026** (4) · December has more than 6 levels, so it splits into **Dec 1–6** and **Dec 7–13**.
+
+Interview milestones: skipped for now.
+
+## 13. Out of scope for v1
+
+Built-in mini-games, a Chinese translation, automatic subscriber counts (YouTube Data API), comments, and any backend.
+
+## 14. Content workflow
+
+Claude drafts each level page and its lessons from these facts. Canhua edits them for voice before launch. Adding a level or charge later means editing one data file and pushing; the site rebuilds on push and every day.
