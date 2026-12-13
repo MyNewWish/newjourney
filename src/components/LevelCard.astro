@@ -7,7 +7,7 @@ import Video from './Video.astro';
 
 interface Props {
   level: NumberedLevel;
-  cost?: string; // for example "$25.00 · refund pending"; filled in once the ledger exists
+  cost?: string; // for example "−$25.00 · refund pending"; empty when the level cost nothing
 }
 const { level, cost } = Astro.props;
 const t = TYPE_STYLE[level.type];

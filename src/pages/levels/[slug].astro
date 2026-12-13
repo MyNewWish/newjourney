@@ -5,24 +5,28 @@ import CompactBar from '../../components/CompactBar.astro';
 import Video from '../../components/Video.astro';
 import { levels } from '../../data/levels';
 import { site } from '../../data/site';
+import { ledger } from '../../data/ledger';
+import { income } from '../../data/income';
 import { buildJourney } from '../../lib/journey';
 import { levelNav, type LevelNav } from '../../lib/levelNav';
-import { TYPE_STYLE, dayLabel, formatDate } from '../../lib/format';
+import { TYPE_STYLE, costLabel, dayLabel, formatDate, usd } from '../../lib/format';
 import { TOPICS } from '../../lib/lessons';
 import { LINKEDIN, PRODUCTION } from '../../lib/links';
+import { buildMoney, type Money } from '../../lib/money';
 import { bodyBlocks, levelLinks, readingMinutes, viewsNote } from '../../lib/story';
 
 export const getStaticPaths = (() => {
   const journey = buildJourney({ site, levels }, new Date());
+  const money = buildMoney({ startDate: site.startDate, ledger, income }, journey);
   return journey.levels.map((level) => ({
     params: { slug: level.slug },
-    props: { ...levelNav(journey, level.slug), day: journey.day },
+    props: { ...levelNav(journey, level.slug), day: journey.day, money },
   }));
 }) satisfies GetStaticPaths;
 
-const { level, world, prev, next, day } = Astro.props as LevelNav & { day: number };
-// shortcut: only Day N and Earned ($0 today, spec Section 6) inline, add Spent and Achievements when the HUD data lands
-const hud = [{ value: `Day ${day}` }, { value: '$0', label: 'earned' }];
+const { level, world, prev, next, day, money } = Astro.props as LevelNav & { day: number; money: Money };
+const hud = [{ value: `Day ${day}` }, { value: usd(money.spent.amount), label: 'spent' }, { value: usd(money.earned), label: 'earned' }];
+const cost = costLabel(money.levels[level.slug]);
 const t = TYPE_STYLE[level.type];
 const dates = level.endDate ? `${formatDate(level.date)} – ${formatDate(level.endDate)}` : formatDate(level.date);
 const topicLabel = (topic: string) => TOPICS.find((x) => x.topic === topic)?.label;
@@ -107,6 +111,7 @@ const card = 'rounded-card border border-line bg-surface px-4 py-3 text-ink no-u
         <dl class="m-0 grid grid-cols-[auto_1fr] gap-x-3.5 gap-y-1.5">
           <dt class="text-muted">Type</dt><dd class="m-0">{t.label}</dd>
           <dt class="text-muted">Day</dt><dd class="m-0">{dayLabel(level)}</dd>
+          <dt class="text-muted">Cost</dt><dd class="m-0">{cost || '$0'}</dd>
           {
             level.stats?.map((s) => (
               <>

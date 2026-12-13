@@ -26,4 +26,10 @@ export const TYPE_STYLE: Record<LevelType, { label: string; fg: string; bg: stri
   goal: { label: 'Goal', fg: '#5d6170', bg: '#f3f1ec' },
 };
 
+export const usd = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+// '−$94.82' or '−$25.00 · refund pending'; '' when the level cost nothing.
+export const costLabel = (cost?: { amount: number; pendingRefund: number }) =>
+  !cost?.amount ? '' : `−${usd(cost.amount)}${cost.pendingRefund ? ' · refund pending' : ''}`;
+
 export const OPENS_LABEL: Record<Opens, string> = { card: 'Open card', game: 'Play game', link: 'Visit site' };

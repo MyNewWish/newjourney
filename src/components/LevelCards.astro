@@ -1,14 +1,18 @@
 ---
 // All level cards for the timeline, plus the script that opens them in place of the level links.
 import type { NumberedLevel } from '../lib/journey';
+import type { Money } from '../lib/money';
+import { costLabel } from '../lib/format';
 import LevelCard from './LevelCard.astro';
 
 interface Props {
   levels: NumberedLevel[];
+  money: Money;
 }
+const { levels, money } = Astro.props;
 ---
 
-{Astro.props.levels.map((level) => <LevelCard level={level} />)}
+{levels.map((level) => <LevelCard level={level} cost={costLabel(money.levels[level.slug])} />)}
 
 <script>
   // Opening pushes /levels/<slug>; closing (Escape, close button, Back) restores the previous URL
