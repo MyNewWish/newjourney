@@ -2,6 +2,7 @@
 import ShareMenu from './ShareMenu.astro';
 import GitHubLink from './GitHubLink.astro';
 import { IDEAS } from '../lib/links';
+import { withBase } from '../lib/seo';
 
 interface Props {
   hud: { value: string; label?: string }[]; // inline HUD numbers, e.g. { value: '$0', label: 'earned' }
@@ -12,7 +13,7 @@ const { hud, share } = Astro.props;
 
 <header class="sticky top-0 z-10 border-b border-line bg-[rgba(251,250,247,0.92)] backdrop-blur-sm">
   <div class="mx-auto flex max-w-[1040px] flex-wrap items-center justify-between gap-x-5 gap-y-2 px-6 py-2.5 text-sm">
-    <a href="/" class="font-display text-[17px] font-bold text-ink no-underline">
+    <a href={withBase('/', import.meta.env.BASE_URL)} class="font-display text-[17px] font-bold text-ink no-underline">
       New Journey <span class="font-medium text-muted">· Canhua Li</span>
     </a>
     <div class="flex flex-wrap items-center gap-4 text-muted">
