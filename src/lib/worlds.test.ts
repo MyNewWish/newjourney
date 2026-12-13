@@ -55,11 +55,20 @@ describe('Worlds', () => {
 
   it.each([
     { name: 'month World starting before Day 0', levels: at('2026-10-21'), id: '2026-10', days: { from: 0, to: 10 } },
-    { name: 'clipped week', levels: at(...Array(7).fill('2026-12-01')), id: '2026-w49', days: { from: 41, to: 46 } },
+    { name: 'clipped week', levels: at(...Array(7).fill('2026-12-01')), id: '2026-w49-12', days: { from: 41, to: 46 } },
   ])('$name has a stable id and day range', ({ levels, id, days }) => {
     const [world] = buildJourney({ site, levels }, buildDate).worlds;
     expect(world.id).toBe(id);
     expect(world.days).toEqual(days);
+  });
+
+  it('gives each half of a week split across two split months its own id', () => {
+    const levels = [
+      ...at(...Array(6).fill('2026-11-02'), '2026-11-30'),
+      ...at('2026-12-01', ...Array(6).fill('2026-12-14')),
+    ];
+    const ids = buildJourney({ site, levels }, buildDate).worlds.map((w) => w.id);
+    expect(ids).toEqual(['2026-w51', '2026-w49-12', '2026-w49', '2026-w45']);
   });
 
   it('ends the current World day range at the build date', () => {

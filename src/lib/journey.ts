@@ -12,7 +12,7 @@ export type NumberedLevel = Level & {
 };
 
 export interface World {
-  id: string; // stable: '2026-11' for a month, '2026-w50' for an ISO week
+  id: string; // stable: '2026-11' for a month, '2026-w50' for an ISO week, '2026-w49-12' for its Dec part
   label: string; // 'November 2026' or 'Dec 7–13'
   days: { from: number; to: number }; // journey days, clipped to Day 0 and the build date
   levels: NumberedLevel[]; // newest first
@@ -41,7 +41,6 @@ function isoWeekId(day: number): string {
   const thursday = mondayOf(day) + 3;
   const year = dateOf(thursday).getUTCFullYear();
   const week = Math.floor((thursday - Date.UTC(year, 0, 1) / DAY_MS) / 7) + 1;
-  // shortcut: a week straddling two split months gets the same id in both, upgrade if that ever happens
   return `${year}-w${String(week).padStart(2, '0')}`;
 }
 
@@ -83,7 +82,9 @@ export function buildJourney({ site, levels }: JourneyData, buildDate: Date): Jo
     for (const [from, week] of Map.groupBy(members, (l) => Math.max(first, mondayOf(epochDay(l.date))))) {
       const to = Math.min(last, mondayOf(from) + 6);
       const [a, b] = [from, to].map((d) => dateOf(d).getUTCDate());
-      addWorld(isoWeekId(from), `${SHORT_MONTHS[m - 1]} ${a === b ? a : `${a}–${b}`}`, from, to, week);
+      // A week split across months is two Worlds: the part that starts mid-week gets the month as a suffix.
+      const id = from === mondayOf(from) ? isoWeekId(from) : `${isoWeekId(from)}-${String(m).padStart(2, '0')}`;
+      addWorld(id, `${SHORT_MONTHS[m - 1]} ${a === b ? a : `${a}–${b}`}`, from, to, week);
     }
   }
 

@@ -15,7 +15,7 @@
 /* Winding level map: card | node | empty, alternating sides; rail on the left below 700px. */
 .map-row { display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr); align-items: center; }
 .map-rail { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 2px dashed #cfcabf; }
-@media (max-width: 700px) {
+@media (width < 700px) {
   .map-row { grid-template-columns: 48px minmax(0, 1fr); }
   .map-row .map-node { order: -1 !important; }
   .map-row .map-card { order: 0 !important; }
