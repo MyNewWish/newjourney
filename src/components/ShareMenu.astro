@@ -10,15 +10,15 @@ interface Props {
 }
 const { url, title, text, label, compact } = Astro.props;
 const links = shareLinks(url, text);
-const item = 'flex min-h-11 items-center rounded-lg px-2.5 font-semibold text-ink no-underline hover:bg-[#f3f1ec]';
+const item = 'flex min-h-11 items-center rounded-lg px-2.5 font-semibold text-ink no-underline hover:bg-soft';
 ---
 
 <div class="share relative" data-url={url} data-title={title} data-text={text}>
   <button
     type="button"
     class:list={[
-      'inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] border border-[#d8d4ca] bg-surface font-semibold text-ink',
-      compact ? 'min-h-9 px-3 py-1.5' : 'min-h-11 px-3.5 py-2',
+      'inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] border border-edge bg-surface font-semibold text-ink',
+      compact ? 'min-h-11 px-3 py-1.5' : 'min-h-11 px-3.5 py-2',
     ]}
     aria-expanded="false"
     aria-haspopup="true"
@@ -36,7 +36,7 @@ const item = 'flex min-h-11 items-center rounded-lg px-2.5 font-semibold text-in
     <a class={item} href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
     <a class={item} href={links.x} target="_blank" rel="noopener">X</a>
     <a class={item} href={links.facebook} target="_blank" rel="noopener">Facebook</a>
-    <button type="button" class:list={[item, 'mt-1 cursor-pointer border-0 bg-[#f3f1ec] text-left']} data-copy>Copy link</button>
+    <button type="button" class:list={[item, 'mt-1 cursor-pointer border-0 bg-soft text-left']} data-copy>Copy link</button>
   </div>
 </div>
 
@@ -50,8 +50,21 @@ const item = 'flex min-h-11 items-center rounded-lg px-2.5 font-semibold text-in
     const setOpen = (open: boolean) => {
       menu.hidden = !open;
       button.setAttribute('aria-expanded', String(open));
-      if (open) copy.textContent = 'Copy link';
+      if (open) {
+        copy.textContent = 'Copy link';
+        menu.querySelector<HTMLElement>('a, button')!.focus();
+      }
     };
+    // Tab and Shift+Tab cycle inside the open menu; Escape closes it and returns focus to the button.
+    menu.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const items = [...menu.querySelectorAll<HTMLElement>('a, button')];
+      const edge = e.shiftKey ? items[0] : items.at(-1);
+      if (document.activeElement === edge) {
+        e.preventDefault();
+        (e.shiftKey ? items.at(-1) : items[0])!.focus();
+      }
+    });
     const close = () => {
       if (menu.hidden) return;
       setOpen(false);

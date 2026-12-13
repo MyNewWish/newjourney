@@ -11,6 +11,7 @@ const locked = badges.length - earnedBadges;
   title="Achievements: Repos, Videos and Milestones After a Microsoft Layoff | Canhua Li"
   description="Badges earned and still locked on a real restart after a Microsoft layoff, plus every new repo and video, picked up automatically."
 >
+  <h1 class="sr-only">Achievements</h1>
   <Tabs current="achievements" />
 
   <div class="mt-7 flex flex-col gap-7">
@@ -23,15 +24,15 @@ const locked = badges.length - earnedBadges;
         badges.map((b) => (
           <li
             class:list={[
-              'flex flex-col gap-1.5 rounded-card border border-[#d8d4ca] p-4',
-              b.earned ? 'border-solid bg-surface text-ink' : 'border-dashed bg-[#f3f1ec] text-muted',
+              'flex flex-col gap-1.5 rounded-card border border-edge p-4',
+              b.earned ? 'border-solid bg-surface text-ink' : 'border-dashed bg-soft text-muted',
             ]}
           >
             <span
               aria-hidden="true"
               class:list={[
                 'flex size-11 items-center justify-center rounded-full font-display font-bold',
-                b.earned ? 'bg-accent text-white' : 'bg-[#e2dfd7] text-muted',
+                b.earned ? 'bg-accent text-on-accent' : 'bg-track text-muted',
               ]}
             >
               {b.mark}
@@ -51,13 +52,13 @@ const locked = badges.length - earnedBadges;
       <ul class="m-0 list-none overflow-hidden rounded-card border border-line bg-surface p-0">
         {
           pickups.map((p) => (
-            <li class="border-b border-[#eeebe4] last:border-b-0">
+            <li class="border-b border-line last:border-b-0">
               <a
                 href={p.url}
                 class="grid min-h-11 grid-cols-[70px_56px_minmax(0,1fr)] gap-3 px-4 py-3 text-[15px] text-ink no-underline"
               >
                 <time datetime={p.date} class="text-muted">{monthDay(p.date)}</time>
-                <span class="font-bold text-[#6b5310]">{p.kind === 'repo' ? 'Repo' : 'Video'}</span>
+                <span class="font-bold text-coin">{p.kind === 'repo' ? 'Repo' : 'Video'}</span>
                 <span>{p.title}</span>
               </a>
             </li>

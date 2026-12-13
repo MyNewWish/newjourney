@@ -11,6 +11,7 @@ export default defineConfig({
   site,
   base,
   output: 'static',
+  build: { inlineStylesheets: 'always' }, // one less render-blocking request (Lighthouse first paint)
   integrations: [react()],
   vite: { plugins: [tailwindcss()] },
 });
