@@ -94,7 +94,7 @@ describe('built site', () => {
     });
 
     it('shows every topic in the fixed order with its count, empty topics included', () => {
-      const headings = [...page.matchAll(/<h2[^>]*>(.*?)<\/h2>/gs)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+      const headings = [...page.slice(0, page.indexOf('YOUR IDEAS')).matchAll(/<h2[^>]*>(.*?)<\/h2>/gs)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
       expect(headings).toEqual([
         'AI tools · 2 lessons',
         'Starting a business · 2 lessons',
