@@ -18,12 +18,11 @@ const at = videoStartLabel(video.start);
     data-video={video.id}
     data-start={video.start ?? 0}
     data-title={title}
-    aria-label={`Play ${title} from ${at}`}
   >
     <span class="flex size-[72px] items-center justify-center rounded-full bg-white/92">
       <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="#2a2620"><path d="M8 5v14l11-7z"></path></svg>
     </span>
-    <span class="text-[15px]">{title} · plays from {at}</span>
+    <span class="text-[15px]"><span class="sr-only">Play video: </span>{title} · plays from {at}</span>
   </button>
   <div class="text-[13px] text-muted">Loads YouTube only when you press play.{note && ` ${note}.`}</div>
 </div>

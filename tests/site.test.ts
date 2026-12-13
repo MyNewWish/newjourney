@@ -280,11 +280,7 @@ const contrast = (a: string, b: string) => {
 
 describe('accessibility', () => {
   const pages = () => pagePaths('production').map((path) => ({ path, html: read('production', `${path.slice(1)}index.html`) }));
-  const css = () =>
-    readdirSync('dist/_astro')
-      .filter((f) => f.endsWith('.css'))
-      .map((f) => readFileSync(`dist/_astro/${f}`, 'utf8'))
-      .join('\n');
+  const css = () => [...readBuiltHtml('').matchAll(/<style>(.*?)<\/style>/gs)].map((m) => m[1]).join('\n');
   const vars = (block: string) => Object.fromEntries([...block.matchAll(/(--[\w-]+):\s*(#[0-9a-f]{3,6})\b/gi)].map((m) => [m[1], m[2].toLowerCase()]).reverse());
 
   it('uses only real links and buttons for clickable things, each at least 44px tall', () => {

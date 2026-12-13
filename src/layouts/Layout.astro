@@ -15,6 +15,7 @@ const { title, description, ogType = 'website', jsonLd, ideas = true } = Astro.p
 const base = import.meta.env.BASE_URL;
 const { indexed } = targetConfig(process.env.DEPLOY_TARGET);
 const canonical = canonicalUrl(Astro.url.pathname, base);
+const FONTS = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap';
 ---
 
 <!doctype html>
@@ -38,7 +39,10 @@ const canonical = canonicalUrl(Astro.url.pathname, base);
     <script type="application/ld+json" set:html={jsonLdScript(jsonLd ? [...siteJsonLd(), jsonLd] : siteJsonLd())} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+    <!-- Fonts load without blocking first paint (Lighthouse); system-ui shows until they arrive. -->
+    <link href={FONTS} rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href={FONTS} rel="stylesheet" /></noscript>
+    <link rel="icon" href="data:," />
   </head>
   <body class="bg-paper text-ink leading-normal">
     <slot name="header"><TopNav /></slot>
