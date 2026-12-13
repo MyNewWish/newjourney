@@ -2,4 +2,14 @@ import type { SiteSettings } from './types';
 
 export const site: SiteSettings = {
   startDate: '2026-10-21',
+  worldBosses: {
+    '2026-w50': 'the off-key Old MacDonald',
+  },
+  inProgress: 'Job hunting for AI engineer roles while shipping MyNewWish games, tools and videos.',
+  startingInventory: [
+    { name: 'RTX 4080 GPU', note: 'Powers my video creation and YouTube channels' },
+    { name: 'Doodle Family Sing-Along', note: 'Ink style · 194 subscribers' },
+    { name: "Kids' Bedtime Picture Book Stories", note: 'Crayon style · 568 subscribers' },
+    { name: 'OpenMontage pipeline', note: 'Turns stories into videos' },
+  ],
 };

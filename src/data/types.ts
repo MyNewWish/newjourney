@@ -24,4 +24,7 @@ export interface Level {
 
 export interface SiteSettings {
   startDate: string; // Day 0, ISO yyyy-mm-dd
+  worldBosses?: Record<string, string>; // World id -> hand-named "Boss:" line
+  inProgress: string; // the "In progress ¡¤ Day N" strip
+  startingInventory: { name: string; note: string }[]; // owned before Day 0, $0 counted
 }

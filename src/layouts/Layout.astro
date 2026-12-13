@@ -16,9 +16,19 @@ const { title, description } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   </head>
-  <body class="mx-auto max-w-2xl px-4 py-8 bg-[#fbfaf7] text-[#1c1d21]">
-    <header class="mb-8"><a href="/" class="font-bold">New Journey · Canhua Li</a></header>
-    <main><slot /></main>
+  <body class="bg-paper text-ink leading-normal">
+    <header class="mx-auto max-w-[1040px] px-6 pt-5 pb-2">
+      <a href="/" class="font-display text-lg font-bold text-ink no-underline">
+        New Journey <span class="font-medium text-muted">· Canhua Li</span>
+      </a>
+    </header>
+    <main class="mx-auto max-w-[1040px] px-6 pt-4 pb-20"><slot /></main>
+    <footer class="border-t border-line p-6 text-center text-sm text-muted">
+      Canhua Li · MyNewWish LLC · Built in public with Claude Code
+    </footer>
   </body>
 </html>
