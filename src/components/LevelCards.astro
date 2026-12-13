@@ -15,7 +15,7 @@ const { levels, money } = Astro.props;
 {levels.map((level) => <LevelCard level={level} cost={costLabel(money.levels[level.slug])} />)}
 
 <script>
-  // Opening pushes /levels/<slug>; closing (Escape, close button, Back) restores the previous URL
+  // Opening pushes the link's own path, /levels/<slug>/ (levelPath); closing (Escape, close button, Back) restores the previous URL
   // and returns focus to the link that opened the card. Without JS the links go to the level pages.
   let opener: HTMLElement | null = null;
 

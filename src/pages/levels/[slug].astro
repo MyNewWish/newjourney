@@ -2,60 +2,68 @@
 import type { GetStaticPaths } from 'astro';
 import Layout from '../../layouts/Layout.astro';
 import CompactBar from '../../components/CompactBar.astro';
+import TypeBadge from '../../components/TypeBadge.astro';
 import Video from '../../components/Video.astro';
 import SharePreview from '../../components/SharePreview.astro';
 import { levelCardText, levelImagePath } from '../../lib/shareImage';
-import { levels } from '../../data/levels';
-import { site } from '../../data/site';
-import { ledger } from '../../data/ledger';
-import { income } from '../../data/income';
-import { buildJourney } from '../../lib/journey';
+import type { Level } from '../../data/types';
+import { journey, money } from '../../data/built';
 import { levelNav, type LevelNav } from '../../lib/levelNav';
-import { TYPE_STYLE, costLabel, dayLabel, formatDate, usd, typeColor } from '../../lib/format';
-import { TOPICS } from '../../lib/lessons';
+import { TYPE_STYLE, costLabel, dayLabel, formatDate } from '../../lib/format';
+import { TOPIC_LABEL } from '../../lib/lessons';
 import { LINKEDIN, PRODUCTION } from '../../lib/links';
-import { buildMoney, type Money } from '../../lib/money';
-import { blogPostingJsonLd, withBase } from '../../lib/seo';
+import { blogPostingJsonLd, levelPath, withBase, worldPath } from '../../lib/seo';
 import { bodyBlocks, levelLinks, readingMinutes, viewsNote } from '../../lib/story';
-import { earnedBadges } from '../../data/automatic';
 
-export const getStaticPaths = (() => {
-  const journey = buildJourney({ site, levels }, new Date());
-  const money = buildMoney({ startDate: site.startDate, ledger, income }, journey);
-  return journey.levels.map((level) => ({
-    params: { slug: level.slug },
-    props: { ...levelNav(journey, level.slug), day: journey.day, money },
-  }));
-}) satisfies GetStaticPaths;
+// Numbered levels, plus a page per goal: no number, date, World or share image of its own.
+export const getStaticPaths = (() => [
+  ...journey.levels.map((level) => ({ params: { slug: level.slug }, props: levelNav(journey, level.slug) })),
+  ...journey.goals.map((goal) => ({ params: { slug: goal.slug }, props: { level: goal } })),
+]) satisfies GetStaticPaths;
 
-const { level, world, prev, next, day, money } = Astro.props as LevelNav & { day: number; money: Money };
-const hud = [{ value: `Day ${day}` }, { value: usd(money.spent.amount), label: 'spent' }, { value: usd(money.earned), label: 'earned' }, { value: String(earnedBadges), label: 'badges' }];
+type Props = LevelNav | { level: Level; world?: undefined; prev?: undefined; next?: undefined };
+const { level, world, prev, next } = Astro.props as Props;
+const numbered = 'number' in level ? level : undefined;
 const cost = costLabel(money.levels[level.slug]);
-const t = { ...TYPE_STYLE[level.type], ...typeColor(level.type) };
+const t = TYPE_STYLE[level.type];
 const dates = level.endDate ? `${formatDate(level.date)} – ${formatDate(level.endDate)}` : formatDate(level.date);
-const topicLabel = (topic: string) => TOPICS.find((x) => x.topic === topic)?.label;
+const progress = level.goal?.target && `${(level.goal.progress ?? 0).toLocaleString('en-US')} / ${level.goal.target.toLocaleString('en-US')} ${level.goal.unit ?? ''}`.trim();
 const h2 = 'mt-3 mb-0 font-display text-[26px] font-bold';
 const base = import.meta.env.BASE_URL;
 const card = 'min-h-11 rounded-card border border-line bg-surface px-4 py-3 text-ink no-underline';
+const crumb = 'inline-flex min-h-11 items-center text-accent';
 ---
 
-<Layout title={level.seo.title} description={level.seo.description} ogType="article" image={levelImagePath(level.slug)} jsonLd={blogPostingJsonLd(level)} ideas={false}>
+<Layout
+  title={level.seo.title}
+  description={level.seo.description}
+  ogType="article"
+  image={numbered && levelImagePath(level.slug)}
+  jsonLd={numbered && blogPostingJsonLd(numbered)}
+  ideas={false}
+>
   <CompactBar
     slot="header"
-    hud={hud}
-    share={{ url: `${PRODUCTION}/levels/${level.slug}`, title: level.seo.title, text: `Level ${level.number}: ${level.title}` }}
+    share={{ url: PRODUCTION + levelPath(level.slug), title: level.seo.title, text: numbered ? `Level ${numbered.number}: ${level.title}` : `Goal: ${level.title}` }}
   />
   <div class="flex flex-wrap items-start gap-10 text-[17px] leading-relaxed">
     <article class="flex min-w-0 flex-[999_1_560px] flex-col gap-[18px]">
       <nav aria-label="Breadcrumb" class="text-sm text-muted">
-        <a href={withBase('/', base)} class="inline-flex min-h-11 items-center text-accent">Timeline</a> › World · {world.label} › Level {level.number}
+        <a href={withBase('/', base)} class={crumb}>Timeline</a> ›{' '}
+        {
+          numbered && world ? (
+            <>
+              <a href={withBase(worldPath(world.id), base)} class={crumb}>World · {world.label}</a> › Level {numbered.number}
+            </>
+          ) : (
+            'Goal'
+          )
+        }
       </nav>
       <div class="flex flex-wrap items-center gap-2.5 text-sm">
-        <span class="rounded-full px-2.5 py-0.5 font-bold" style={`color: ${t.fg}; background: ${t.bg}`}>
-          Level {level.number} · {t.label}
-        </span>
+        <TypeBadge type={level.type} number={numbered?.number} />
         <span class="text-muted">
-          <time datetime={level.date}>{dates}</time> · Day {dayLabel(level)} · {readingMinutes(level.body)} min read
+          {numbered && <><time datetime={level.date}>{dates}</time> · Day {dayLabel(numbered)} · </>}{readingMinutes(level.body)} min read
         </span>
       </div>
       <h1 class="m-0 font-display text-[clamp(32px,4.5vw,46px)] leading-[1.1] font-bold tracking-[-0.02em]">{level.title}</h1>
@@ -69,11 +77,11 @@ const card = 'min-h-11 rounded-card border border-line bg-surface px-4 py-3 text
         level.lessons?.map((l) => (
           <div class="rounded-card px-[18px] py-4" style={`background: ${t.bg}`}>
             <div class="text-[13px] font-bold uppercase" style={`color: ${t.fg}`}>
-              Lesson · {topicLabel(l.topic)}
+              Lesson · {TOPIC_LABEL[l.topic]}
             </div>
             <div class="text-[19px] leading-snug font-semibold">{l.text}</div>
             {l.note && <p class="mt-1 mb-0 text-[15px]">{l.note}</p>}
-            <a href={withBase(`/lessons#topic-${l.topic}`, base)} class="inline-flex min-h-11 items-center text-sm font-semibold text-accent">See all lessons →</a>
+            <a href={withBase(`/lessons/#topic-${l.topic}`, base)} class="inline-flex min-h-11 items-center text-sm font-semibold text-accent">See all lessons →</a>
           </div>
         ))
       }
@@ -88,35 +96,36 @@ const card = 'min-h-11 rounded-card border border-line bg-surface px-4 py-3 text
         }
       </div>
 
-      <nav aria-label="Other levels" class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3 border-t border-line pt-[18px]">
-        {
-          prev && (
-            <a href={withBase(`/levels/${prev.slug}`, base)} class={card}>
-              <span class="text-[13px] text-muted">← Level {prev.number}</span>
-              <br />
-              <b>{prev.title}</b>
-            </a>
-          )
-        }
-        {
-          next && (
-            <a href={withBase(`/levels/${next.slug}`, base)} class={`${card} text-right`}>
-              <span class="text-[13px] text-muted">Level {next.number} →</span>
-              <br />
-              <b>{next.title}</b>
-            </a>
-          )
-        }
-      </nav>
+      {
+        numbered && (
+          <nav aria-label="Other levels" class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3 border-t border-line pt-[18px]">
+            {prev && (
+              <a href={withBase(levelPath(prev.slug), base)} class={card}>
+                <span class="text-[13px] text-muted">← Level {prev.number}</span>
+                <br />
+                <b>{prev.title}</b>
+              </a>
+            )}
+            {next && (
+              <a href={withBase(levelPath(next.slug), base)} class={`${card} text-right`}>
+                <span class="text-[13px] text-muted">Level {next.number} →</span>
+                <br />
+                <b>{next.title}</b>
+              </a>
+            )}
+          </nav>
+        )
+      }
     </article>
 
     <aside class="flex min-w-0 flex-[1_1_260px] flex-col gap-3.5">
       <div class="rounded-card border border-line bg-surface p-4 text-[15px]">
-        <div class="mb-2 font-bold">Level stats</div>
+        <div class="mb-2 font-bold">{numbered ? 'Level stats' : 'Goal stats'}</div>
         <dl class="m-0 grid grid-cols-[auto_1fr] gap-x-3.5 gap-y-1.5">
           <dt class="text-muted">Type</dt><dd class="m-0">{t.label}</dd>
-          <dt class="text-muted">Day</dt><dd class="m-0">{dayLabel(level)}</dd>
-          <dt class="text-muted">Cost</dt><dd class="m-0">{cost || '$0'}</dd>
+          {numbered && <><dt class="text-muted">Day</dt><dd class="m-0">{dayLabel(numbered)}</dd></>}
+          {numbered && <><dt class="text-muted">Cost</dt><dd class="m-0">{cost || '$0'}</dd></>}
+          {progress && <><dt class="text-muted">Progress</dt><dd class="m-0">{progress}</dd></>}
           {
             level.stats?.map((s) => (
               <>
@@ -129,7 +138,7 @@ const card = 'min-h-11 rounded-card border border-line bg-surface px-4 py-3 text
           }
         </dl>
       </div>
-      <SharePreview slug={level.slug} alt={Object.values(levelCardText(level, money.spent.amount)).join('. ')} />
+      {numbered && <SharePreview slug={level.slug} alt={Object.values(levelCardText(numbered, money.spent.amount)).join('. ')} />}
       <a href={LINKEDIN} class="min-h-11 rounded-xl bg-accent px-4 py-3.5 text-center font-semibold text-on-accent no-underline">
         Hiring an AI engineer? Let's talk
       </a>

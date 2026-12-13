@@ -1,0 +1,16 @@
+---
+// The type badge in its tint: "Boss", or "Level 16 · Boss" when given a number.
+import type { LevelType } from '../data/types';
+import { TYPE_STYLE } from '../lib/format';
+
+interface Props {
+  type: LevelType;
+  number?: number;
+}
+const { type, number } = Astro.props;
+const t = TYPE_STYLE[type];
+---
+
+<span class="rounded-full px-2 py-0.5 font-bold" style={`color: ${t.fg}; background: ${t.bg}`}>
+  {number !== undefined && `Level ${number} · `}{t.label}
+</span>

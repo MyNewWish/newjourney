@@ -1,9 +1,10 @@
 ---
 // The level card overlay on the timeline: a native modal <dialog>, opened by LevelCardScript.
 import type { NumberedLevel } from '../lib/journey';
-import { TYPE_STYLE, dateLabel, dayLabel, typeColor } from '../lib/format';
-import { withBase } from '../lib/seo';
-import { levelLinks, viewsNote } from '../lib/story';
+import { dateLabel, dayLabel } from '../lib/format';
+import { levelPath, withBase } from '../lib/seo';
+import { bodyBlocks, levelLinks, viewsNote } from '../lib/story';
+import TypeBadge from './TypeBadge.astro';
 import Video from './Video.astro';
 
 interface Props {
@@ -11,7 +12,7 @@ interface Props {
   cost?: string; // for example "−$25.00 · refund pending"; empty when the level cost nothing
 }
 const { level, cost } = Astro.props;
-const t = { ...TYPE_STYLE[level.type], ...typeColor(level.type) };
+const story = bodyBlocks(level.body).find((b) => 'p' in b)?.p;
 const lesson = level.lessons?.[0];
 const button = 'inline-flex min-h-11 items-center rounded-[10px] px-3.5 text-sm font-semibold no-underline';
 ---
@@ -26,9 +27,7 @@ const button = 'inline-flex min-h-11 items-center rounded-[10px] px-3.5 text-sm 
   <div class="flex flex-col gap-3.5">
     <div class="flex items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2 text-[13px]">
-        <span class="rounded-full px-2 py-0.5 font-bold" style={`color: ${t.fg}; background: ${t.bg}`}>
-          Level {level.number} · {t.label}
-        </span>
+        <TypeBadge type={level.type} number={level.number} />
         <span class="text-muted"><time datetime={level.date}>{dateLabel(level)}</time> · Day {dayLabel(level)}</span>
       </div>
       <button
@@ -41,9 +40,9 @@ const button = 'inline-flex min-h-11 items-center rounded-[10px] px-3.5 text-sm 
       </button>
     </div>
     <h2 id={`card-title-${level.slug}`} class="m-0 font-display text-[26px] leading-[1.2] font-bold">{level.title}</h2>
-    <p class="m-0 text-body">{level.body.split(/\n\s*\n/)[0]}</p>
+    {story && <p class="m-0 text-body">{story}</p>}
     {level.video && <Video video={level.video} title={level.title} note={viewsNote(level)} />}
-    {cost && <div class="rounded-[10px] bg-[var(--type-trap-bg)] px-3 py-2.5 text-sm font-semibold text-[var(--type-trap)]">This level cost {cost}</div>}
+    {cost && <div class="rounded-[10px] bg-soft px-3 py-2.5 text-sm font-semibold text-ink">This level cost {cost}</div>}
     {
       lesson && (
         <div class="border-t border-line pt-3">
@@ -54,7 +53,7 @@ const button = 'inline-flex min-h-11 items-center rounded-[10px] px-3.5 text-sm 
     }
     <div class="flex flex-wrap gap-2.5">
       {levelLinks(level).map((l) => <a href={l.href} class={`${button} border border-edge`}>{l.label}</a>)}
-      <a href={withBase(`/levels/${level.slug}`, import.meta.env.BASE_URL)} class={`${button} bg-accent text-on-accent`}>Read the full story →</a>
+      <a href={withBase(levelPath(level.slug), import.meta.env.BASE_URL)} class={`${button} bg-accent text-on-accent`}>Read the full story →</a>
     </div>
   </div>
 </dialog>

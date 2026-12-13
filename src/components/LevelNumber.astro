@@ -1,0 +1,24 @@
+---
+// The level number in a ring of its type color: the map node, or a smaller one in compact rows.
+import type { LevelType } from '../data/types';
+import { TYPE_STYLE } from '../lib/format';
+
+interface Props {
+  type: LevelType;
+  number: number;
+  small?: boolean;
+}
+const { type, number, small } = Astro.props;
+const { fg } = TYPE_STYLE[type];
+---
+
+<span
+  class:list={[
+    'flex items-center justify-center rounded-full font-bold',
+    small ? 'size-8 border-2 text-[13px]' : 'size-10 border-[3px] bg-surface font-display text-[15px]',
+  ]}
+  style={`border-color: ${fg}; color: ${fg}`}
+>
+  <span class="sr-only">Level </span>
+  {number}
+</span>

@@ -2,9 +2,8 @@
 // Set NEWJOURNEY_OFFLINE=1 to skip the network and build from the snapshot (tests do this).
 import { buildBadges, collectPickups, type Repo, type Video } from '../lib/achievements';
 import { fetchRepos, fetchVideos, withSnapshot } from '../lib/fetchers';
-import { buildMoney } from '../lib/money';
 import { achievements } from './achievements';
-import { income } from './income';
+import { money } from './built';
 import { channels } from './channels';
 import { site } from './site';
 
@@ -30,6 +29,5 @@ export const videos: Video[] = await withSnapshot<Video>(
 );
 
 export const pickups = collectPickups({ repos, videos }, site.startDate);
-const { earned } = buildMoney({ startDate: site.startDate, ledger: [], income }, { worlds: [] });
-export const badges = buildBadges({ pickups, achievements, earned });
+export const badges = buildBadges({ pickups, achievements, earned: money.earned });
 export const earnedBadges = badges.filter((b) => b.earned).length;

@@ -1,5 +1,6 @@
 import type { Achievement } from '../data/types';
-import { monthDay } from './format';
+import { epochDay } from './days';
+import { earnedLabel, monthDay, usd } from './format';
 import type { NumberedLevel, World } from './journey';
 
 // Automatic pickups (repos, videos), coins on the Timeline, and badges. Pure: no I/O, no clock reads.
@@ -45,12 +46,10 @@ export function collectPickups({ repos, videos }: { repos: Repo[]; videos: Video
 
 export type RailEntry = { level: NumberedLevel } | { coin: Pickup };
 
-const DAY_MS = 86_400_000;
-
 // The World's levels with its pickups as coins between them, newest first.
 // A coin on the same date as a level sits just below that level.
 export function placeCoins(world: World, pickups: Pickup[], startDate: string): RailEntry[] {
-  const day = (iso: string) => (Date.parse(iso) - Date.parse(startDate)) / DAY_MS;
+  const day = (iso: string) => epochDay(iso) - epochDay(startDate);
   const coins = pickups.filter((p) => day(p.date) >= world.days.from && day(p.date) <= world.days.to);
   return [
     ...world.levels.map((level) => ({ date: level.date, rank: 0, entry: { level } })),
@@ -68,7 +67,6 @@ export interface Badge {
 }
 
 const count = (n: number) => n.toLocaleString('en-US');
-const dollars = (n: number) => (n === 0 ? '$0' : `$${n.toFixed(2)}`);
 
 // Automatic badges come from the pickups and income; hand-entered ones from typed data.
 // Earned badges first, then locked; each group keeps this order.
@@ -92,7 +90,7 @@ export function buildBadges({ pickups, achievements, earned }: { pickups: Pickup
     counted('video', 10, '10', '10 videos'),
     counted('video', 50, '50', '50 videos'),
     counted('video', 100, '100', '100 videos'),
-    { mark: '$1', title: 'First dollar earned', note: firstDollar ? `${dollars(earned)} so far` : `${dollars(earned)} / $1`, earned: firstDollar },
+    { mark: '$1', title: 'First dollar earned', note: firstDollar ? earnedLabel(earned) : `${usd(earned)} / $1`, earned: firstDollar },
     ...achievements.map(({ mark, title, note, date, progress }) => ({
       mark,
       title,

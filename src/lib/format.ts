@@ -4,7 +4,7 @@ import type { NumberedLevel } from './journey';
 export const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
-export const monthDay =(iso: string) =>
+export const monthDay = (iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
 // 'Dec 12', 'Dec 8–11', or 'Nov 30 – Dec 2'
@@ -17,19 +17,19 @@ export function dateLabel({ date, endDate }: NumberedLevel): string {
 
 export const dayLabel = ({ day, endDay }: NumberedLevel) => (endDay === undefined ? `${day}` : `${day}–${endDay}`);
 
-// Badge text on tint; all pass 4.5:1 (spec Section 3).
-// Page colors that follow dark mode (global.css); TYPE_STYLE keeps the light hex for build-time images.
-export const typeColor = (type: LevelType) => ({ fg: `var(--type-${type})`, bg: `var(--type-${type}-bg)` });
+const TYPE_LABEL: Record<LevelType, string> = { cleared: 'Cleared', boss: 'Boss', experiment: 'Experiment', trap: 'Trap', goal: 'Goal' };
 
-export const TYPE_STYLE: Record<LevelType, { label: string; fg: string; bg: string }> = {
-  cleared: { label: 'Cleared', fg: '#2f5bd3', bg: '#e9eefc' },
-  boss: { label: 'Boss', fg: '#6b3fc2', bg: '#f0eafc' },
-  experiment: { label: 'Experiment', fg: '#0f766e', bg: '#e2f3f0' },
-  trap: { label: 'Trap', fg: '#b54708', bg: '#fdefe3' },
-  goal: { label: 'Goal', fg: '#5d6170', bg: '#f3f1ec' },
-};
+// Badge text on tint; all pass 4.5:1 (spec Section 3). Colors follow dark mode (global.css).
+export const TYPE_STYLE = Object.fromEntries(
+  Object.entries(TYPE_LABEL).map(([type, label]) => [type, { label, fg: `var(--type-${type})`, bg: `var(--type-${type}-bg)` }]),
+) as Record<LevelType, { label: string; fg: string; bg: string }>;
 
-export const usd = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+// '$0' for nothing, otherwise to the cent: '$1,234.50'.
+export const usd = (n: number) =>
+  n === 0 ? '$0' : `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+// Earned reads the same everywhere (spec Section 6).
+export const earnedLabel = (n: number) => `${usd(n)} — so far`;
 
 // '−$94.82' or '−$25.00 · refund pending'; '' when the level cost nothing.
 export const costLabel = (cost?: { amount: number; pendingRefund: number }) =>

@@ -1,13 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Hud from '../components/Hud.astro';
 import Tabs from '../components/Tabs.astro';
-import { levels } from '../data/levels';
-import { site } from '../data/site';
-import { buildJourney } from '../lib/journey';
+import { journey } from '../data/built';
 import { TYPE_STYLE } from '../lib/format';
-import { withBase } from '../lib/seo';
+import { levelPath, withBase } from '../lib/seo';
 
-const { topics } = buildJourney({ site, levels }, new Date());
+const { topics } = journey;
 const lessonCount = (n: number) => (n === 1 ? '1 lesson' : `${n} lessons`);
 ---
 
@@ -16,7 +15,7 @@ const lessonCount = (n: number) => (n === 1 ? '1 lesson' : `${n} lessons`);
   description="Every lesson from a real restart after a Microsoft layoff, grouped by topic, each linked to the level where it happened."
 >
   <h1 class="sr-only">Lessons</h1>
-  <Tabs current="lessons" />
+  <Hud><Tabs current="lessons" /></Hud>
 
   <div class="mt-7 flex flex-col gap-7">
     <p class="m-0 max-w-[640px] text-muted">
@@ -35,7 +34,7 @@ const lessonCount = (n: number) => (n === 1 ? '1 lesson' : `${n} lessons`);
                   <p class="m-0 text-base leading-[1.4] font-semibold">{l.text}</p>
                   {l.note && <p class="m-0 text-sm text-muted">{l.note}</p>}
                   <a
-                    href={withBase(`/levels/${l.level.slug}`, import.meta.env.BASE_URL)}
+                    href={withBase(levelPath(l.level.slug), import.meta.env.BASE_URL)}
                     class="inline-flex min-h-11 items-center self-start text-[13px] font-semibold text-accent no-underline hover:underline"
                   >
                     From level {l.level.number} · {TYPE_STYLE[l.level.type].label}: {l.level.title} →

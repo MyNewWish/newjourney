@@ -8,7 +8,7 @@ const level = (over: Partial<NumberedLevel>): NumberedLevel =>
 describe('levelCardText', () => {
   it.each([
     [level({}), 530.87, 'LEVEL 15 · BOSS DEFEATED', 'Day 51 · $530.87 spent · newjourney.mynewwish.com'],
-    [level({ type: 'cleared', number: 1, day: 0 }), 0, 'LEVEL 1 · CLEARED', 'Day 0 · $0.00 spent · newjourney.mynewwish.com'],
+    [level({ type: 'cleared', number: 1, day: 0 }), 0, 'LEVEL 1 · CLEARED', 'Day 0 · $0 spent · newjourney.mynewwish.com'],
     [level({ type: 'trap', number: 17, day: 52 }), 1234.5, 'LEVEL 17 · TRAP', 'Day 52 · $1,234.50 spent · newjourney.mynewwish.com'],
     [level({ type: 'experiment', number: 13, day: 48, endDay: 51 }), 10, 'LEVEL 13 · EXPERIMENT', 'Day 48–51 · $10.00 spent · newjourney.mynewwish.com'],
   ])('%#: %s', (l, spent, kicker, footer) => {

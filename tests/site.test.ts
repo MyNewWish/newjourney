@@ -30,6 +30,9 @@ const jsonLdTypes = (html: string) =>
     .map((n: { '@type': string }) => n['@type']);
 
 const numbered = levels.filter((l) => l.type !== 'goal');
+const goals = levels.filter((l) => l.type === 'goal');
+// Visible text of some HTML, for phrases split across elements.
+const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
 beforeAll(() => {
   build('production');
@@ -45,12 +48,43 @@ describe('built site', () => {
   it.each(numbered.map((l) => [l.slug, l.title]))('has a level page and a home link for %s', (slug, title) => {
     expect(existsSync(`dist/levels/${slug}/index.html`)).toBe(true);
     expect(readBuiltHtml(`levels/${slug}/`)).toContain(title);
-    expect(home).toContain(`href="/levels/${slug}"`);
+    expect(home).toContain(`href="/levels/${slug}/"`);
+  });
+
+  it('links every internal page with the trailing slash its canonical URL has', () => {
+    for (const path of pagePaths('production')) {
+      const links = readBuiltHtml(path.slice(1)).match(/href="\/(levels|worlds|lessons|achievements)[^"#]*/g) ?? [];
+      expect(links.filter((l) => !l.endsWith('/')), path).toEqual([]);
+    }
+  });
+
+  it.each(goals.map((g) => [g.slug, g] as const))('has a goal page for %s, with a Goal badge and no level number', (slug, goal) => {
+    const page = readBuiltHtml(`levels/${slug}/`);
+    expect(page).toMatch(new RegExp(`<h1[^>]*>${goal.title}</h1>`));
+    expect(page).toMatch(/<span class="rounded-full[^>]*>\s*Goal\s*<\/span>/);
+    expect(text(page)).not.toMatch(/Level \d/);
+    expect(page).toContain(goal.body.split('\n').at(-1)); // the story, down to its last line
+  });
+
+  it('links each goal card on home to its page, or to its url when it opens a link', () => {
+    for (const g of goals) {
+      const href = g.opens === 'link' ? g.url! : `/levels/${g.slug}/`;
+      const card = home.slice(home.indexOf(`href="${href}"`));
+      expect(card.indexOf('Next goal · locked'), g.slug).toBeGreaterThan(0);
+      expect(card.indexOf('Next goal · locked')).toBeLessThan(card.indexOf('</a>'));
+    }
+  });
+
+  it('links each World hub page from home, and has no Your ideas section on hub pages', () => {
+    for (const path of pagePaths('production').filter((p) => p.startsWith('/worlds/'))) {
+      expect(home).toContain(`href="${path}"`);
+      expect(readBuiltHtml(path.slice(1))).not.toContain('YOUR IDEAS');
+    }
   });
 
   it('lists levels newest first on home', () => {
-    expect(home.indexOf('href="/levels/enrolled-in-claude-pro"')).toBeLessThan(
-      home.indexOf('href="/levels/laid-off-from-microsoft"'),
+    expect(home.indexOf('href="/levels/enrolled-in-claude-pro/"')).toBeLessThan(
+      home.indexOf('href="/levels/laid-off-from-microsoft/"'),
     );
   });
 
@@ -95,9 +129,18 @@ describe('built site', () => {
     expect(page).toContain(REPO);
     expect(page).toContain('Share level');
     expect(page).not.toContain('Hire me<');
-    const url = enc('https://newjourney.mynewwish.com/levels/enrolled-in-claude-pro');
+    const url = enc('https://newjourney.mynewwish.com/levels/enrolled-in-claude-pro/');
     expect(page).toContain(`href="https://www.linkedin.com/sharing/share-offsite/?url=${url}"`);
     expect(page).toContain(`href="https://www.facebook.com/sharer/sharer.php?u=${url}"`);
+    expect(attr(page, /<link rel="canonical" href="([^"]*)"/)).toBe(decodeURIComponent(url));
+  });
+
+  it('reads the compact bar like the HUD: live Day N, refund pending, Earned and the build date', () => {
+    const bar = readBuiltHtml('levels/enrolled-in-claude-pro/').match(/<header.*?<\/header>/s)?.[0] ?? '';
+    expect(bar).toMatch(/<span[^>]*data-day-n[^>]*>\d+<\/span>/);
+    expect(text(bar)).toContain('incl. $25.00 refund pending');
+    expect(text(bar)).toContain('Earned $0 — so far');
+    expect(text(bar)).toMatch(/updated [A-Z][a-z]{2} \d{1,2}, \d{4}/);
   });
 
   it('shows the HUD tiles from the ledger, with Day N and the build date', () => {
@@ -105,8 +148,7 @@ describe('built site', () => {
     expect(hud).toContain('$530.87');
     expect(hud).toContain('incl. $25.00 refund pending');
     expect(hud).toMatch(/<span[^>]*data-day-n[^>]*>\d+<\/span>/);
-    expect(hud).toContain('Earned');
-    expect(hud).toContain('$0');
+    expect(text(hud)).toContain('Earned $0 — so far');
     expect(hud).toContain('Achievements');
     expect(hud).toMatch(/updated [A-Z][a-z]{2} \d{1,2}, \d{4}/);
   });
@@ -157,11 +199,15 @@ describe('built site', () => {
     ['', 'Timeline'],
     ['lessons/', 'Lessons'],
     ['achievements/', 'Achievements'],
-  ])('tabs link to their routes and mark the current one on /%s', (path, current) => {
-    const nav = readBuiltHtml(path).match(/<nav aria-label="Views".*?<\/nav>/s)?.[0] ?? '';
+  ])('shows the HUD with the tabs below it, linking to their routes and marking the current one, on /%s', (path, current) => {
+    const page = readBuiltHtml(path);
+    const hud = page.slice(page.indexOf('id="hud"'));
+    expect(page).toContain('id="hud"');
+    expect(hud).toContain('id="spent-toggle"');
+    const nav = hud.match(/<nav aria-label="Views".*?<\/nav>/s)?.[0] ?? '';
     expect(nav).toMatch(/href="\/"[^>]*>\s*Timeline/);
-    expect(nav).toMatch(/href="\/lessons"[^>]*>\s*Lessons/);
-    expect(nav).toMatch(/href="\/achievements"[^>]*>\s*Achievements/);
+    expect(nav).toMatch(/href="\/lessons\/"[^>]*>\s*Lessons/);
+    expect(nav).toMatch(/href="\/achievements\/"[^>]*>\s*Achievements/);
     expect(nav.match(/aria-current="page"/g)).toHaveLength(1);
     expect(nav).toMatch(new RegExp(`aria-current="page"[^>]*>\\s*${current}`));
   });
@@ -185,7 +231,7 @@ describe('built site', () => {
 
     it('links each lesson back to its level', () => {
       expect(page).toMatch(
-        /A Washington LLC costs \$200 to file online\.[\s\S]*?href="\/levels\/filed-mynewwish-llc"[^>]*>\s*From level \d+ · Cleared: Filed MyNewWish LLC →/,
+        /A Washington LLC costs \$200 to file online\.[\s\S]*?href="\/levels\/filed-mynewwish-llc\/"[^>]*>\s*From level \d+ · Cleared: Filed MyNewWish LLC →/,
       );
     });
   });
@@ -215,7 +261,7 @@ describe('level card and level page', () => {
     expect(card).toContain('The off-key Old MacDonald');
     expect(card).toContain('always set keyscale for a known tune');
     expect(card).toContain('href="https://github.com/MyNewWish/comfy-gateway/pull/74"');
-    expect(card).toMatch(/href="\/levels\/the-off-key-old-macdonald"[^>]*>Read the full story →/);
+    expect(card).toMatch(/href="\/levels\/the-off-key-old-macdonald\/"[^>]*>Read the full story →/);
     expect(card).toMatch(/aria-label="Close"[^>]*class="[^"]*size-11/);
   });
 
@@ -224,14 +270,27 @@ describe('level card and level page', () => {
     expect(cardFor(home, 'the-off-key-old-macdonald')).not.toContain('This level cost');
   });
 
+  it('styles costs neutrally: the trap color only on trap levels and the Traps bar', () => {
+    const card = cardFor(home, 'gemini-sent-me-to-the-wrong-google-console');
+    expect(card.slice(card.indexOf('<h2'))).not.toContain('type-trap');
+    const map = home.slice(home.indexOf('id="current-world"'), home.indexOf('id="inventory"'));
+    const costs = map.match(/<span[^>]*>[^<]*−\$[^<]*<\/span>/g) ?? [];
+    expect(costs.length).toBeGreaterThan(0);
+    for (const cost of costs) expect(cost).not.toContain('type-trap');
+  });
+
+  it('shows the first paragraph of the story on a card, never a raw markdown heading', () => {
+    expect(home).not.toMatch(/<p class="m-0 text-body">\s*##/);
+  });
+
   it('shows a private level as a card with no repo or site links', () => {
     const card = cardFor(home, 'videoagent');
     expect(card).toContain('VideoAgent');
-    expect(card.match(/href="[^"]*"/g)).toEqual(['href="/levels/videoagent"']);
+    expect(card.match(/href="[^"]*"/g)).toEqual(['href="/levels/videoagent/"']);
   });
 
   it('builds the level page article in the approved layout', () => {
-    expect(boss).toMatch(/aria-label="Breadcrumb"[\s\S]*Timeline[\s\S]*World · Dec 7–13[\s\S]*Level 16/);
+    expect(boss).toMatch(/aria-label="Breadcrumb"[\s\S]*Timeline[\s\S]*href="\/worlds\/2026-w50\/"[^>]*>World · Dec 7–13<\/a>[\s\S]*Level 16/);
     expect(boss).toMatch(/Dec 11, 2026(<\/time>)? · Day 51 · \d+ min read/);
     expect(boss).toMatch(/<h1[^>]*>The off-key Old MacDonald<\/h1>/);
     expect(boss).toContain('Two hours later: it was the key.');
@@ -351,7 +410,7 @@ describe.each(['production', 'ghpages'] as const)('SEO on %s', (target) => {
   it('builds home, every level page and a hub page per World', () => {
     const paths = pagePaths(target);
     expect(paths).toContain('/');
-    for (const l of numbered) expect(paths).toContain(`/levels/${l.slug}/`);
+    for (const l of levels) expect(paths).toContain(`/levels/${l.slug}/`);
     expect(paths).toContain('/worlds/2026-w50/');
     expect(paths).toContain('/worlds/2026-10/');
   });
@@ -396,7 +455,7 @@ describe.each(['production', 'ghpages'] as const)('SEO on %s', (target) => {
     for (const { path, html } of pages()) {
       const types = jsonLdTypes(html);
       expect(types, path).toEqual(expect.arrayContaining(['Person', 'Organization']));
-      expect(types.includes('BlogPosting'), path).toBe(path.startsWith('/levels/'));
+      expect(types.includes('BlogPosting'), path).toBe(numbered.some((l) => path === `/levels/${l.slug}/`));
     }
   });
 
@@ -417,7 +476,8 @@ describe.each(['production', 'ghpages'] as const)('SEO on %s', (target) => {
   it('gives every page a large production share image that exists in the build, its own one on level pages', () => {
     for (const { path, html } of pages()) {
       const image = attr(html, /<meta property="og:image" content="([^"]*)"/);
-      const own = path.startsWith('/levels/') ? `/og/levels/${path.split('/')[2]}.png` : '/og/home.png';
+      // Goal pages use the home image: a goal has no level number for a card of its own.
+      const own = numbered.some((l) => path === `/levels/${l.slug}/`) ? `/og/levels/${path.split('/')[2]}.png` : '/og/home.png';
       expect(image, path).toBe(PROD + own);
       expect(attr(html, /<meta name="twitter:image" content="([^"]*)"/), path).toBe(image);
       expect(attr(html, /<meta name="twitter:card" content="([^"]*)"/), path).toBe('summary_large_image');
@@ -436,7 +496,7 @@ describe.each(['production', 'ghpages'] as const)('SEO on %s', (target) => {
 
   it(target === 'production' ? 'links without a base path': 'applies the /newjourney/ base path to links', () => {
     const prefix = target === 'ghpages' ? '/newjourney' : '';
-    expect(read(target, 'index.html')).toContain(`href="${prefix}/levels/${numbered[0].slug}"`);
+    expect(read(target, 'index.html')).toContain(`href="${prefix}/levels/${numbered[0].slug}/"`);
     for (const { path, html } of pages()) {
       const rootLinks = html.match(/(href|src)="\/[^"]*"/g) ?? [];
       expect(rootLinks.filter((l) => !l.includes(`="${prefix}/`)), path).toEqual([]);

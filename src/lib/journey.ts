@@ -1,4 +1,5 @@
 import type { Level, SiteSettings } from '../data/types';
+import { DAY_MS, daysSince, epochDay } from './days';
 import { groupLessons, type TopicLessons } from './lessons';
 
 export interface JourneyData {
@@ -29,13 +30,10 @@ export interface Journey {
   topics: TopicLessons[]; // lessons by topic, fixed order
 }
 
-const DAY_MS = 86_400_000;
 const MAX_LEVELS_PER_MONTH_WORLD = 6;
 const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-// Dates are handled as UTC epoch days.
-// shortcut: counts UTC calendar days, upgrade if a Pacific-time cutoff matters
-const epochDay = (iso: string) => Math.floor(Date.parse(iso) / DAY_MS);
+// Dates are handled as UTC epoch days (src/lib/days.ts).
 const dateOf = (day: number) => new Date(day * DAY_MS);
 const mondayOf = (day: number) => day - ((day + 3) % 7); // epoch day 0 was a Thursday
 
@@ -95,7 +93,7 @@ export function buildJourney({ site, levels }: JourneyData, buildDate: Date): Jo
 
   const newestFirst = [...oldestFirst].reverse();
   return {
-    day: buildDay - startDay,
+    day: daysSince(site.startDate, buildDate.getTime()),
     goals: levels.filter((l) => l.type === 'goal'),
     levels: newestFirst,
     worlds,

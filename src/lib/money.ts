@@ -1,4 +1,5 @@
 import type { Category, Charge, Income } from '../data/types';
+import { epochDay } from './days';
 import type { World } from './journey';
 
 export interface Cost {
@@ -21,8 +22,6 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   publishing: 'Publishing & stores',
   traps: 'Traps',
 };
-
-const DAY_MS = 86_400_000;
 
 // Sums in whole cents so totals are exact. Recurring hints are never expanded.
 function total(entries: Income[]): Cost {
@@ -48,7 +47,7 @@ export function buildMoney(
   { startDate, ledger, income }: { startDate: string; ledger: Charge[]; income: Income[] },
   { worlds }: { worlds: Pick<World, 'id' | 'days'>[] },
 ): Money {
-  const dayOf = (iso: string) => (Date.parse(iso) - Date.parse(startDate)) / DAY_MS;
+  const dayOf = (iso: string) => epochDay(iso) - epochDay(startDate);
   const counted = ledger.filter((c) => c.status !== 'refunded');
   return {
     spent: total(ledger),

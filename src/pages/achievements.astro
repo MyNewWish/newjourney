@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Hud from '../components/Hud.astro';
 import Tabs from '../components/Tabs.astro';
 import { badges, earnedBadges, pickups } from '../data/automatic';
 import { monthDay } from '../lib/format';
@@ -12,7 +13,7 @@ const locked = badges.length - earnedBadges;
   description="Badges earned and still locked on a real restart after a Microsoft layoff, plus every new repo and video, picked up automatically."
 >
   <h1 class="sr-only">Achievements</h1>
-  <Tabs current="achievements" />
+  <Hud><Tabs current="achievements" /></Hud>
 
   <div class="mt-7 flex flex-col gap-7">
     <p class="m-0 text-muted">

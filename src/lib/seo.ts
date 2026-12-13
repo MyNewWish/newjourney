@@ -1,6 +1,6 @@
 // Pure SEO helpers: build-target settings, URLs, JSON-LD, sitemap and RSS. No I/O, no clock reads.
 import type { NumberedLevel } from './journey';
-import { PRODUCTION } from './links';
+import { HOME_SHARE_TEXT, PRODUCTION, PROFILE } from './links';
 
 export interface TargetConfig {
   site: string;
@@ -16,7 +16,7 @@ export function targetConfig(env: string | undefined): TargetConfig {
 
 const trimBase = (base: string) => base.replace(/\/$/, '');
 
-// Internal link with the base path, for example '/levels/a' -> '/newjourney/levels/a' on ghpages.
+// Internal link with the base path, for example '/levels/a/' -> '/newjourney/levels/a/' on ghpages.
 export const withBase = (path: string, base: string) => trimBase(base) + path;
 
 // Canonical URLs always point at production, on both targets.
@@ -40,7 +40,7 @@ export const siteJsonLd = () => [
     name: 'Canhua Li',
     jobTitle: 'AI engineer',
     url: PRODUCTION,
-    sameAs: ['https://licanhuadev.github.io/profile/'],
+    sameAs: [PROFILE],
     worksFor: { '@id': ORG_ID },
   },
   {
@@ -85,7 +85,7 @@ export const rssXml = (levels: NumberedLevel[]) =>
 <channel>
   <title>New Journey · Canhua Li</title>
   <link>${PRODUCTION}/</link>
-  <description>Laid off from Microsoft, building MyNewWish: a real restart, one level at a time.</description>
+  <description>${HOME_SHARE_TEXT}.</description>
   <language>en</language>
 ${levels
   .map((l) => {

@@ -1,14 +1,15 @@
 import type { Topic } from '../data/types';
 import type { NumberedLevel } from './journey';
 
-// Fixed display order (spec Section 8).
-export const TOPICS: { topic: Topic; label: string }[] = [
-  { topic: 'ai-tools', label: 'AI tools' },
-  { topic: 'business', label: 'Starting a business' },
-  { topic: 'content', label: 'Content creation' },
-  { topic: 'job-search', label: 'Job search' },
-  { topic: 'money', label: 'Money' },
-];
+// In the fixed display order (spec Section 8).
+export const TOPIC_LABEL: Record<Topic, string> = {
+  'ai-tools': 'AI tools',
+  business: 'Starting a business',
+  content: 'Content creation',
+  'job-search': 'Job search',
+  money: 'Money',
+};
+export const TOPICS = Object.entries(TOPIC_LABEL).map(([topic, label]) => ({ topic: topic as Topic, label }));
 
 export interface Lesson {
   text: string;
