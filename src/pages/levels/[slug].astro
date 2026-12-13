@@ -2,6 +2,8 @@
 import type { GetStaticPaths } from 'astro';
 import Layout from '../../layouts/Layout.astro';
 import CompactBar from '../../components/CompactBar.astro';
+import SharePreview from '../../components/SharePreview.astro';
+import { levelCardText, levelImagePath } from '../../lib/shareImage';
 import { levels } from '../../data/levels';
 import { site } from '../../data/site';
 import { buildJourney, type NumberedLevel } from '../../lib/journey';
@@ -27,17 +29,22 @@ const hud = [{ value: `Day ${day}` }, { value: usd(money.spent.amount), label: '
 const paragraphs = level.body.split(/\n\s*\n/);
 ---
 
-<Layout title={level.seo.title} description={level.seo.description} ogType="article" jsonLd={blogPostingJsonLd(level)} ideas={false}>
+<Layout title={level.seo.title} description={level.seo.description} ogType="article" image={levelImagePath(level.slug)} jsonLd={blogPostingJsonLd(level)} ideas={false}>
   <CompactBar
     slot="header"
     hud={hud}
     share={{ url: `${PRODUCTION}/levels/${level.slug}`, title: level.seo.title, text: `Level ${level.number}: ${level.title}` }}
   />
-  <article>
+  <div class="flex flex-wrap items-start gap-8">
+  <article class="min-w-0 flex-[2_1_480px]">
     <p class="text-sm text-[#5d6170]">
       Level {level.number} · <time datetime={level.date}>{formatDate(level.date)}</time>
     </p>
     <h1 class="text-3xl font-bold">{level.title}</h1>
     {paragraphs.map((p) => <p class="mt-4">{p}</p>)}
   </article>
+  <aside class="flex min-w-0 flex-[1_1_260px] flex-col gap-3.5">
+    <SharePreview slug={level.slug} alt={Object.values(levelCardText(level, money.spent.amount)).join('. ')} />
+  </aside>
+  </div>
 </Layout>
