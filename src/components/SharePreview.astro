@@ -1,0 +1,24 @@
+---
+// Level page side column card: a preview of the level's own share image (spec Section 15).
+import { withBase } from '../lib/seo';
+import { levelImagePath } from '../lib/shareImage';
+
+interface Props {
+  slug: string;
+  alt: string;
+}
+const { slug, alt } = Astro.props;
+---
+
+<div class="rounded-card border border-line bg-surface p-4">
+  <h2 class="mb-2.5 text-[15px] font-bold">Share card preview</h2>
+  <img
+    src={withBase(levelImagePath(slug), import.meta.env.BASE_URL)}
+    alt={alt}
+    width="1200"
+    height="630"
+    loading="lazy"
+    class="h-auto w-full rounded-[10px]"
+  />
+  <p class="mt-2 text-[13px] text-muted">Generated at build time for LinkedIn and X.</p>
+</div>
