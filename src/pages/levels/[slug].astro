@@ -1,0 +1,28 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import { levels } from '../../data/levels';
+import { site } from '../../data/site';
+import { buildJourney, type NumberedLevel } from '../../lib/journey';
+import { formatDate } from '../../lib/format';
+
+export const getStaticPaths = (() =>
+  buildJourney({ site, levels }, new Date()).levels.map((level) => ({
+    params: { slug: level.slug },
+    props: { level },
+  }))) satisfies GetStaticPaths;
+
+const { level } = Astro.props as { level: NumberedLevel };
+// shortcut: body rendered as plain paragraphs, upgrade to a markdown renderer when bodies use markdown syntax
+const paragraphs = level.body.split(/\n\s*\n/);
+---
+
+<Layout title={level.seo.title} description={level.seo.description}>
+  <article>
+    <p class="text-sm text-[#5d6170]">
+      Level {level.number} · <time datetime={level.date}>{formatDate(level.date)}</time>
+    </p>
+    <h1 class="text-3xl font-bold">{level.title}</h1>
+    {paragraphs.map((p) => <p class="mt-4">{p}</p>)}
+  </article>
+</Layout>

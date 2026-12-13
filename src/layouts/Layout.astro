@@ -1,0 +1,24 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </head>
+  <body class="mx-auto max-w-2xl px-4 py-8 bg-[#fbfaf7] text-[#1c1d21]">
+    <header class="mb-8"><a href="/" class="font-bold">New Journey · Canhua Li</a></header>
+    <main><slot /></main>
+  </body>
+</html>

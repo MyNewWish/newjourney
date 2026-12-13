@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { levels } from '../data/levels';
+import { site } from '../data/site';
+import { buildJourney } from '../lib/journey';
+import { formatDate } from '../lib/format';
+
+const journey = buildJourney({ site, levels }, new Date());
+---
+
+<Layout
+  title="Laid Off from Microsoft → Building MyNewWish: A Real Restart Journey | Canhua Li"
+  description="A real restart after a Microsoft layoff: every date, dollar and mistake, one level at a time."
+>
+  <h1 class="text-3xl font-bold">Laid off from Microsoft.<br />Building MyNewWish.</h1>
+  <p class="mt-2 text-[#5d6170]">Day {journey.day}</p>
+  <ol class="mt-8 space-y-4">
+    {
+      journey.levels.map((level) => (
+        <li>
+          <a href={`/levels/${level.slug}`} class="block rounded-[14px] border border-[#e6e3dc] bg-white p-4">
+            <span class="text-sm text-[#5d6170]">
+              Level {level.number} · <time datetime={level.date}>{formatDate(level.date)}</time>
+            </span>
+            <h2 class="text-lg font-bold">{level.title}</h2>
+            <p>{level.summary}</p>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</Layout>

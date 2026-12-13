@@ -1,0 +1,27 @@
+export type LevelType = 'cleared' | 'boss' | 'experiment' | 'trap' | 'goal';
+export type Opens = 'card' | 'game' | 'link';
+export type Topic = 'ai-tools' | 'business' | 'content' | 'job-search' | 'money';
+
+export interface Level {
+  slug: string; // permanent URL, never change
+  date: string; // ISO yyyy-mm-dd
+  endDate?: string;
+  title: string;
+  type: LevelType;
+  opens: Opens;
+  summary: string;
+  body: string; // markdown
+  url?: string;
+  links?: { label: string; href: string }[];
+  video?: { id: string; start?: number };
+  experiment?: { hypothesis: string; a: string; b: string; result: string };
+  goal?: { progress?: number; target?: number; unit?: string };
+  lessons?: { text: string; topic: Topic; note?: string }[];
+  stats?: { label: string; value: string; asOf: string }[];
+  private?: boolean;
+  seo: { title: string; description: string; keyphrase: string };
+}
+
+export interface SiteSettings {
+  startDate: string; // Day 0, ISO yyyy-mm-dd
+}
