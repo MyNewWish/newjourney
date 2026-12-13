@@ -1,7 +1,8 @@
 import type { Level } from './types';
 
 // Hand-written story, oldest first. Order matters only for levels on the same date
-// (earlier entry = lower level number). Draft text: Canhua edits for voice before launch.
+// (earlier entry = lower level number). Bodies are drafts from the facts in the spec (Sections 11–12):
+// Canhua edits them for voice before launch. The first paragraph of each body is the card's short story.
 export const levels: Level[] = [
   {
     slug: 'laid-off-from-microsoft',
@@ -10,11 +11,35 @@ export const levels: Level[] = [
     type: 'cleared',
     opens: 'card',
     summary: 'My last day at Microsoft. Day 0 of a new journey.',
-    body: `October 21, 2026 was my last day at Microsoft. I was laid off.
+    body: `October 21, 2026 was my last day at Microsoft. I was laid off. That date is Day 0 on this map, and every other level counts from it.
 
-I decided to do two things at once: look for my next AI engineer role, and build something of my own, MyNewWish LLC. This site is the record of both, with real dates, real costs and real mistakes.
+## What happened
 
-If you are going through a layoff too, I hope something here is useful to you.`,
+I was laid off from Microsoft, and my last day was October 21, 2026. That is the whole of it for this page. I am not going to write about the team, the people I worked with, or the terms of leaving. Those details are not what this journal is for. It is for the part that comes after: what one person actually does, day by day, once the job is gone.
+
+## The decision
+
+I decided to do two things at the same time. The first is to look for my next role as an AI engineer. The second is to build something of my own, under a company called MyNewWish LLC. The two plans share a lot of ground. The tools I build and the things I ship for MyNewWish are also real work that I can show when I talk to employers.
+
+## What I already had
+
+I did not start from nothing, and I want to be honest about that. Before Day 0 I already owned an RTX 4080 GPU, which powers my video creation. I already ran two YouTube channels, Doodle Family Sing-Along and Kids' Bedtime Picture Book Stories. And I had the OpenMontage pipeline, which turns stories into videos. On this site they sit in the Starting inventory at the bottom of the timeline, counted at $0, because I did not spend anything on them after the layoff.
+
+## Why keep a public record
+
+Every level here has a real date. Every cost is the actual charge, to the cent, not the list price. The Spent number at the top adds those charges up. The Earned number counts only money from my own work: the business, YouTube and contract work. It is $0 so far, and it will stay honest when it changes.
+
+Mistakes stay on the map too. They show up as traps, with what they cost me. Leaving them out would make the journey look smoother than it is, and that would not help anyone.
+
+## If you are here because of your own layoff
+
+I hope something on this site is useful to you. The levels are small on purpose: one step, one date, one cost. The lessons I picked up along the way are collected on the Lessons tab, grouped by topic, so you can skip straight to the ones that fit your situation.`,
+    lessons: [
+      {
+        text: 'Start a dated record on Day 0. Real dates and real costs are hard to rebuild later.',
+        topic: 'money',
+      },
+    ],
     seo: {
       title: 'Laid Off from Microsoft: Day 0 of a Real Restart',
       description: 'My last day at Microsoft, and why I decided to job hunt and start a business at the same time.',
@@ -28,9 +53,27 @@ If you are going through a layoff too, I hope something here is useful to you.`,
     type: 'cleared',
     opens: 'card',
     summary: 'My first spend after the layoff: $22.06 for an AI coding partner.',
-    body: `Three days in, I paid for Claude Pro: $22.06 for the first month.
+    body: `Three days in, I paid for Claude Pro: $22.06 for the first month. It was the first money I spent on the new journey.
 
-It was the first money I spent on the new journey, and it set the pattern for everything after it: use AI tools to build faster than I could alone, and keep track of every dollar.`,
+## The first line in the ledger
+
+On Day 3, October 24, I signed up for Claude Pro. The charge was $22.06. That is the first entry in the cost ledger behind this site, and it sets the pattern for the rest: when something costs money, it goes in the ledger with the date and the amount I actually paid.
+
+## Why an AI tool came first
+
+I had two plans running at once: find an AI engineer role, and build MyNewWish. Both meant writing a lot of code, quickly, mostly on my own. An AI coding partner was the most direct way to get more done with the time I had. Many of the levels that come after this one, from the games to the open-source tools, were built with Claude Code.
+
+## The real price
+
+The list price of Claude Pro is $20 a month. The charge on my card was $22.06. That gap is small, but it is the reason this site tracks actual charges and not advertised prices. If you add up list prices, your total will always look lower than what left your account.
+
+## What it led to
+
+Claude Pro renewed for a second month on November 24 (Day 34), again at $22.06. On December 3 (Day 43) I upgraded to Claude Max, which has its own level. Together, AI tools are one of the categories you can see when you tap Spent at the top of the page.
+
+## If you are deciding the same thing
+
+I can't tell you whether a paid AI tool is worth it for you. What I can say is how I decided to handle it: start with one month, write down the real charge, and see what you actually build with it. The levels that follow are my answer to that last part.`,
     lessons: [{ text: 'List price $20, real charge $22.06: log what you actually pay.', topic: 'money' }],
     seo: {
       title: 'Enrolled in Claude Pro: My First Spend After a Layoff',
@@ -46,8 +89,34 @@ It was the first money I spent on the new journey, and it set the pattern for ev
     opens: 'link',
     url: 'https://www.youtube.com/@TheAIEngineerInterview',
     summary: 'A YouTube channel. 13 videos, 4 subscribers.',
-    body: 'Five days in, I started a channel about AI engineering interviews. 13 videos and 4 subscribers so far.',
+    body: `Five days in, I started a YouTube channel about AI engineering interviews: The AI Engineer Interview. As of December 13 it has 13 videos and 4 subscribers.
+
+## Why a channel about interviews
+
+I was about to go through AI engineer interviews myself. Making videos about the topic was a way to prepare in public: to work through the material properly, and to leave something behind that other people in the same search could use. It also fits the second plan. Making content is one of the things MyNewWish does.
+
+## What it cost
+
+Nothing new. The channel runs on what I already had before Day 0: my own computer and the RTX 4080 that powers my video work. This level adds $0 to the Spent total.
+
+## Where it stands
+
+As of December 13, the channel has 13 videos and 4 subscribers. Those numbers are small, and I am putting them here as they are. A new channel starts at zero, and most of the work at the start is just showing up and publishing. The numbers on this site are typed in by hand with an "as of" date, so when they change, the page will say when.
+
+## How it compares
+
+This is not my only channel. My two kids' channels, Doodle Family Sing-Along and Kids' Bedtime Picture Book Stories, were already running before the layoff, and later in December they turned into an experiment of their own. The interview channel is different. It is about my own field, aimed at people doing the same job search I am doing.
+
+## If you are thinking about starting one
+
+Starting is cheap. The hard part is the long stretch where very few people are watching. Write down your numbers with dates from the beginning, so that you can see real progress later instead of guessing at it.`,
     stats: [{ label: 'Videos', value: '13', asOf: '2026-12-13' }, { label: 'Subscribers', value: '4', asOf: '2026-12-13' }],
+    lessons: [
+      {
+        text: 'A new channel starts at zero. Record your numbers with an "as of" date so you can see real progress.',
+        topic: 'content',
+      },
+    ],
     seo: {
       title: 'Started The AI Engineer Interview YouTube Channel',
       description: 'Five days after my layoff I started a YouTube channel about AI engineering interviews.',
@@ -61,7 +130,27 @@ It was the first money I spent on the new journey, and it set the pattern for ev
     type: 'cleared',
     opens: 'card',
     summary: 'A Washington LLC, filed online.',
-    body: 'Registered MyNewWish LLC with the Washington Secretary of State.',
+    body: `On Day 19 I registered MyNewWish LLC with the Washington Secretary of State. Filing online cost $200.
+
+## Making the second plan real
+
+From Day 0, the plan had two halves: find my next AI engineer role, and build something of my own. For the first few weeks, "something of my own" was an idea. On November 9, 2026, it became a company. MyNewWish LLC is a Washington limited liability company, and every game, tool and video on this map from here on is built under that name.
+
+## What it took
+
+I filed online with the Washington Secretary of State. The fee was $200, and it is the largest single charge in the ledger so far. It sits in the Company & legal category, which you can see when you tap Spent at the top of the page.
+
+## What filing does not do
+
+Filing the LLC was step one, not the whole job. Washington has a separate step with the Department of Revenue, which I finished on Day 28 and which has its own level. Then came a domain, a GitHub organization and the rest. If you are planning the same thing, budget for more than one fee and more than one form.
+
+## Why a company and not just side projects
+
+Having a company name gives everything a home: one domain, one GitHub org, one name on the games and the tools. It also makes it simpler to keep business costs and income separate from everything else. The Earned number at the top of this site counts only income from my own work, and the company is where that income will show up.
+
+## What I would tell someone else
+
+Look up the official fee and the official steps for your own state before you start. The rules and the costs differ from place to place, and they can change. Mine are written down here with dates, so you can see exactly what it took in Washington in November 2026.`,
     lessons: [{ text: 'A Washington LLC costs $200 to file online.', topic: 'business' }],
     seo: {
       title: 'Filed MyNewWish LLC in Washington',
@@ -76,7 +165,37 @@ It was the first money I spent on the new journey, and it set the pattern for ev
     type: 'cleared',
     opens: 'card',
     summary: 'My own corner of the internet.',
-    body: 'Bought mynewwish.com on Squarespace and pointed its DNS at Cloudflare.',
+    body: `Two days after filing the LLC, I bought mynewwish.com on Squarespace for $59.56 and pointed its DNS at Cloudflare.
+
+## Why the domain came next
+
+A company needs an address. On Day 21, November 11, I bought mynewwish.com. It cost $59.56, and it renews every year, so this is not a one-time cost. It is in the ledger under Domain & web.
+
+## The setup
+
+I registered the domain at Squarespace and moved its DNS to Cloudflare. Squarespace holds the registration. Cloudflare answers for every name under it. That split is what made the next few weeks easy. Every new project gets its own subdomain with one DNS record, and no new purchase.
+
+## What lives there now
+
+This site is one of them: newjourney.mynewwish.com, served by Cloudflare Pages. The games site is games.mynewwish.com. Bear Bright, the puzzle game, is at bearbright.mynewwish.com. One domain bought on Day 21 became the home for all of them, and none of them needed a second purchase.
+
+## The cost to watch
+
+The renewal is the part that is easy to forget. The ledger marks it as yearly, so the next charge is expected, not a surprise. If you are building a list of business costs, mark the recurring ones as recurring from the start.
+
+## Where the ledger stood
+
+After the domain, my spending since Day 0 came to $281.62: $22.06 for the first month of Claude Pro, $200 for the LLC filing and $59.56 for the domain. Earned was still $0. That gap is normal this early in a business, and I would rather show it than hide it.
+
+## If you are naming your own business
+
+Check that the domain you want is available before you settle on a company name. Having the LLC name and the domain match keeps things simple for everyone who has to find you.`,
+    lessons: [
+      {
+        text: 'Buy one domain and give each project a subdomain: new projects cost a DNS record, not a purchase.',
+        topic: 'business',
+      },
+    ],
     seo: {
       title: 'Claimed My Corner of the Internet: mynewwish.com',
       description: 'Buying a domain for a new business and pointing its DNS at Cloudflare.',
@@ -90,7 +209,29 @@ It was the first money I spent on the new journey, and it set the pattern for ev
     type: 'trap',
     opens: 'card',
     summary: 'So I built a practice app.',
-    body: 'I failed Stripe’s online assessment, so I built a local HackerRank-style practice app for the next one.',
+    body: `I failed Stripe's online assessment, so I built a local HackerRank-style practice app for the next one.
+
+## The trap
+
+On Day 26, November 16, I took Stripe's online assessment as part of my job search, and I did not pass. I am not going to go into the questions. What matters for this page is the result: a failed assessment, early in the search.
+
+It is on the map as a trap because that is what it was. Something I walked into without being ready for that exact format. Leaving it off would make the job search look smoother than it really is.
+
+## What I did next
+
+Instead of only doing more practice problems, I built a tool for the practice itself. It is a local, HackerRank-style practice app: a place to work through coding problems on my own machine. I recorded a demo video of it, and the code is public on GitHub in the MyNewWish organization.
+
+## Why build a tool
+
+An assessment tells you exactly which part of the process you are not ready for. I treated that as a spec. If the format was the problem, the practice should match the format. Building the app was also real engineering work that I could show, which is the same idea behind everything else on this map: the job search and MyNewWish help each other.
+
+## What it cost
+
+The assessment itself cost nothing. The app cost nothing extra either. It was built with tools I already had, including Claude Pro, which I was paying for since Day 3. The price of this level was not money.
+
+## If you just failed one too
+
+It does not mean you are not good enough for the job. It means you now know what the test looks like. Write down what went wrong while it is fresh, and build your practice around it.`,
     links: [{ label: 'hackerrank on GitHub', href: 'https://github.com/MyNewWish/hackerrank' }],
     lessons: [{ text: 'A failed assessment is a spec for your practice tool.', topic: 'job-search' }],
     seo: {
@@ -106,7 +247,29 @@ It was the first money I spent on the new journey, and it set the pattern for ev
     type: 'cleared',
     opens: 'card',
     summary: 'Washington Department of Revenue, then the MyNewWish org.',
-    body: 'Registered with the Washington Department of Revenue and launched the MyNewWish GitHub org.',
+    body: `On Day 28 I registered with the Washington Department of Revenue and launched the MyNewWish GitHub org.
+
+## Step two of the paperwork
+
+Filing MyNewWish LLC on Day 19 was not the end of it. In Washington, registering with the Department of Revenue is a separate step, with its own fee. I did it on November 18, and the charge was $82.37. With the $200 LLC filing, Company & legal costs reached $282.37.
+
+That second fee is the reason for this level's lesson. If you only budget for the LLC filing, the Department of Revenue step will catch you by surprise.
+
+## A home for the code
+
+The same day, I launched the MyNewWish organization on GitHub. Until then my code lived under my personal account. From here on, the work that belongs to the business lives under the company name. You can find most of it there now: the HackerRank-style practice app from Day 26, comfy-gateway and chorus-tts from December, and this site itself.
+
+GitHub organizations are free for public code, so this half of the level added nothing to the ledger.
+
+Keeping business code in its own organization also keeps the line between my personal projects and the company's work clear. Anyone looking at MyNewWish can see what it has built in one place.
+
+## Why it matters
+
+These are not exciting steps. Nothing on this level ships to a user. But they are the steps that let everything after them happen under one name: a registered business, a domain from Day 21, and one place for the code. Every level in December builds on this one, even when it does not say so.
+
+## What I would check next time
+
+Read the official Washington pages for each step and write down the actual charge, not the expected one. I did both steps within ten days. Your timing may be different, but listing both steps up front makes the total cost clear before you start.`,
     links: [{ label: 'MyNewWish on GitHub', href: 'https://github.com/MyNewWish' }],
     lessons: [
       {
@@ -128,7 +291,37 @@ It was the first money I spent on the new journey, and it set the pattern for ev
     opens: 'card',
     private: true,
     summary: 'An AI studio that turns stories into images and video.',
-    body: 'An Electron studio: ComfyUI does the generation, Claude Code does the reasoning. Private for now.',
+    body: `VideoAgent is an Electron studio that turns stories into images and video. ComfyUI does the generation, Claude Code does the reasoning. It is private for now.
+
+## What it is
+
+On Day 41, December 1, VideoAgent reached the point where it counts as a level. It is a desktop app built with Electron. You give it a story, and it works toward images and video for that story. Two parts do the work: ComfyUI handles the image and video generation, and Claude Code handles the reasoning about what to make.
+
+## Why I built it
+
+Making videos is a big part of what I do. My two kids' channels were already running before Day 0, on my own RTX 4080 and the OpenMontage pipeline. VideoAgent is another take on the same job: a studio where the steps from story to video sit in one app.
+
+## Why it is private
+
+The code is private for now, so this level is a card only, with no repo link. I am noting it on the map anyway, because the work happened, and leaving it out would leave a gap in the timeline. When that changes, this page can change with it.
+
+## What it cost
+
+Nothing new. VideoAgent runs on hardware I owned before the layoff, and it was built with the Claude subscription I was already paying for. It adds $0 to the Spent total.
+
+## What it led to
+
+A few days later, on Day 44, I released comfy-gateway, which puts local ComfyUI workflows behind an OpenAI-compatible API and an MCP server. Both projects build on ComfyUI.
+
+## The takeaway
+
+Not every project needs to be public on day one. A private project can still be real work, and it still belongs on the record, even if the record only says what it is and when it happened.`,
+    lessons: [
+      {
+        text: 'Split the work: let a generation tool like ComfyUI make images, and let an AI agent do the reasoning.',
+        topic: 'ai-tools',
+      },
+    ],
     seo: {
       title: 'VideoAgent: An AI Story-to-Video Studio',
       description: 'An Electron studio where ComfyUI generates and Claude Code reasons, turning stories into video.',
@@ -142,7 +335,31 @@ It was the first money I spent on the new journey, and it set the pattern for ev
     type: 'cleared',
     opens: 'card',
     summary: 'Spending more because I’m building more.',
-    body: 'Moved from Claude Pro to Claude Max. Spending more because I’m building more.',
+    body: `On Day 43 I moved from Claude Pro to Claude Max. The upgrade charge was $94.82. Spending more because I'm building more.
+
+## Where I was
+
+I started on Claude Pro on Day 3, at $22.06 for the first month, and renewed it on Day 34 at the same price. By early December I was building more than one thing at a time: VideoAgent had landed on Day 41, and a games site, comfy-gateway, chorus-tts and Bear Bright were all close behind. Almost all of it was built with Claude Code.
+
+## The decision
+
+On December 3, I upgraded to Claude Max. The charge was $94.82. It is in the ledger under AI tools, which brings that category to $138.94 across three charges.
+
+This is the kind of cost that is easy to feel bad about when you have no income from your own work yet. The Earned number at the top of this site still says $0. I am writing the upgrade down as plainly as the rest, because it was a deliberate choice: the tool was the thing letting me ship, and I was shipping more.
+
+## What came after
+
+In the ten days after the upgrade, the map filled up. comfy-gateway and games.mynewwish.com on Day 44. My profile site on Day 48. A résumé rebuild over Days 48 to 51. chorus-tts on Day 49. The off-key Old MacDonald fix on Day 51. Bear Bright on Day 52. You can judge for yourself whether the upgrade paid off in output.
+
+## How I think about it
+
+A subscription is worth what you build with it. If you are deciding whether to move up a tier, look at what you shipped on the lower tier first. If the answer is "not much", the bigger plan will not fix that. If the answer is "a lot, and the limits are in the way", it might be worth it.`,
+    lessons: [
+      {
+        text: 'Upgrade a tool when it is the thing in the way of shipping, and write the cost down anyway.',
+        topic: 'money',
+      },
+    ],
     seo: {
       title: 'Upgraded to Claude Max: Spending More Because I’m Building More',
       description: 'Why I moved from Claude Pro to Claude Max while building a business after a layoff.',
@@ -157,7 +374,37 @@ It was the first money I spent on the new journey, and it set the pattern for ev
     opens: 'link',
     url: 'https://github.com/MyNewWish/comfy-gateway',
     summary: 'Local ComfyUI workflows as an OpenAI API and MCP tools.',
-    body: 'Exposes local ComfyUI workflows as an OpenAI-compatible API and MCP server. Tested on my RTX 4080.',
+    body: `comfy-gateway exposes local ComfyUI workflows as an OpenAI-compatible API and an MCP server. I tested it on my RTX 4080.
+
+## The problem it solves
+
+ComfyUI is a powerful way to run image, video and audio models on your own GPU. But its workflows are not something most apps or AI agents know how to call. Many tools already know how to talk to an OpenAI-style API, and AI agents can use MCP servers. comfy-gateway sits in between, so the same local workflows can be used from either side.
+
+## What it does
+
+It takes ComfyUI workflows running on my own machine and makes them available two ways: as an OpenAI-compatible API, and as an MCP server that an AI agent can call as tools. I released it on Day 44, December 4, as an open-source project in the MyNewWish GitHub org.
+
+## The hardware
+
+Everything runs on the RTX 4080 I owned before Day 0. That GPU is in the Starting inventory at the bottom of the timeline. It already powered my video work, and comfy-gateway is a way to get more out of it without paying for a cloud service.
+
+## What it cost
+
+Nothing new. The hardware was mine before the layoff, and the work was done with the Claude subscription I was already paying for. comfy-gateway adds $0 to the Spent total.
+
+## Where it went next
+
+A week later, comfy-gateway was the place where I fixed the off-key Old MacDonald. The music model kept singing the wrong tune, and the fix was to expose key and time signature as settings. That change is pull request #74 on this repo, and it has its own boss level.
+
+## If you have a GPU at home
+
+Before paying for a hosted API, check what your own hardware can already do. A thin layer in front of local tools can make them usable by everything else you build.`,
+    lessons: [
+      {
+        text: 'Put an OpenAI-compatible API in front of local models, and every tool that speaks that API can use your own GPU.',
+        topic: 'ai-tools',
+      },
+    ],
     seo: {
       title: 'comfy-gateway: Local ComfyUI as an OpenAI API and MCP Server',
       description: 'Exposing local ComfyUI workflows as an OpenAI-compatible API and MCP tools.',
@@ -172,7 +419,34 @@ It was the first money I spent on the new journey, and it set the pattern for ev
     opens: 'game',
     url: 'https://games.mynewwish.com',
     summary: 'Free, ad-free browser games.',
-    body: 'Free, ad-free browser games under the MyNewWish name.',
+    body: `On Day 44 I launched games.mynewwish.com: free, ad-free browser games under the MyNewWish name.
+
+## What it is
+
+games.mynewwish.com is a site of browser games. They are free to play and there are no ads. You open the page and play, with nothing to install.
+
+## Why games
+
+MyNewWish is a place to build things people can use. Games are one of the most direct ways to do that: you can tell within a minute whether something is fun. They are also good practice for shipping, because a game is a whole product, with a start, an end and a player who will notice every rough edge.
+
+## Why free and ad-free
+
+I wanted the games to be something I would be happy to hand to anyone, including kids, without worrying about what the ads might show. Keeping them free and ad-free also keeps the site simple. The site does not earn money today, and the Earned number at the top of this page says so.
+
+## The setup
+
+It lives on a subdomain of mynewwish.com, the domain I bought on Day 21. Adding it took a DNS record, not a new purchase, so this level adds $0 to the Spent total. The games were built with Claude Code, on the Claude Max plan I upgraded to the day before.
+
+## What it led to
+
+Eight days later, on Day 52, I shipped Bear Bright, a cozy circuit puzzle game with 5,000 levels, on the web and on itch.io. Getting it onto Google Play is one of the goals at the top of the timeline.
+
+## A note on the games site and this site
+
+The games site is not in the top navigation here. You reach it through this level, the same way you reach every other project: by its date, in its place on the map.`,
+    lessons: [
+      { text: 'A game is a whole product in miniature: good practice for shipping something end to end.', topic: 'business' },
+    ],
     seo: {
       title: 'games.mynewwish.com: Free, Ad-Free Browser Games',
       description: 'Launching a site of free, ad-free browser games under the MyNewWish name.',
@@ -187,7 +461,41 @@ It was the first money I spent on the new journey, and it set the pattern for ev
     type: 'experiment',
     opens: 'card',
     summary: 'A: ink-style Doodle Family. B: crayon-style Kids’ Bedtime Stories.',
-    body: 'Both channels run on the same OpenMontage pipeline and my RTX 4080. After 214 ink-style videos, A still isn’t catching on. B, in crayon style, gained 5 subscribers this week and is at 568. Crayon looks friendlier to moms, so B is the direction.',
+    body: `Two kids' channels, one pipeline, two drawing styles. After 214 ink-style videos, A still isn't catching on. B, in crayon style, gained 5 subscribers this week. Crayon looks friendlier to moms, so B is the direction.
+
+## The setup
+
+I had two YouTube channels for young kids before Day 0: Doodle Family Sing-Along and Kids' Bedtime Picture Book Stories. Both are made with the same OpenMontage pipeline, which turns stories into videos, running on the same RTX 4080. The main thing that differs is the look. One is drawn in an ink style, the other in a crayon style. That makes them a fair side-by-side test of one question. From December 7 to 13, Days 47 to 53, I looked at them as an experiment.
+
+## The hypothesis
+
+Parents of young kids prefer a friendlier drawing style.
+
+## A: ink style
+
+Doodle Family Sing-Along uses the ink style. It has 214 videos, and it is not catching on.
+
+## B: crayon style
+
+Kids' Bedtime Picture Book Stories uses the crayon style. It gained 5 subscribers this week, and is at 568 as of December 13.
+
+## The result
+
+Crayon wins. The crayon look feels friendlier to moms, and B is the direction from here.
+
+This is not a lab result. The two channels also differ in what they make, sing-along songs on one side and bedtime picture-book stories on the other, so style is not the only difference. But the gap is clear enough to act on, and the cost of acting on it is low.
+
+## What changes
+
+New effort goes to Kids' Bedtime Picture Book Stories. It is also one of the two goals at the top of the timeline: 1,000 subscribers, which unlocks YouTube monetization. As of December 13 it is at 568.
+
+## What it cost
+
+Nothing new. Both channels, the pipeline and the GPU were in my Starting inventory before the layoff. This experiment adds $0 to the Spent total.
+
+## If you run more than one channel
+
+Look for the one thing that differs between them and treat it as a test. Write down the numbers with dates. Then pick a direction, and keep the losing side on the record instead of quietly forgetting it.`,
     experiment: {
       hypothesis: 'Parents of young kids prefer a friendlier drawing style.',
       a: 'Doodle Family Sing-Along, ink style: 214 videos, not catching on',
@@ -213,7 +521,34 @@ It was the first money I spent on the new journey, and it set the pattern for ev
     opens: 'link',
     url: 'https://licanhuadev.github.io/profile/',
     summary: 'Career story, skills and a level map of my work.',
-    body: 'A plain, fast profile site with my career history and skills.',
+    body: `On Day 48 I launched a plain, fast profile site with my career story, my skills and a level map of my work.
+
+## Why a profile site
+
+A job search needs a place to send people. A résumé is a file, and a LinkedIn page follows LinkedIn's layout. I wanted one page I control, where a recruiter or a hiring manager can see who I am and what I have built, in a minute or less.
+
+## What is on it
+
+It has my career story, my skills as an AI engineer, and a level map of my work. It lives at licanhuadev.github.io/profile. It is deliberately plain and fast. There is nothing to wait for and nothing in the way of the content.
+
+## How it relates to this site
+
+The two sites link to each other, and they have different jobs. The profile site is the career résumé: the long view of my work. This site, New Journey, is the live record of what happened after the layoff, one level at a time. This site also takes its look from the profile site, so they read as a pair.
+
+## What it cost
+
+It is hosted on GitHub Pages under my own account, so it adds $0 to the Spent total.
+
+## What came with it
+
+The same day, I started rebuilding my résumé with the open-source ai-job-search framework and Claude Code. That work ran until Day 51 and has its own level. The profile site and the new résumé came from the same effort: get my story down clearly once, then show it in the places people will look.
+
+## If you are job hunting too
+
+You do not need a fancy site. You need one link you can put anywhere that shows your best work quickly. Keep it plain, keep it fast, and keep it current.`,
+    lessons: [
+      { text: 'Have one plain, fast page you control that shows your work in under a minute.', topic: 'job-search' },
+    ],
     seo: {
       title: 'Launched My Profile Site',
       description: 'A plain, fast profile site with my career history and skills as an AI engineer.',
@@ -228,7 +563,31 @@ It was the first money I spent on the new journey, and it set the pattern for ev
     type: 'cleared',
     opens: 'card',
     summary: 'One impact file, then every résumé generated from it.',
-    body: 'I ran the open-source ai-job-search framework with Claude Code. First I moved my profile’s ground truth into one impact file, then slimmed my résumé from it.',
+    body: `I ran the open-source ai-job-search framework with Claude Code. First I moved my profile's ground truth into one impact file, then slimmed my résumé from it.
+
+## The problem with résumés
+
+Every application seems to want a slightly different résumé. If you edit a document by hand each time, the versions drift, and the facts in them start to disagree. I wanted one source of truth about my work, and résumés that come from it.
+
+## What I used
+
+From Day 48 to Day 51, December 8 to 11, I worked with ai-job-search, an open-source job search framework, together with Claude Code. I ran a private copy, so this level links to the upstream project rather than my copy.
+
+## The process
+
+First, I moved the ground truth from my profile into one impact file: what I worked on and what came of it, written down once. Then I used that file to slim my résumé down. The impact file is the long version. The résumé is a shorter view of it. When the facts change, I change them in one place.
+
+## What it cost
+
+Nothing new. The framework is open source, and Claude Code was part of the Claude Max plan I upgraded to on Day 43. This level adds $0 to the Spent total.
+
+## How it fits with the rest
+
+This ran alongside the profile site, which I launched on Day 48. Both came from the same goal: get my story down clearly once, then use it everywhere. The profile site is the public view. The résumé is the one I send.
+
+## If you are rebuilding yours
+
+Do the slow part first. Write your impact down once, in full, before you try to make anything short. Cutting is easy when the source is complete, and much harder when you are trying to remember things under a deadline.`,
     links: [{ label: 'ai-job-search', href: 'https://github.com/ai-job-search-dev/ai-job-search' }],
     lessons: [{ text: 'Write your impact down once, then generate every résumé from it.', topic: 'job-search' }],
     seo: {
@@ -245,7 +604,41 @@ It was the first money I spent on the new journey, and it set the pattern for ev
     opens: 'link',
     url: 'https://github.com/MyNewWish/chorus-tts',
     summary: 'Multi-engine TTS behind an OpenAI-compatible API and MCP.',
-    body: 'Self-hosted, multi-engine text-to-speech running on my RTX 4080, with an OpenAI-compatible API and an MCP server.',
+    body: `On Day 49 I released chorus-tts: self-hosted, multi-engine text-to-speech running on my RTX 4080, with an OpenAI-compatible API and an MCP server.
+
+## Why text-to-speech
+
+Bedtime stories and sing-along videos need voices. Running text-to-speech myself means I am not paying a hosted service for every line it reads.
+
+## What it does
+
+chorus-tts runs more than one text-to-speech engine behind a single interface, on my own GPU. Like comfy-gateway, it speaks two languages: an OpenAI-compatible API, so tools that already know that API can use it, and an MCP server, so an AI agent can call it as a tool.
+
+## Same pattern as comfy-gateway
+
+Five days earlier I released comfy-gateway, which does the same thing for ComfyUI workflows. chorus-tts follows the same idea for voice. Local models, one familiar API in front of them, and MCP for agents. Once the pattern worked once, the second project was a matter of applying it again.
+
+## The hardware
+
+It runs on the RTX 4080 from my Starting inventory, the GPU I owned before Day 0. The project is open source in the MyNewWish GitHub org.
+
+## What it cost
+
+Nothing new. Hardware I already had, and the Claude subscription I was already paying for. chorus-tts adds $0 to the Spent total.
+
+## What it is for
+
+The main use is my own videos. Kids' Bedtime Picture Book Stories, the crayon-style channel that won the ink vs crayon experiment that same week, is the channel I am putting new effort into, and its stories are read aloud. chorus-tts is built for that kind of work, without a hosted service in the loop.
+
+## If you are building with AI voices
+
+Check what you can run locally before you commit to a per-use service. And if you build one local tool behind a standard API, the next one gets much easier.`,
+    lessons: [
+      {
+        text: 'Once a pattern works, reuse it: the same OpenAI API plus MCP front end served images first, then voices.',
+        topic: 'ai-tools',
+      },
+    ],
     seo: {
       title: 'chorus-tts: Self-Hosted GPU Text-to-Speech',
       description: 'Multi-engine text-to-speech on my own GPU, behind an OpenAI-compatible API and MCP server.',
@@ -259,7 +652,35 @@ It was the first money I spent on the new journey, and it set the pattern for ev
     type: 'boss',
     opens: 'card',
     summary: 'ACE-Step kept singing “had a farm” off-pitch. Two hours later: it was the key.',
-    body: 'The music template hard-coded E minor, so the melody leapt to a different tune. With Claude’s help I found it: E major at 96 bpm sings the familiar melody. I exposed key and time signature as settings in comfy-gateway.',
+    body: `ACE-Step kept singing "had a farm" off-pitch. The music template hard-coded E minor, so the melody leapt to a different tune. With Claude's help I found it: E major at 96 bpm sings the familiar melody.
+
+## The problem
+
+On Day 51, December 11, I was making an Old MacDonald video with ACE-Step, an AI music model, on my own GPU. On "had a farm", the melody kept going off-pitch. It did not sound like a glitch. It sounded like a different tune.
+
+For a kids' song, that is a real problem. Everyone knows how Old MacDonald goes, and parents and kids will hear right away when it is wrong.
+
+## The fight
+
+It took about two hours. I worked through it with Claude, looking at what the model was actually being told to do. The answer was in the music template. It hard-coded the key as E minor. Old MacDonald is a major-key song. Forcing it into a minor key pushed the melody somewhere else, and "had a farm" is where you hear it most.
+
+## The fix
+
+Set the key to E major and the tempo to 96 bpm, and ACE-Step sings the familiar melody.
+
+Then I made the fix stick for every song, not just this one. In comfy-gateway, my gateway that puts local ComfyUI workflows behind an OpenAI-compatible API and an MCP server, I exposed key and time signature as settings instead of leaving them hard-coded. That change is pull request #74.
+
+## The result
+
+The video is embedded on this page, starting at 0:41. As of December 13 it has 564 views.
+
+## Why it counts as a boss
+
+It was a short fight, and it is the boss of the December 7–13 World. The bug was not in my code. It was in a default I did not know existed. Those are the ones that take longest to find, because you have to question something you assumed was fine.
+
+## If your AI music sounds wrong
+
+Check the key before anything else. With a model like ACE-Step, the key shapes the melody. For a song people already know, set it on purpose.`,
     video: { id: 'TBDkyA8UYWI', start: 41 },
     stats: [{ label: 'Views', value: '564', asOf: '2026-12-13' }],
     links: [{ label: 'PR #74', href: 'https://github.com/MyNewWish/comfy-gateway/pull/74' }],
@@ -278,10 +699,44 @@ It was the first money I spent on the new journey, and it set the pattern for ev
     opens: 'game',
     url: 'https://bearbright.mynewwish.com/',
     summary: 'A cozy circuit puzzle with 5,000 levels: web, itch.io, Android build.',
-    body: 'Built with Claude Code. Live on bearbright.mynewwish.com and itch.io. The Android build works locally and is waiting for Google Play.',
+    body: `Bear Bright is a cozy circuit puzzle game with 5,000 levels, built with Claude Code. It is live on bearbright.mynewwish.com and itch.io. The Android build works locally and is waiting for Google Play.
+
+## What it is
+
+Bear Bright is a puzzle game about circuits, with a cozy feel and 5,000 levels. You can play it in a browser right now, with nothing to install.
+
+## Where it shipped
+
+On Day 52, December 12, Bear Bright went live in two places: on its own site, bearbright.mynewwish.com, and on itch.io. The Android build also works on my machine. The one place it is not yet is Google Play, and that is now a goal at the top of the timeline.
+
+Three out of four is a real ship. The game is playable today, by anyone, on the web.
+
+## How it was built
+
+I built it with Claude Code. It came eight days after the games site, games.mynewwish.com.
+
+## What it cost
+
+Shipping to the web and itch.io added nothing to the ledger. The site is a subdomain of mynewwish.com, which I bought on Day 21. Getting onto Google Play is where the costs came in: on the same day, I paid $25 for a Google Play Console account. That charge is in the ledger under Publishing & stores.
+
+The same day also had a trap. Before the Play Console, an AI assistant sent me to the wrong Google developer account, which cost another $25. That story has its own level.
+
+## What is next
+
+The Android build is ready. The next steps are the Google Play listing and review.
+
+## If you are shipping your first game
+
+Ship where you can first. The web and itch.io let people play right away. App stores take longer, and you do not have to wait for them to call the game shipped.`,
     links: [
       { label: 'Play on the web', href: 'https://bearbright.mynewwish.com/' },
       { label: 'itch.io', href: 'https://licanhua.itch.io/bear-bright' },
+    ],
+    lessons: [
+      {
+        text: 'Ship to the web and itch.io first: people can play today while the app store review catches up.',
+        topic: 'business',
+      },
     ],
     seo: {
       title: 'Shipped Bear Bright: A Cozy Circuit Puzzle Game',
@@ -296,7 +751,31 @@ It was the first money I spent on the new journey, and it set the pattern for ev
     type: 'trap',
     opens: 'card',
     summary: 'Paid for a developer account I didn’t need.',
-    body: 'Publishing to Google Play needs a Google Play Console account. Gemini first walked me into a different Google developer account, which also cost $25 and wasn’t needed. Then it said sorry, it was wrong. I’m still working on the refund.',
+    body: `Publishing to Google Play needs a Google Play Console account. Gemini first walked me into a different Google developer account, which also cost $25 and wasn't needed. I'm still working on the refund.
+
+## The trap
+
+On Day 52, December 12, the same day I shipped Bear Bright on the web and itch.io, I set out to get it onto Google Play. I asked Gemini how to do that. It walked me through signing up for a Google developer account and paying its $25 fee.
+
+That was the wrong account. Publishing an app on Google Play needs a Google Play Console account. The account Gemini sent me to was a different one, and I did not need it for this.
+
+## How I found out
+
+When it became clear the account I had paid for was not the one Google Play needed, Gemini said sorry: it had been wrong. By then the $25 was already paid.
+
+## The real cost
+
+I then paid for the right account, the Google Play Console, which also cost $25. So the day had two $25 charges where one was needed.
+
+The wrong one is in the ledger under Traps, marked refund pending. The Spent total at the top of this site includes it, with a note saying a refund is pending. If the refund comes through, the ledger will say so. If it does not, that will be on the record too.
+
+## Why it is on the map
+
+This is a small mistake in dollars. I am keeping it on the map because it is a useful one. AI assistants are part of how I build almost everything here, and most of the time they help a lot. This is what it looks like when one is confidently wrong about something that costs money.
+
+## What I do now
+
+When an AI tells me to pay for something, I check that step against the official docs before I pay. It takes a few minutes, and it would have saved $25 here.`,
     lessons: [
       { text: 'Check any step that charges money against the official docs. An AI can be confidently wrong.', topic: 'ai-tools' },
     ],
@@ -315,8 +794,40 @@ It was the first money I spent on the new journey, and it set the pattern for ev
     type: 'goal',
     opens: 'card',
     summary: 'Web, itch.io and Android build done · Play Console paid ($25)',
-    body: 'The Android build is ready. Next: the Google Play listing and review.',
+    body: `The Android build is ready. Next: the Google Play listing and review. Three of the four steps to put Bear Bright everywhere are done.
+
+## Where it stands
+
+Bear Bright, my cozy circuit puzzle game with 5,000 levels, shipped on Day 52. It is live on the web at bearbright.mynewwish.com, and on itch.io. The Android build works. The fourth step, Google Play, is still locked, and that is this goal.
+
+## What is already done
+
+The Google Play Console account is paid for: $25, on December 12. Getting to that account had a detour. An AI assistant first sent me to the wrong Google developer account, which cost another $25 that I am still trying to get back. Both charges are in the ledger, and the wrong one has its own trap level.
+
+So the account is in place, and the build is ready.
+
+## What is left
+
+The Google Play listing, and then Google's review. I have not done either yet, so this page does not say how long they take or what they involve. When the goal is cleared, it will become a level with a real date, and this page will tell that part of the story.
+
+## Why it matters
+
+The web and itch.io are great for people at a computer. A lot of people play games on their phones, and Google Play is where many Android users look. Getting Bear Bright there puts it in front of people who would never find it otherwise.
+
+## Why it is a goal and not a level
+
+Goals sit at the top of the timeline, above the In progress strip, because they have not happened yet. They have no date and no level number. Everything below them is something that already happened. Keeping that line clear is part of keeping this record honest.
+
+## Progress
+
+Three out of four steps: web, itch.io and the Android build. One to go.`,
     goal: { progress: 3, target: 4, unit: 'steps' },
+    lessons: [
+      {
+        text: 'A goal has no date until it happens: keep plans above the line and finished work below it.',
+        topic: 'business',
+      },
+    ],
     seo: {
       title: 'Goal: Publish Bear Bright on Google Play',
       description: 'The next goal: getting Bear Bright through Google Play review.',
@@ -331,8 +842,38 @@ It was the first money I spent on the new journey, and it set the pattern for ev
     opens: 'link',
     url: 'https://www.youtube.com/@KidsBedtimePictureBookStories',
     summary: '568 / 1,000 as of Dec 13 · unlocks YouTube monetization',
-    body: 'Kids’ Bedtime Picture Book Stories needs 1,000 subscribers for YouTube monetization.',
+    body: `Kids' Bedtime Picture Book Stories needs 1,000 subscribers for YouTube monetization. As of December 13 it has 568.
+
+## The goal
+
+YouTube monetization needs 1,000 subscribers. Kids' Bedtime Picture Book Stories, my crayon-style channel of bedtime picture-book stories for young kids, is at 568 as of December 13. That is a little over halfway.
+
+## Why this channel
+
+This channel was in my Starting inventory, running before Day 0, along with its ink-style sister channel, Doodle Family Sing-Along. In the week of December 7 to 13, I looked at the two side by side as an experiment. Doodle Family had 214 videos and was not catching on. Kids' Bedtime gained 5 subscribers that week. The crayon style feels friendlier to moms, so this channel is the direction. This goal is what that decision points at.
+
+## Why it matters
+
+The Earned number at the top of this site is $0. It counts only income from my own work, such as business revenue, YouTube revenue and contract work. Monetization on this channel would be one of the first ways that number could move. It is not the only plan, and it is not a job, but it is a real one.
+
+## How the videos are made
+
+The videos come from the OpenMontage pipeline, which turns stories into videos, on the RTX 4080 I owned before the layoff. Voices and music can come from my own tools: chorus-tts for text-to-speech, and comfy-gateway for ComfyUI workflows like the ACE-Step music that sang Old MacDonald off-key until I fixed the key.
+
+## How the count is kept
+
+The subscriber number is typed in by hand with an "as of" date, because the public data this site reads does not include it. When it changes, the date changes with it.
+
+## Progress
+
+568 out of 1,000, as of December 13.`,
     goal: { progress: 568, target: 1000, unit: 'subscribers' },
+    lessons: [
+      {
+        text: 'Pick the channel the data favors, then give it a clear number to aim for.',
+        topic: 'content',
+      },
+    ],
     seo: {
       title: 'Goal: 1,000 Subscribers for YouTube Monetization',
       description: 'Growing a kids’ bedtime story channel to 1,000 subscribers.',
