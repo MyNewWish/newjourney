@@ -1,0 +1,17 @@
+// Outbound links (spec Section 15). Share URLs always use production, also on the GitHub Pages preview.
+export const PRODUCTION = 'https://newjourney.mynewwish.com';
+export const REPO = 'https://github.com/MyNewWish/newjourney';
+export const PROFILE = 'https://licanhuadev.github.io/profile/';
+export const LINKEDIN = 'https://www.linkedin.com/in/licanhua';
+export const IDEAS = `${REPO}/issues?q=is%3Aissue+label%3Aidea`;
+export const NEW_IDEA = `${REPO}/issues/new?labels=idea&template=idea.yml`;
+export const HOME_SHARE_TEXT = 'Laid off from Microsoft, building MyNewWish: a real restart, one level at a time';
+
+export function shareLinks(url: string, text: string) {
+  const u = encodeURIComponent(url);
+  return {
+    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`,
+    x: `https://twitter.com/intent/tweet?url=${u}&text=${encodeURIComponent(text)}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+  };
+}

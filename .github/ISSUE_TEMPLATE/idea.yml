@@ -1,0 +1,24 @@
+name: Idea for MyNewWish
+description: Suggest what MyNewWish should build next.
+title: "Idea: "
+labels: [idea]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should I build?
+    validations:
+      required: true
+  - type: textarea
+    id: who
+    attributes:
+      label: Who is it for?
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it matter to you?
+  - type: textarea
+    id: else
+    attributes:
+      label: Anything else?
+      description: Links, examples
