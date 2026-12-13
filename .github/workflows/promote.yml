@@ -1,0 +1,37 @@
+name: Promote to release
+
+# Fast-forwards release to main; Cloudflare Pages deploys release (spec Section 2).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: promote
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fast-forward release to main
+        run: |
+          if ! git fetch origin main release; then
+            echo "::error::Could not fetch main and release. Does the release branch exist?"
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor origin/release origin/main; then
+            echo "::error::release is not an ancestor of main, so it cannot be fast-forwarded. Someone committed to release directly; reconcile it with main by hand."
+            exit 1
+          fi
+          if [ "$(git rev-parse origin/release)" = "$(git rev-parse origin/main)" ]; then
+            echo "release already equals main ($(git rev-parse --short origin/main)). Nothing to promote."
+            exit 0
+          fi
+          # A plain (non-force) push is itself rejected unless it is a fast-forward.
+          git push origin origin/main:refs/heads/release
+          echo "release fast-forwarded to $(git rev-parse --short origin/main)." >> "$GITHUB_STEP_SUMMARY"
