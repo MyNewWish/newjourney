@@ -11,7 +11,8 @@ const build = (target: Target) =>
   execSync(`npx astro build --outDir ${OUT[target]}`, {
     stdio: 'inherit',
     // Vitest puts BASE_URL=/ in process.env, which would override Astro's base in the child build.
-    env: { ...process.env, BASE_URL: undefined, DEPLOY_TARGET: target },
+    // Offline: repos and videos come from the committed snapshot in src/data/cache/.
+    env: { ...process.env, BASE_URL: undefined, DEPLOY_TARGET: target, NEWJOURNEY_OFFLINE: '1' },
   });
 const read = (target: Target, file: string) => readFileSync(`${OUT[target]}/${file}`, 'utf8');
 const readBuiltHtml = (path: string) => read('production', `${path}index.html`);
@@ -126,12 +127,36 @@ describe('built site', () => {
 
   it('has no emoji', () => {
     expect(home).not.toMatch(/\p{Extended_Pictographic}/u);
+    expect(readBuiltHtml('achievements/')).not.toMatch(/\p{Extended_Pictographic}/u);
     expect(readBuiltHtml('lessons/')).not.toMatch(/\p{Extended_Pictographic}/u);
+  });
+
+  it('shows repos from the snapshot as coins in the current World', () => {
+    const world = home.slice(home.indexOf('World · Dec 7–13'), home.indexOf('World · Dec 1–6'));
+    expect(world).toContain('New repo · OpenMontage · <time datetime="2026-12-10"');
+    expect(world).not.toContain('hackerrank'); // Nov 16 is in a past World
+  });
+
+  it('has an Achievements page with a summary, badges and automatic pickups linking out', () => {
+    const page = readBuiltHtml('achievements/');
+    const [, earned] = page.match(/(\d+) earned · \d+ still locked/) ?? [];
+    expect(Number(earned)).toBeGreaterThan(0);
+    expect(page).toContain('Company founded');
+    expect(page).toContain('568 / 1,000');
+    expect(page).toContain('Picked up automatically');
+    expect(page).toContain('href="https://github.com/MyNewWish/hackerrank"');
+    expect(page).not.toContain('iv-studio'); // a fork
+    expect(page).not.toContain('blank-app'); // created before Day 0
+    expect(page).toContain('https://www.youtube.com/watch?v=');
+    // The HUD tile on home and the compact bar on level pages show the earned count.
+    expect(home).toMatch(new RegExp(`data-achievements-earned>${earned}<`));
+    expect(readBuiltHtml('levels/enrolled-in-claude-pro/')).toMatch(new RegExp(`<b[^>]*>${earned}</b> badges`));
   });
 
   it.each([
     ['', 'Timeline'],
     ['lessons/', 'Lessons'],
+    ['achievements/', 'Achievements'],
   ])('tabs link to their routes and mark the current one on /%s', (path, current) => {
     const nav = readBuiltHtml(path).match(/<nav aria-label="Views".*?<\/nav>/s)?.[0] ?? '';
     expect(nav).toMatch(/href="\/"[^>]*>\s*Timeline/);
@@ -163,6 +188,79 @@ describe('built site', () => {
         /A Washington LLC costs \$200 to file online\.[\s\S]*?href="\/levels\/filed-mynewwish-llc"[^>]*>\s*From level \d+ · Cleared: Filed MyNewWish LLC →/,
       );
     });
+  });
+});
+
+// The level card for one slug, as rendered into home.
+const cardFor = (home: string, slug: string) => {
+  const start = home.indexOf(`data-card="${slug}"`);
+  expect(start).toBeGreaterThan(-1);
+  return home.slice(start, home.indexOf('</dialog>', start));
+};
+
+describe('level card and level page', () => {
+  let home = '';
+  let boss = '';
+  beforeAll(() => {
+    home = readBuiltHtml('');
+    boss = readBuiltHtml('levels/the-off-key-old-macdonald/');
+  });
+
+  it('renders each level card as a modal dialog with badge, story, lesson, links and full-story link', () => {
+    const card = cardFor(home, 'the-off-key-old-macdonald');
+    expect(card).toContain('role="dialog"');
+    expect(card).toContain('aria-modal="true"');
+    expect(card).toContain('Level 16 · Boss');
+    expect(card).toContain('Day 51');
+    expect(card).toContain('The off-key Old MacDonald');
+    expect(card).toContain('always set keyscale for a known tune');
+    expect(card).toContain('href="https://github.com/MyNewWish/comfy-gateway/pull/74"');
+    expect(card).toMatch(/href="\/levels\/the-off-key-old-macdonald"[^>]*>Read the full story →/);
+    expect(card).toMatch(/aria-label="Close"[^>]*class="[^"]*size-11/);
+  });
+
+  it('shows the cost line on a card for a level that cost money', () => {
+    expect(cardFor(home, 'gemini-sent-me-to-the-wrong-google-console')).toContain('This level cost −$25.00 · refund pending');
+    expect(cardFor(home, 'the-off-key-old-macdonald')).not.toContain('This level cost');
+  });
+
+  it('shows a private level as a card with no repo or site links', () => {
+    const card = cardFor(home, 'videoagent');
+    expect(card).toContain('VideoAgent');
+    expect(card.match(/href="[^"]*"/g)).toEqual(['href="/levels/videoagent"']);
+  });
+
+  it('builds the level page article in the approved layout', () => {
+    expect(boss).toMatch(/aria-label="Breadcrumb"[\s\S]*Timeline[\s\S]*World · Dec 7–13[\s\S]*Level 16/);
+    expect(boss).toMatch(/Dec 11, 2026(<\/time>)? · Day 51 · \d+ min read/);
+    expect(boss).toMatch(/<h1[^>]*>The off-key Old MacDonald<\/h1>/);
+    expect(boss).toContain('Two hours later: it was the key.');
+    expect(boss).toContain('Lesson · AI tools');
+    expect(boss).toMatch(/← Level 15[\s\S]*chorus-tts[\s\S]*Level 17 →[\s\S]*Shipped Bear Bright/);
+  });
+
+  it('has level stats and the hire button in the side column', () => {
+    expect(boss).toMatch(/<aside[\s\S]*Level stats[\s\S]*Views[\s\S]*564/);
+    expect(boss).toMatch(/href="https:\/\/www\.linkedin\.com\/in\/licanhua"[^>]*>\s*Hiring an AI engineer\? Let(’|'|&#39;)s talk/);
+  });
+
+  it('omits previous on the first level and next on the last', () => {
+    const first = readBuiltHtml('levels/laid-off-from-microsoft/');
+    expect(first).not.toContain('← Level');
+    expect(first).toContain('Level 2 →');
+    const last = readBuiltHtml(`levels/${numbered.at(-1)!.slug}/`);
+    expect(last).not.toContain('Level 19 →');
+    expect(last).toContain('← Level 17');
+  });
+
+  it('loads nothing from YouTube until play is pressed, and starts the boss video at 0:41', () => {
+    for (const html of [home, boss]) {
+      expect(html).not.toContain('<iframe');
+      expect(html).not.toMatch(/src="[^"]*(youtube|ytimg)/);
+    }
+    expect(boss).toContain('data-video="TBDkyA8UYWI"');
+    expect(boss).toContain('data-start="41"');
+    expect(boss).toContain('plays from 0:41');
   });
 });
 

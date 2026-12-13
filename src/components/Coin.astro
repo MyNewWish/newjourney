@@ -1,0 +1,26 @@
+---
+// A pickup on the Timeline rail: small, centered, in coin colors.
+import type { Pickup } from '../lib/achievements';
+import { monthDay } from '../lib/format';
+
+const { coin } = Astro.props as { coin: Pickup };
+---
+
+<li class="map-coin relative flex justify-center">
+  <span
+    class="inline-flex items-center gap-2 rounded-full border border-[#ecd9a0] bg-[#fff7e0] px-3 py-1 text-[13px] text-[#6b5310]"
+  >
+    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v10M9 10h6" />
+    </svg>
+    New {coin.kind} · {coin.title} · <time datetime={coin.date}>{monthDay(coin.date)}</time>
+  </span>
+</li>
+
+<style>
+  /* Below 700px the rail sits on the left (global.css), so the coin starts at the rail too. */
+  @media (width < 700px) {
+    .map-coin { justify-content: flex-start; padding-left: 12px; }
+  }
+</style>
