@@ -31,8 +31,8 @@ export const usd = (n: number) =>
 // Earned reads the same everywhere (spec Section 6).
 export const earnedLabel = (n: number) => `${usd(n)} — so far`;
 
-// '−$94.82' or '−$25.00 · refund pending'; '' when the level cost nothing.
-export const costLabel = (cost?: { amount: number; pendingRefund: number }) =>
-  !cost?.amount ? '' : `−${usd(cost.amount)}${cost.pendingRefund ? ' · refund pending' : ''}`;
+// '−$94.82' or '−$25.00 · disputed'; '' when the level cost nothing.
+export const costLabel = (cost?: { amount: number; disputed: number }) =>
+  !cost?.amount ? '' : `−${usd(cost.amount)}${cost.disputed ? ' · disputed' : ''}`;
 
 export const OPENS_LABEL: Record<Opens, string> = { card: 'Open card', game: 'Play game', link: 'Visit site' };

@@ -23,9 +23,9 @@ const value = 'font-display text-[26px] font-bold';
       <span class="block text-[13px] text-muted">Spent · tap for breakdown</span>
       <span class={`block ${value}`}>{usd(money.spent.amount)}</span>
       {
-        money.spent.pendingRefund > 0 && (
+        money.spent.disputed > 0 && (
           <span class="block text-xs" style={`color: ${TYPE_STYLE.trap.fg}`}>
-            incl. {usd(money.spent.pendingRefund)} refund pending
+            incl. {usd(money.spent.disputed)} disputed
           </span>
         )
       }

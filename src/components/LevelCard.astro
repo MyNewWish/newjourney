@@ -9,7 +9,7 @@ import Video from './Video.astro';
 
 interface Props {
   level: NumberedLevel;
-  cost?: string; // for example "−$25.00 · refund pending"; empty when the level cost nothing
+  cost?: string; // for example "−$25.00 · disputed"; empty when the level cost nothing
 }
 const { level, cost } = Astro.props;
 const story = bodyBlocks(level.body).find((b) => 'p' in b)?.p;

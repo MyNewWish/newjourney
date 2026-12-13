@@ -68,7 +68,7 @@ On the timeline, clicking a level opens its card in place and updates the URL to
 
 | Stat | Rule |
 |---|---|
-| 💸 Spent | Sum of **actual ledger charges**, to the cent. Refunds marked pending are shown as "(incl. $X refund pending)". When 💸 is tapped, a breakdown by category appears. |
+| 💸 Spent | Sum of **actual ledger charges**, to the cent. Disputed charges are shown as "(incl. $X disputed)". When 💸 is tapped, a breakdown by category appears. |
 | 📅 Day N | Days since 2026-10-21 (Day 0). It is calculated in the browser, and the HTML holds the build-time value. |
 | 🪙 Earned | Income from own work only: business revenue, YouTube revenue, contract work. Excludes severance and benefits. It is $0 today, shown as "$0 — so far". |
 | 🏆 Achievements | Count of achievements |
@@ -146,7 +146,7 @@ type Category = 'ai-tools' | 'company-legal' | 'domain-web' | 'publishing' | 'tr
 interface Charge {
   date: string; item: string; amount: number; category: Category;
   level?: string;            // slug
-  status?: 'paid' | 'refund-pending' | 'refunded' | 'refund-denied';
+  status?: 'paid' | 'disputed' | 'refunded' | 'refund-denied';
   recurring?: { every: 'month' | 'year'; next?: string }; // hint only, never added to totals
 }
 ```
@@ -162,7 +162,7 @@ interface Charge {
 | 2026-11-24 | 34 | Claude Pro, month 2 | 22.06 | AI tools | paid |
 | 2026-12-03 | 43 | Claude Max upgrade | 94.82 | AI tools | paid |
 | 2026-12-12 | 52 | Google Play Console account | 25.00 | Publishing & stores | paid |
-| 2026-12-12 | 52 | Google developer account (not needed; Gemini's advice) | 25.00 | Traps | refund pending |
+| 2026-12-12 | 52 | Google developer account (not needed; Gemini's advice) | 25.00 | Traps | disputed |
 | | | **Total** | **530.87** | | incl. $25 pending |
 
 Starting inventory ($0, owned before Day 0): RTX 4080 GPU (powers video creation and the YouTube channels), the Doodle Family Sing-Along and Kids' Bedtime Picture Book Stories channels, and the OpenMontage pipeline.
@@ -175,7 +175,7 @@ Starting inventory ($0, owned before Day 0): RTX 4080 GPU (powers video creation
 | — | — | 🔒 goal | link | Kids' Bedtime Picture Book Stories: 1,000 subscribers for monetization (568/1000 as of Dec 13) |
 | now | 53 | ▶ | card | In progress: job hunting and building MyNewWish |
 | Dec 7–13 | 47–53 | 🧪 experiment | card | Ink vs crayon: Doodle Family (A, ink, 214 videos, not catching on) vs Kids' Bedtime (B, crayon, +5 subs this week). Crayon feels friendlier to moms. Pipeline: OpenMontage. |
-| Dec 12 | 52 | 🪤 trap | card | Gemini sent me to the wrong Google console: −$25, refund pending |
+| Dec 12 | 52 | 🪤 trap | card | Gemini sent me to the wrong Google console: −$25, disputed |
 | Dec 12 | 52 | ✅ cleared | game | Shipped Bear Bright: web ✅ · itch.io ✅ · Android build ✅ · Google Play 🔒 |
 | Dec 11 | 51 | ⚔️ boss | card | The off-key Old MacDonald: ACE-Step's hard-coded E minor; fixed with E major at 96 bpm; PR comfy-gateway#74; video embedded starting at 0:41 (564 views as of Dec 13) |
 | Dec 9 | 49 | ✅ cleared | link | chorus-tts: self-hosted GPU text-to-speech |

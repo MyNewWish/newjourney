@@ -22,6 +22,6 @@ export const ledger: Charge[] = [
     amount: 25.0,
     category: 'traps',
     level: 'gemini-sent-me-to-the-wrong-google-console',
-    status: 'refund-pending',
+    status: 'disputed',
   },
 ];

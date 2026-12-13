@@ -751,7 +751,7 @@ Ship where you can first. The web and itch.io let people play right away. App st
     type: 'trap',
     opens: 'card',
     summary: 'Paid for a developer account I didn’t need.',
-    body: `Publishing to Google Play needs a Google Play Console account. Gemini first walked me into a different Google developer account, which also cost $25 and wasn't needed. I'm still working on the refund.
+    body: `Publishing to Google Play needs a Google Play Console account. Gemini first walked me into a different Google developer account, which also cost $25 and wasn't needed. I'm disputing the charge.
 
 ## The trap
 
@@ -767,7 +767,7 @@ When it became clear the account I had paid for was not the one Google Play need
 
 I then paid for the right account, the Google Play Console, which also cost $25. So the day had two $25 charges where one was needed.
 
-The wrong one is in the ledger under Traps, marked refund pending. The Spent total at the top of this site includes it, with a note saying a refund is pending. If the refund comes through, the ledger will say so. If it does not, that will be on the record too.
+The wrong one is in the ledger under Traps, marked disputed. The Spent total at the top of this site includes it, with a note saying the charge is disputed. If the dispute is won, the ledger will say so. If it is not, that will be on the record too.
 
 ## Why it is on the map
 

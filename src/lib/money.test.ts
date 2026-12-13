@@ -14,13 +14,13 @@ const charge = (amount: number, extra: Partial<Charge> = {}): Charge => ({
 
 describe('buildMoney spent', () => {
   it.each([
-    { name: 'sums to the cent', ledger: [charge(0.1), charge(0.2)], amount: 0.3, pendingRefund: 0 },
-    { name: 'refunded charges are left out', ledger: [charge(10), charge(5, { status: 'refunded' })], amount: 10, pendingRefund: 0 },
-    { name: 'pending refunds stay in and are reported', ledger: [charge(10), charge(25, { status: 'refund-pending' })], amount: 35, pendingRefund: 25 },
-    { name: 'refund-denied charges stay in', ledger: [charge(10, { status: 'refund-denied' })], amount: 10, pendingRefund: 0 },
-    { name: 'recurring hints are never added', ledger: [charge(20, { recurring: { every: 'month', next: '2026-12-01' } })], amount: 20, pendingRefund: 0 },
-  ])('$name', ({ ledger, amount, pendingRefund }) => {
-    expect(buildMoney({ startDate, ledger, income: [] }, noWorlds).spent).toEqual({ amount, pendingRefund });
+    { name: 'sums to the cent', ledger: [charge(0.1), charge(0.2)], amount: 0.3, disputed: 0 },
+    { name: 'refunded charges are left out', ledger: [charge(10), charge(5, { status: 'refunded' })], amount: 10, disputed: 0 },
+    { name: 'disputed charges stay in and are reported', ledger: [charge(10), charge(25, { status: 'disputed' })], amount: 35, disputed: 25 },
+    { name: 'refund-denied charges stay in', ledger: [charge(10, { status: 'refund-denied' })], amount: 10, disputed: 0 },
+    { name: 'recurring hints are never added', ledger: [charge(20, { recurring: { every: 'month', next: '2026-12-01' } })], amount: 20, disputed: 0 },
+  ])('$name', ({ ledger, amount, disputed }) => {
+    expect(buildMoney({ startDate, ledger, income: [] }, noWorlds).spent).toEqual({ amount, disputed });
   });
 });
 
@@ -45,12 +45,12 @@ describe('buildMoney cost breakdowns', () => {
     ]);
   });
 
-  it('groups by level slug, with the pending refund', () => {
+  it('groups by level slug, with the disputed amount', () => {
     const money = buildMoney(
-      { startDate, ledger: [charge(5, { level: 'a' }), charge(25, { level: 'a', status: 'refund-pending' }), charge(9)], income: [] },
+      { startDate, ledger: [charge(5, { level: 'a' }), charge(25, { level: 'a', status: 'disputed' }), charge(9)], income: [] },
       noWorlds,
     );
-    expect(money.levels).toEqual({ a: { amount: 30, pendingRefund: 25 } });
+    expect(money.levels).toEqual({ a: { amount: 30, disputed: 25 } });
   });
 
   it('groups by the World whose days hold the charge date', () => {
@@ -62,7 +62,7 @@ describe('buildMoney cost breakdowns', () => {
       { startDate, ledger: [charge(1, { date: '2026-10-21' }), charge(2, { date: '2026-10-30' }), charge(4, { date: '2026-10-31' })], income: [] },
       { worlds },
     );
-    expect(money.worlds).toEqual({ w1: { amount: 3, pendingRefund: 0 }, w2: { amount: 4, pendingRefund: 0 } });
+    expect(money.worlds).toEqual({ w1: { amount: 3, disputed: 0 }, w2: { amount: 4, disputed: 0 } });
   });
 });
 
@@ -70,8 +70,8 @@ describe('seed ledger regression', () => {
   const journey = buildJourney({ site, levels }, new Date('2026-12-13T12:00:00Z'));
   const money = buildMoney({ startDate: site.startDate, ledger, income: [] }, journey);
 
-  it('spends $530.87 including the $25 pending refund', () => {
-    expect(money.spent).toEqual({ amount: 530.87, pendingRefund: 25 });
+  it('spends $530.87 including the $25 disputed', () => {
+    expect(money.spent).toEqual({ amount: 530.87, disputed: 25 });
   });
 
   it('has the category totals', () => {

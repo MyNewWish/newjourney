@@ -25,7 +25,7 @@ export interface Level {
 export interface SiteSettings {
   startDate: string; // Day 0, ISO yyyy-mm-dd
   worldBosses?: Record<string, string>; // World id -> hand-named "Boss:" line
-  inProgress: string; // the "In progress ¡¤ Day N" strip
+  inProgress: string; // the "In progress Â· Day N" strip
   startingInventory: { name: string; note: string }[]; // owned before Day 0, $0 counted
 }
 
@@ -37,7 +37,7 @@ export interface Income {
   item: string;
   amount: number; // dollars, to the cent
   level?: string; // slug
-  status?: 'paid' | 'refund-pending' | 'refunded' | 'refund-denied'; // missing means paid
+  status?: 'paid' | 'disputed' | 'refunded' | 'refund-denied'; // missing means paid
   recurring?: { every: 'month' | 'year'; next?: string }; // hint only, never added to totals
 }
 

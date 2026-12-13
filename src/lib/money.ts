@@ -4,7 +4,7 @@ import type { World } from './journey';
 
 export interface Cost {
   amount: number; // dollars, to the cent; refunded charges left out
-  pendingRefund: number; // part of `amount` still waiting on a refund
+  disputed: number; // part of `amount` under dispute
 }
 
 export interface Money {
@@ -31,9 +31,9 @@ function total(entries: Income[]): Cost {
     if (e.status === 'refunded') continue;
     const c = Math.round(e.amount * 100);
     cents += c;
-    if (e.status === 'refund-pending') pending += c;
+    if (e.status === 'disputed') pending += c;
   }
-  return { amount: cents / 100, pendingRefund: pending / 100 };
+  return { amount: cents / 100, disputed: pending / 100 };
 }
 
 const totals = <K extends string>(groups: Map<K | undefined, Charge[]>) => {

@@ -135,10 +135,10 @@ describe('built site', () => {
     expect(attr(page, /<link rel="canonical" href="([^"]*)"/)).toBe(decodeURIComponent(url));
   });
 
-  it('reads the compact bar like the HUD: live Day N, refund pending, Earned and the build date', () => {
+  it('reads the compact bar like the HUD: live Day N, disputed, Earned and the build date', () => {
     const bar = readBuiltHtml('levels/enrolled-in-claude-pro/').match(/<header.*?<\/header>/s)?.[0] ?? '';
     expect(bar).toMatch(/<span[^>]*data-day-n[^>]*>\d+<\/span>/);
-    expect(text(bar)).toContain('incl. $25.00 refund pending');
+    expect(text(bar)).toContain('incl. $25.00 disputed');
     expect(text(bar)).toContain('Earned $0 — so far');
     expect(text(bar)).toMatch(/updated [A-Z][a-z]{2} \d{1,2}, \d{4}/);
   });
@@ -146,7 +146,7 @@ describe('built site', () => {
   it('shows the HUD tiles from the ledger, with Day N and the build date', () => {
     const hud = home.slice(home.indexOf('id="hud"'));
     expect(hud).toContain('$530.87');
-    expect(hud).toContain('incl. $25.00 refund pending');
+    expect(hud).toContain('incl. $25.00 disputed');
     expect(hud).toMatch(/<span[^>]*data-day-n[^>]*>\d+<\/span>/);
     expect(text(hud)).toContain('Earned $0 — so far');
     expect(hud).toContain('Achievements');
@@ -164,7 +164,7 @@ describe('built site', () => {
     expect(home).toContain('$50.00 spent');
     expect(home).toContain('$363.99 spent');
     expect(home).toContain('−$94.82');
-    expect(home).toContain('−$25.00 · refund pending');
+    expect(home).toContain('−$25.00 · disputed');
   });
 
   it('has no emoji', () => {
@@ -266,7 +266,7 @@ describe('level card and level page', () => {
   });
 
   it('shows the cost line on a card for a level that cost money', () => {
-    expect(cardFor(home, 'gemini-sent-me-to-the-wrong-google-console')).toContain('This level cost −$25.00 · refund pending');
+    expect(cardFor(home, 'gemini-sent-me-to-the-wrong-google-console')).toContain('This level cost −$25.00 · disputed');
     expect(cardFor(home, 'the-off-key-old-macdonald')).not.toContain('This level cost');
   });
 
