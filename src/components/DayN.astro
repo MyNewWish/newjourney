@@ -1,0 +1,15 @@
+---
+// Day N (spec Section 6): the HTML holds the build-time value and the script counts it up live.
+import { journey } from '../data/built';
+import { site } from '../data/site';
+---
+
+<span data-day-n data-start={site.startDate}>{journey.day}</span>
+
+<script>
+  import { daysSince } from '../lib/days';
+
+  for (const el of document.querySelectorAll<HTMLElement>('[data-day-n]')) {
+    el.textContent = String(daysSince(el.dataset.start!, Date.now()));
+  }
+</script>

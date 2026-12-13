@@ -2,22 +2,18 @@
 import Layout from '../layouts/Layout.astro';
 import LevelCards from '../components/LevelCards.astro';
 import Tabs from '../components/Tabs.astro';
-import { levels } from '../data/levels';
 import { site } from '../data/site';
-import { buildJourney } from '../lib/journey';
+import { journey, money } from '../data/built';
 import { placeCoins } from '../lib/achievements';
 import { pickups } from '../data/automatic';
 import Coin from '../components/Coin.astro';
 import Hud from '../components/Hud.astro';
-import { ledger } from '../data/ledger';
-import { income } from '../data/income';
-import { buildMoney } from '../lib/money';
-import { OPENS_LABEL, TYPE_STYLE, costLabel, dateLabel, dayLabel, usd, typeColor } from '../lib/format';
-import { withBase } from '../lib/seo';
+import LevelNumber from '../components/LevelNumber.astro';
+import TypeBadge from '../components/TypeBadge.astro';
+import { OPENS_LABEL, TYPE_STYLE, costLabel, dateLabel, dayLabel, usd } from '../lib/format';
+import { levelPath, withBase, worldPath } from '../lib/seo';
 
-const buildDate = new Date();
-const journey = buildJourney({ site, levels }, buildDate);
-const money = buildMoney({ startDate: site.startDate, ledger, income }, journey);
+const base = import.meta.env.BASE_URL;
 const [current, ...past] = journey.worlds;
 const levelCount = (n: number) => (n === 1 ? '1 level' : `${n} levels`);
 const worldMeta = (w: (typeof journey.worlds)[number]) =>
@@ -38,7 +34,7 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
     </p>
   </section>
 
-  <Hud money={money} day={journey.day} startDate={site.startDate} buildDate={buildDate}>
+  <Hud>
     <Tabs current="timeline" />
   </Hud>
 
@@ -48,7 +44,10 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
         journey.goals.slice(0, 3).map((g) => {
           const pct = g.goal?.target ? Math.min(100, Math.round(((g.goal.progress ?? 0) / g.goal.target) * 100)) : 0;
           return (
-            <div class="flex flex-col gap-2 rounded-card border border-dashed border-edge bg-surface p-4">
+            <a
+              href={g.opens === 'link' && g.url ? g.url : withBase(levelPath(g.slug), base)}
+              class="flex min-h-11 flex-col gap-2 rounded-card border border-dashed border-edge bg-surface p-4 text-ink no-underline"
+            >
               <div class="flex items-center gap-2 text-[13px] font-semibold text-muted">
                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <rect x="5" y="11" width="14" height="10" rx="2" />
@@ -68,7 +67,7 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
                 <div class="h-2.5 rounded-[5px] bg-accent" style={`width: ${pct}%`} />
               </div>
               <div class="text-[13px] text-muted">{g.summary}</div>
-            </div>
+            </a>
           );
         })
       }
@@ -87,7 +86,9 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
         <section aria-labelledby="current-world">
           <div class="mb-3.5 flex flex-wrap items-baseline gap-x-4 gap-y-2">
             <h2 id="current-world" class="m-0 font-display text-2xl font-bold">
-              World · {current.label}
+              <a href={withBase(worldPath(current.id), base)} class="inline-flex min-h-11 items-center text-ink no-underline hover:underline">
+                World · {current.label}
+              </a>
             </h2>
             <div class="text-sm text-muted">{worldMeta(current)}</div>
           </div>
@@ -97,19 +98,16 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
             {placeCoins(current, pickups, site.startDate).map((entry) => {
               if ('coin' in entry) return <Coin coin={entry.coin} />;
               const { level } = entry;
-              const t = { ...TYPE_STYLE[level.type], ...typeColor(level.type) };
               const left = current.levels.indexOf(level) % 2 === 0;
               return (
                 <li class="map-row relative">
                   <a
-                    href={withBase(`/levels/${level.slug}`, import.meta.env.BASE_URL)}
+                    href={withBase(levelPath(level.slug), base)}
                     class="map-card flex min-h-11 flex-col gap-1.5 rounded-card border border-line bg-surface px-4 py-3.5 text-ink no-underline shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
                     style={`order: ${left ? 1 : 3}`}
                   >
                     <span class="flex flex-wrap items-center gap-2 text-[13px]">
-                      <span class="rounded-full px-2 py-0.5 font-bold" style={`color: ${t.fg}; background: ${t.bg}`}>
-                        {t.label}
-                      </span>
+                      <TypeBadge type={level.type} />
                       <span class="text-muted">
                         <time datetime={level.date}>{dateLabel(level)}</time> · Day {dayLabel(level)}
                       </span>
@@ -118,17 +116,11 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
                     <span class="text-sm text-muted">{level.summary}</span>
                     <span class="flex justify-between gap-2 text-[13px] font-semibold">
                       <span class="text-accent">{OPENS_LABEL[level.opens]}</span>
-                      <span style={`color: ${typeColor('trap').fg}`}>{costLabel(money.levels[level.slug])}</span>
+                      <span class="text-muted">{costLabel(money.levels[level.slug])}</span>
                     </span>
                   </a>
                   <div class="map-node flex justify-center" style="order: 2">
-                    <div
-                      class="flex size-10 items-center justify-center rounded-full border-[3px] bg-surface font-display text-[15px] font-bold"
-                      style={`border-color: ${t.fg}; color: ${t.fg}`}
-                    >
-                      <span class="sr-only">Level </span>
-                      {level.number}
-                    </div>
+                    <LevelNumber type={level.type} number={level.number} />
                   </div>
                   <div class="map-empty" style={`order: ${left ? 3 : 1}`} />
                 </li>
@@ -144,7 +136,8 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
       {
         past.map((w) => (
           <section class="rounded-card border border-line bg-surface">
-            <h2 class="m-0">
+            <div class="flex flex-wrap items-center">
+            <h2 class="m-0 min-w-0 flex-1">
               <button
                 type="button"
                 class="world-toggle flex min-h-11 w-full cursor-pointer flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-0 bg-transparent px-[18px] py-3.5 text-left"
@@ -157,30 +150,27 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
                 </span>
               </button>
             </h2>
+            <a href={withBase(worldPath(w.id), base)} class="inline-flex min-h-11 items-center px-[18px] text-sm font-semibold text-accent">
+              World page<span class="sr-only">: {w.label}</span>
+            </a>
+            </div>
             <ol id={`world-${w.id}`} class="m-0 list-none border-t border-line px-2.5 pt-1.5 pb-2.5" hidden>
               {w.levels.map((level) => {
-                const t = { ...TYPE_STYLE[level.type], ...typeColor(level.type) };
                 return (
                   <li>
                     <a
-                      href={withBase(`/levels/${level.slug}`, import.meta.env.BASE_URL)}
+                      href={withBase(levelPath(level.slug), base)}
                       class="grid min-h-11 grid-cols-[36px_minmax(0,1fr)] items-center gap-3 rounded-[10px] p-2 text-ink no-underline"
                     >
-                      <span
-                        class="flex size-8 items-center justify-center rounded-full border-2 text-[13px] font-bold"
-                        style={`border-color: ${t.fg}; color: ${t.fg}`}
-                      >
-                        <span class="sr-only">Level </span>
-                        {level.number}
-                      </span>
+                      <LevelNumber type={level.type} number={level.number} small />
                       <span>
                         <span class="font-semibold">{level.title}</span>
                         <br />
                         <span class="text-[13px] text-muted">
-                          <time datetime={level.date}>{dateLabel(level)}</time> · Day {dayLabel(level)} · {t.label}
+                          <time datetime={level.date}>{dateLabel(level)}</time> · Day {dayLabel(level)} · {TYPE_STYLE[level.type].label}
                         </span>
                         {costLabel(money.levels[level.slug]) && (
-                          <span class="text-[13px]" style={`color: ${typeColor('trap').fg}`}>
+                          <span class="text-[13px] text-muted">
                             {' · '}
                             {costLabel(money.levels[level.slug])}
                           </span>

@@ -1,15 +1,11 @@
 ---
-import type { Money } from '../lib/money';
-import { formatDate, typeColor, usd } from '../lib/format';
+// The sticky HUD on the three tabs (spec Section 6); the tabs go in the slot below the tiles.
+import { formatDate, TYPE_STYLE, usd } from '../lib/format';
+import { buildDate, money } from '../data/built';
 import { earnedBadges } from '../data/automatic';
+import { site } from '../data/site';
+import DayN from './DayN.astro';
 
-interface Props {
-  money: Money;
-  day: number; // build-time value; the script below keeps it live
-  startDate: string;
-  buildDate: Date;
-}
-const { money, day, startDate, buildDate } = Astro.props;
 const max = Math.max(...money.categories.map((c) => c.amount), 1);
 const tile = 'rounded-card border border-line bg-surface px-3.5 py-2.5';
 const value = 'font-display text-[26px] font-bold';
@@ -28,7 +24,7 @@ const value = 'font-display text-[26px] font-bold';
       <span class={`block ${value}`}>{usd(money.spent.amount)}</span>
       {
         money.spent.pendingRefund > 0 && (
-          <span class="block text-xs" style={`color: ${typeColor('trap').fg}`}>
+          <span class="block text-xs" style={`color: ${TYPE_STYLE.trap.fg}`}>
             incl. {usd(money.spent.pendingRefund)} refund pending
           </span>
         )
@@ -36,13 +32,13 @@ const value = 'font-display text-[26px] font-bold';
     </button>
     <div class={tile}>
       <div class="text-[13px] text-muted">Days on the journey</div>
-      <div class={value}>Day <span data-day-n data-start={startDate}>{day}</span></div>
-      <div class="text-xs text-muted">since {formatDate(startDate)} · live</div>
+      <div class={value}>Day <DayN /></div>
+      <div class="text-xs text-muted">since {formatDate(site.startDate)} · live</div>
     </div>
     <div class={tile}>
       <div class="text-[13px] text-muted">Earned</div>
-      <div class={value}>{money.earned ? usd(money.earned) : '$0'}</div>
-      <div class="text-xs text-muted">{money.earned ? '' : 'so far · '}own work only</div>
+      <div class={value}>{usd(money.earned)}<span class="text-base font-medium text-muted"> — so far</span></div>
+      <div class="text-xs text-muted">own work only</div>
     </div>
     <div class={tile}>
       <div class="text-[13px] text-muted">Achievements</div>
@@ -53,7 +49,7 @@ const value = 'font-display text-[26px] font-bold';
   <div id="cost-breakdown" class="mt-2.5 flex flex-col gap-2 rounded-card border border-line bg-surface px-4 py-3.5" hidden>
     {
       money.categories.map((c) => {
-        const color = c.category === 'traps' ? typeColor('trap').fg : 'var(--color-accent)';
+        const color = c.category === 'traps' ? TYPE_STYLE.trap.fg : 'var(--color-accent)';
         return (
           <div class="grid grid-cols-[minmax(120px,160px)_minmax(0,1fr)_90px] items-center gap-3 text-sm">
             <div>{c.label}</div>
@@ -76,10 +72,4 @@ const value = 'font-display text-[26px] font-bold';
     spent.setAttribute('aria-expanded', String(open));
     document.getElementById('cost-breakdown')!.hidden = !open;
   });
-
-  // Day N counts up live; the HTML holds the build-time value.
-  // shortcut: counts UTC calendar days like the model, upgrade if a Pacific-time cutoff matters
-  for (const el of document.querySelectorAll<HTMLElement>('[data-day-n]')) {
-    el.textContent = String(Math.floor((Date.now() - Date.parse(el.dataset.start!)) / 86_400_000));
-  }
 </script>

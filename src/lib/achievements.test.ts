@@ -104,7 +104,7 @@ describe('buildBadges', () => {
   it.each([
     { earned: 0, expected: { earned: false, note: '$0 / $1' } },
     { earned: 0.99, expected: { earned: false, note: '$0.99 / $1' } },
-    { earned: 1, expected: { earned: true, note: '$1.00 so far' } },
+    { earned: 1, expected: { earned: true, note: '$1.00 — so far' } },
   ])('First dollar earned at $earned', ({ earned, expected }) => {
     expect(badge('First dollar earned', [], earned)).toMatchObject(expected);
   });

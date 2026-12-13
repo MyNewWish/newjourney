@@ -1,5 +1,5 @@
 import type { Level } from '../data/types';
-import { OPENS_LABEL } from './format';
+import { OPENS_LABEL, monthDay } from './format';
 
 // Level body helpers for the level page and card.
 
@@ -35,5 +35,5 @@ export const levelLinks = (level: Pick<Level, 'opens' | 'url' | 'links' | 'priva
 // "564 views as of Dec 13", from a "Views" stat
 export function viewsNote(level: Pick<Level, 'stats'>): string | undefined {
   const views = level.stats?.find((s) => s.label === 'Views');
-  return views && `${views.value} views as of ${new Date(views.asOf).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}`;
+  return views && `${views.value} views as of ${monthDay(views.asOf)}`;
 }

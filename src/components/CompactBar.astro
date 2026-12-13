@@ -1,14 +1,18 @@
 ---
+// The compact top bar on level pages (spec Section 15): the four HUD numbers inline, read like the HUD.
 import ShareMenu from './ShareMenu.astro';
 import GitHubLink from './GitHubLink.astro';
+import DayN from './DayN.astro';
+import { buildDate, money } from '../data/built';
+import { earnedBadges } from '../data/automatic';
 import { IDEAS } from '../lib/links';
+import { TYPE_STYLE, earnedLabel, formatDate, usd } from '../lib/format';
 import { withBase } from '../lib/seo';
 
 interface Props {
-  hud: { value: string; label?: string }[]; // inline HUD numbers, e.g. { value: '$0', label: 'earned' }
   share: { url: string; title: string; text: string };
 }
-const { hud, share } = Astro.props;
+const { share } = Astro.props;
 ---
 
 <header class="sticky top-0 z-10 border-b border-line bg-paper/92 backdrop-blur-sm">
@@ -17,7 +21,13 @@ const { hud, share } = Astro.props;
       New Journey <span class="font-medium text-muted">· Canhua Li</span>
     </a>
     <div class="flex flex-wrap items-center gap-4 text-muted">
-      {hud.map((h) => <span><b class="text-ink">{h.value}</b>{h.label && ` ${h.label}`}</span>)}
+      <span><b class="text-ink">Day <DayN /></b></span>
+      <span>
+        <b class="text-ink">{usd(money.spent.amount)}</b> spent
+        {money.spent.pendingRefund > 0 && <span style={`color: ${TYPE_STYLE.trap.fg}`}>(incl. {usd(money.spent.pendingRefund)} refund pending)</span>}
+      </span>
+      <span>Earned <b class="text-ink">{earnedLabel(money.earned)}</b></span>
+      <span><b class="text-ink">{earnedBadges}</b> badges · updated {formatDate(buildDate.toISOString())}</span>
       <nav aria-label="Main" class="flex flex-wrap items-center gap-4">
         <a href={IDEAS} class="inline-flex min-h-11 items-center text-ink">Your ideas</a>
         <GitHubLink />
