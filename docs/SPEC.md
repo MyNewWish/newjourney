@@ -1,6 +1,6 @@
 # newjourney.mynewwish.com — Spec
 
-Status: **draft, awaiting confirmation** · Agreed in the design interview on 2026-12-13
+Status: **spec and UX approved** · Agreed in the design interview on 2026-12-13 · UX approved 2026-12-13 (Section 15)
 
 ## 1. Purpose
 
@@ -25,7 +25,8 @@ real costs, real mistakes.
 | Build target | The environment variable `DEPLOY_TARGET=production\|ghpages` sets the Astro `site`/`base` (the `/newjourney/` prefix on GitHub Pages) and the SEO mode (Section 4). |
 | DNS | Domain registered at Squarespace, DNS on Cloudflare: a CNAME `newjourney` record pointing to the Pages project |
 | Analytics | Cloudflare Web Analytics: no cookies, no consent banner |
-| Contact | Links only: email, LinkedIn, GitHub, profile site. No backend. |
+| Contact | Links only: LinkedIn ("Hire me"), GitHub, profile site. No backend. |
+| Your ideas | Visitor ideas are collected as **GitHub issues on this repo** with the `idea` label and an issue form at `.github/ISSUE_TEMPLATE/idea.yml`. Visitors need a free GitHub account. These links only work once the repo is public. |
 
 ## 3. Stack
 
@@ -35,7 +36,9 @@ real costs, real mistakes.
 - Visual style matches the profile site (licanhuadev.github.io/profile):
   - Light theme: bg `#fbfaf7`, surface `#fff`, text `#1c1d21`, muted `#5d6170`, line `#e6e3dc`, accent `#2f5bd3`, accent-soft `#e9eefc`.
   - Dark theme via `prefers-color-scheme`: bg `#111317`, surface `#181b21`, text `#e9eaee`, accent `#8aa8ff`.
-  - System-ui fonts, 14px corner radius.
+  - System-ui for body text, **Space Grotesk** (Google Fonts, weights 500 and 700) for headings and HUD numbers, 14px corner radius.
+  - Colors for the level types (badge text on tint; all pass 4.5:1): cleared = accent on `#e9eefc`, boss `#6b3fc2` on `#f0eafc`, experiment `#0f766e` on `#e2f3f0`, trap `#b54708` on `#fdefe3`, goal `#5d6170` with a dashed border. Coins: `#6b5310` on `#fff7e0`.
+  - No emoji in the UI. Icons are inline stroke SVG. The emoji in this spec are shorthand only.
 - The two sites link to each other. The profile site stays the career résumé, and this site is the live post-layoff journey.
 
 ## 4. SEO (from day one)
@@ -201,3 +204,92 @@ Built-in mini-games, a Chinese translation, automatic subscriber counts (YouTube
 ## 14. Content workflow
 
 Claude drafts each level page and its lessons from these facts. Canhua edits them for voice before launch. Adding a level or charge later means editing one data file and pushing to `main`, which updates GitHub Pages within minutes. When the preview looks right, run "Promote to release" to update production.
+
+## 15. UX (approved design)
+
+Design canvas: https://claude.ai/artifact/V2EXKkstrMsmQ1DnhPNRZj (private; two clickable artboards, "Home" and "Level page"). Where the canvas and this section differ, this section wins.
+
+### Top navigation (every page)
+
+Left: the **"New Journey · Canhua Li"** wordmark, which links home. Right, in this order:
+
+1. **Profile**, linking to licanhuadev.github.io/profile.
+2. **Your ideas**, linking to the repo's issues filtered by `label:idea`.
+3. **GitHub** (with the GitHub mark), linking to the repo.
+4. **Share**: a button that opens a menu (below).
+5. **Hire me**: the accent-colored button, linking to LinkedIn.
+
+The games site is **not** in the top navigation. It is reached through its level on the timeline.
+
+On level pages the top bar is compact. It shows the wordmark, the four HUD numbers inline, then Your ideas, GitHub and **Share level**.
+
+### Share
+
+- **Phones and other devices with a native share sheet:** the button calls `navigator.share({ title, text, url })` first.
+- **Otherwise:** a menu titled "Share this journey" with **LinkedIn** (`share-offsite`), **X** (`intent/tweet` with prefilled text), **Facebook** (`sharer.php`) and **Copy link**. After copying, the button reads "Link copied".
+- Home shares `https://newjourney.mynewwish.com/`, with the X text "Laid off from Microsoft, building MyNewWish: a real restart, one level at a time".
+- A level page shares its own `/levels/<slug>` URL, so the preview uses that level's generated share image (Section 4).
+- The menu closes on Escape or an outside click, and keyboard focus returns to the button.
+- Share URLs always use the production domain, also on the GitHub Pages preview.
+
+### Home (`/`), top to bottom
+
+1. **Hero:** the H1 "Laid off from Microsoft. / Building MyNewWish." and a one-paragraph intro: real restart, every date, dollar and mistake is real, open to AI engineer roles.
+2. **Sticky HUD:** four tiles (Spent, Day N, Earned, Achievements), as in Section 6.
+   - Tapping Spent opens bars by category, with Traps in the trap color.
+   - Under the tiles are the tabs Timeline | Lessons | Achievements. The current tab is shown by an underline and `aria-current="page"`, and each tab is its own URL (Section 5).
+3. **Timeline:**
+   - Goal cards with a lock icon, a progress bar and a note.
+   - A blue "In progress · Day N" strip.
+   - The current World heading: name, days, number of levels, $ spent and the Boss line.
+   - The winding path: a dashed center rail with numbered level nodes, the node ring in the type color. Level numbers count from 1 (oldest).
+     - Cards alternate left and right. Each card shows a type badge, date and Day, title, a one-line summary, what it opens ("Open card" / "Play game" / "Visit site") and its cost.
+     - Coins sit centered on the rail between levels.
+     - Below 700px wide, the rail moves to the left and all cards sit to its right.
+   - Collapsed past Worlds: a banner with "Show levels"; when opened, each level is a compact row.
+   - The Starting inventory card.
+4. **Level card (overlay):** opens in place and pushes `/levels/<slug>`.
+   - It shows the type badge with level number, date and Day, the title and a short story.
+   - Then, where the level has them: a lightweight video, the cost line ("This level cost …"), the lesson, and link buttons.
+   - It ends with **"Read the full story →"**, linking to the level page.
+   - The close button is 44px. Closing returns focus to the card that opened it.
+5. **Your ideas section:** sits above the footer on all three tabs. It has the label "YOUR IDEAS", the heading "What should MyNewWish build next?" and a short invitation that says a free GitHub account is needed, with two buttons:
+   - **Share an idea:** `issues/new?labels=idea&template=idea.yml`
+   - **See all ideas:** `issues?q=is:issue+label:idea`
+6. **Footer:** "Canhua Li · MyNewWish LLC · Built in public with Claude Code".
+
+### Lessons (`/lessons`)
+
+An intro line, then one section per topic, each with its lesson count. Lesson cards are shown in a grid. Each card ends with a link "From level N · Type: Title →".
+
+### Achievements (`/achievements`)
+
+- A summary line: "N earned · M still locked".
+- A grid of badges. Earned badges have a solid border and an accent disc. Locked badges have a dashed border, muted colors and their progress (for example "568 / 1,000").
+- Then "Picked up automatically": date, kind (Repo/Video) and title, each linking out.
+
+### Level page (`/levels/<slug>`)
+
+- **Article column:** a breadcrumb (Timeline › World › Level N), then the type badge and a date / Day / reading-time line, the H1 and the standfirst.
+- **Body:** the lightweight video where the level has one (with the view count and its "as of" date), then the story under H2s such as "The problem / The fight / The fix", then the lesson callout in the type tint, the link buttons, and previous / next level cards.
+- **Side column:** level stats, a preview of the share image, and a "Hiring an AI engineer? Let's talk" button.
+- On phones the side column stacks under the article.
+
+### Repo additions for Your ideas
+
+- `.github/ISSUE_TEMPLATE/idea.yml`: an issue form titled "Idea for MyNewWish", which adds the `idea` label automatically. Its fields:
+  - **What should I build?** (required)
+  - **Who is it for?**
+  - **Why does it matter to you?**
+  - **Anything else?** (links, examples)
+- `.github/ISSUE_TEMPLATE/config.yml`: `blank_issues_enabled: false`.
+- The label `idea` (create it once with `gh label create idea`).
+- **Optional later:** a `feedback` label and form, if "Ideas & feedback" is wanted.
+
+### Accessibility notes from the design
+
+- Every clickable item is a real `<button>` or `<a>`, with touch targets of at least 44px.
+- Collapsible items and menus use `aria-expanded`.
+- The overlay is `role="dialog"` with `aria-modal`.
+- Decorative SVGs are `aria-hidden`.
+- Light mode is designed. Dark mode uses the Section 3 colors and still needs a visual pass during the build.
