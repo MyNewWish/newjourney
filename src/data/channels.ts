@@ -1,0 +1,25 @@
+import type { Channel } from './types';
+
+export const channels: Channel[] = [
+  {
+    id: 'UCGc3PFBRDfDtz7T5mWi8RxA',
+    name: 'Kids’ Bedtime Picture Book Stories',
+    url: 'https://www.youtube.com/@KidsBedtimePictureBookStories',
+    subscribers: 568,
+    asOf: '2026-12-13',
+  },
+  {
+    id: 'UC4Qgws6QnEx38m4jKxpWQBg',
+    name: 'Doodle Family Sing-Along',
+    url: 'https://www.youtube.com/@DoodleFamilySingAlong',
+    subscribers: 194,
+    asOf: '2026-12-13',
+  },
+  {
+    id: 'UCCud0I7c6AQeJiM5qVUMjUw',
+    name: 'The AI Engineer Interview',
+    url: 'https://www.youtube.com/@TheAIEngineerInterview',
+    subscribers: 4,
+    asOf: '2026-12-13',
+  },
+];

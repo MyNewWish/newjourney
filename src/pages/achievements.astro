@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AchievementsTile from '../components/AchievementsTile.astro';
+import { badges, earnedBadges, pickups } from '../data/automatic';
+import { monthDay } from '../lib/format';
+
+const locked = badges.length - earnedBadges;
+---
+
+<Layout
+  title="Achievements: Repos, Videos and Milestones After a Microsoft Layoff | Canhua Li"
+  description="Badges earned and still locked on a real restart after a Microsoft layoff, plus every new repo and video, picked up automatically."
+>
+  <h1 class="m-0 font-display text-[clamp(28px,4vw,40px)] font-bold">Achievements</h1>
+  <!-- shortcut: tile stands alone until the HUD (#4) lands, then it moves into the HUD as its fourth tile -->
+  <div class="mt-5 max-w-[240px]"><AchievementsTile /></div>
+
+  <div class="mt-7 flex flex-col gap-7">
+    <p class="m-0 text-muted">
+      {earnedBadges} earned · {locked} still locked. New repos and videos are picked up automatically.
+    </p>
+
+    <ul class="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-3 p-0">
+      {
+        badges.map((b) => (
+          <li
+            class:list={[
+              'flex flex-col gap-1.5 rounded-card border border-[#d8d4ca] p-4',
+              b.earned ? 'border-solid bg-surface text-ink' : 'border-dashed bg-[#f3f1ec] text-muted',
+            ]}
+          >
+            <span
+              aria-hidden="true"
+              class:list={[
+                'flex size-11 items-center justify-center rounded-full font-display font-bold',
+                b.earned ? 'bg-accent text-white' : 'bg-[#e2dfd7] text-muted',
+              ]}
+            >
+              {b.mark}
+            </span>
+            <span class="font-bold">{b.title}</span>
+            <span class="text-[13px]">
+              <span class="sr-only">{b.earned ? 'Earned: ' : 'Locked: '}</span>
+              {b.note}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <section aria-labelledby="pickups">
+      <h2 id="pickups" class="mt-0 mb-2.5 font-display text-[22px] font-bold">Picked up automatically</h2>
+      <ul class="m-0 list-none overflow-hidden rounded-card border border-line bg-surface p-0">
+        {
+          pickups.map((p) => (
+            <li class="border-b border-[#eeebe4] last:border-b-0">
+              <a
+                href={p.url}
+                class="grid min-h-11 grid-cols-[70px_56px_minmax(0,1fr)] gap-3 px-4 py-3 text-[15px] text-ink no-underline"
+              >
+                <time datetime={p.date} class="text-muted">{monthDay(p.date)}</time>
+                <span class="font-bold text-[#6b5310]">{p.kind === 'repo' ? 'Repo' : 'Video'}</span>
+                <span>{p.title}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Layout>

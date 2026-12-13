@@ -28,3 +28,21 @@ export interface SiteSettings {
   inProgress: string; // the "In progress ¡¤ Day N" strip
   startingInventory: { name: string; note: string }[]; // owned before Day 0, $0 counted
 }
+
+// Hand-entered achievement: earned once it has a date (or its progress reaches the target).
+export interface Achievement {
+  mark: string; // short text on the badge disc, e.g. 'LLC'
+  title: string;
+  note: string;
+  date?: string; // ISO yyyy-mm-dd when earned
+  progress?: { current: number; target: number };
+}
+
+// YouTube channel. Subscriber counts are typed by hand: the RSS feed does not include them.
+export interface Channel {
+  id: string; // 'UC...' channel id, used for the RSS feed
+  name: string;
+  url: string;
+  subscribers: number;
+  asOf: string; // ISO yyyy-mm-dd
+}

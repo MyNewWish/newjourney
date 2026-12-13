@@ -9,7 +9,8 @@ const numbered = levels.filter((l) => l.type !== 'goal');
 describe('built site', () => {
   let home = '';
   beforeAll(() => {
-    execSync('npx astro build', { stdio: 'inherit' });
+    // Offline: repos and videos come from the committed snapshot in src/data/cache/.
+    execSync('npx astro build', { stdio: 'inherit', env: { ...process.env, NEWJOURNEY_OFFLINE: '1' } });
     home = readBuiltHtml('');
   }, 180_000);
 
@@ -39,5 +40,27 @@ describe('built site', () => {
 
   it('has no emoji', () => {
     expect(home).not.toMatch(/\p{Extended_Pictographic}/u);
+    expect(readBuiltHtml('achievements/')).not.toMatch(/\p{Extended_Pictographic}/u);
+  });
+
+  it('shows repos from the snapshot as coins in the current World', () => {
+    const world = home.slice(home.indexOf('World · Dec 7–13'), home.indexOf('World · Dec 1–6'));
+    expect(world).toContain('New repo · OpenMontage · <time datetime="2026-12-10"');
+    expect(world).not.toContain('hackerrank'); // Nov 16 is in a past World
+  });
+
+  it('has an Achievements page with a summary, badges and automatic pickups linking out', () => {
+    const page = readBuiltHtml('achievements/');
+    const [, earned] = page.match(/(\d+) earned · \d+ still locked/) ?? [];
+    expect(Number(earned)).toBeGreaterThan(0);
+    expect(page).toContain('Company founded');
+    expect(page).toContain('568 / 1,000');
+    expect(page).toContain('Picked up automatically');
+    expect(page).toContain('href="https://github.com/MyNewWish/hackerrank"');
+    expect(page).not.toContain('iv-studio'); // a fork
+    expect(page).not.toContain('blank-app'); // created before Day 0
+    expect(page).toContain('https://www.youtube.com/watch?v=');
+    // The HUD achievements tile shows the earned count on both pages.
+    for (const html of [page, home]) expect(html).toMatch(new RegExp(`data-achievements-earned>${earned}<`));
   });
 });

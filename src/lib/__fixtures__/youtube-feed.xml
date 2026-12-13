@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UCCud0I7c6AQeJiM5qVUMjUw"/>
+ <id>yt:channel:Cud0I7c6AQeJiM5qVUMjUw</id>
+ <yt:channelId>Cud0I7c6AQeJiM5qVUMjUw</yt:channelId>
+ <title>The AI Engineer Interview</title>
+ <link rel="alternate" href="https://www.youtube.com/channel/UCCud0I7c6AQeJiM5qVUMjUw"/>
+ <author>
+  <name>The AI Engineer Interview</name>
+  <uri>https://www.youtube.com/channel/UCCud0I7c6AQeJiM5qVUMjUw</uri>
+ </author>
+ <published>2026-10-27T05:06:01+00:00</published>
+  <entry>
+  <id>yt:video:ZuHsStoXoeo</id>
+  <yt:videoId>ZuHsStoXoeo</yt:videoId>
+  <yt:channelId>UCCud0I7c6AQeJiM5qVUMjUw</yt:channelId>
+  <title>MCP Explained: Why It Matters for Production Agents (AI Engineer Interview)</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=ZuHsStoXoeo"/>
+  <author>
+   <name>The AI Engineer Interview</name>
+   <uri>https://www.youtube.com/channel/UCCud0I7c6AQeJiM5qVUMjUw</uri>
+  </author>
+  <published>2026-12-10T02:49:47+00:00</published>
+  <updated>2026-12-10T02:56:44+00:00</updated>
+  <media:group>
+   <media:title>MCP Explained: Why It Matters for Production Agents (AI Engineer Interview)</media:title>
+   <media:content url="https://www.youtube.com/v/ZuHsStoXoeo?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/ZuHsStoXoeo/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Trimmed for the test.</media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="0"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:TckCDiyJIS4</id>
+  <yt:videoId>TckCDiyJIS4</yt:videoId>
+  <yt:channelId>UCCud0I7c6AQeJiM5qVUMjUw</yt:channelId>
+  <title>Serve Your ComfyUI Workflows as an OpenAI API + MCP Tools | comfy-gateway</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=TckCDiyJIS4"/>
+  <author>
+   <name>The AI Engineer Interview</name>
+   <uri>https://www.youtube.com/channel/UCCud0I7c6AQeJiM5qVUMjUw</uri>
+  </author>
+  <published>2026-12-07T23:56:32+00:00</published>
+  <updated>2026-12-07T23:59:24+00:00</updated>
+  <media:group>
+   <media:title>Serve Your ComfyUI Workflows as an OpenAI API + MCP Tools | comfy-gateway</media:title>
+   <media:content url="https://www.youtube.com/v/TckCDiyJIS4?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/TckCDiyJIS4/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Trimmed for the test.</media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="20"/>
+   </media:community>
+  </media:group>
+ </entry>
+</feed>

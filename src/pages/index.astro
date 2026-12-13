@@ -4,6 +4,10 @@ import { levels } from '../data/levels';
 import { site } from '../data/site';
 import { buildJourney } from '../lib/journey';
 import { OPENS_LABEL, TYPE_STYLE, dateLabel, dayLabel } from '../lib/format';
+import { placeCoins } from '../lib/achievements';
+import { pickups } from '../data/automatic';
+import AchievementsTile from '../components/AchievementsTile.astro';
+import Coin from '../components/Coin.astro';
 
 const journey = buildJourney({ site, levels }, new Date());
 const [current, ...past] = journey.worlds;
@@ -25,6 +29,9 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
       engineer roles while I build my own company.
     </p>
   </section>
+
+  <!-- shortcut: tile stands alone until the HUD (#4) lands, then it moves into the HUD as its fourth tile -->
+  <div class="mt-5 max-w-[240px]"><AchievementsTile /></div>
 
   <div class="mt-7 flex flex-col gap-7">
     <div class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3">
@@ -78,9 +85,11 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
           <div class="relative">
           <div class="map-rail" aria-hidden="true" />
           <ol class="m-0 flex list-none flex-col gap-3.5 p-0">
-            {current.levels.map((level, i) => {
+            {placeCoins(current, pickups, site.startDate).map((entry) => {
+              if ('coin' in entry) return <Coin coin={entry.coin} />;
+              const { level } = entry;
               const t = TYPE_STYLE[level.type];
-              const left = i % 2 === 0;
+              const left = current.levels.indexOf(level) % 2 === 0;
               return (
                 <li class="map-row relative">
                   <a
