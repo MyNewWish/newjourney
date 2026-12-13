@@ -1,0 +1,28 @@
+---
+import ShareMenu from './ShareMenu.astro';
+import GitHubLink from './GitHubLink.astro';
+import { IDEAS } from '../lib/links';
+import { withBase } from '../lib/seo';
+
+interface Props {
+  hud: { value: string; label?: string }[]; // inline HUD numbers, e.g. { value: '$0', label: 'earned' }
+  share: { url: string; title: string; text: string };
+}
+const { hud, share } = Astro.props;
+---
+
+<header class="sticky top-0 z-10 border-b border-line bg-[rgba(251,250,247,0.92)] backdrop-blur-sm">
+  <div class="mx-auto flex max-w-[1040px] flex-wrap items-center justify-between gap-x-5 gap-y-2 px-6 py-2.5 text-sm">
+    <a href={withBase('/', import.meta.env.BASE_URL)} class="font-display text-[17px] font-bold text-ink no-underline">
+      New Journey <span class="font-medium text-muted">· Canhua Li</span>
+    </a>
+    <div class="flex flex-wrap items-center gap-4 text-muted">
+      {hud.map((h) => <span><b class="text-ink">{h.value}</b>{h.label && ` ${h.label}`}</span>)}
+      <nav aria-label="Main" class="flex flex-wrap items-center gap-4">
+        <a href={IDEAS} class="text-ink">Your ideas</a>
+        <GitHubLink />
+        <ShareMenu {...share} label="Share level" compact />
+      </nav>
+    </div>
+  </div>
+</header>

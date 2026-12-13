@@ -1,7 +1,6 @@
 // Pure SEO helpers: build-target settings, URLs, JSON-LD, sitemap and RSS. No I/O, no clock reads.
 import type { NumberedLevel } from './journey';
-
-export const PRODUCTION_URL = 'https://newjourney.mynewwish.com';
+import { PRODUCTION } from './links';
 
 export interface TargetConfig {
   site: string;
@@ -10,7 +9,7 @@ export interface TargetConfig {
 }
 
 export function targetConfig(env: string | undefined): TargetConfig {
-  if (!env || env === 'production') return { site: PRODUCTION_URL, base: '/', indexed: true };
+  if (!env || env === 'production') return { site: PRODUCTION, base: '/', indexed: true };
   if (env === 'ghpages') return { site: 'https://mynewwish.github.io', base: '/newjourney/', indexed: false };
   throw new Error(`Unknown DEPLOY_TARGET "${env}": use production or ghpages`);
 }
@@ -24,14 +23,14 @@ export const withBase = (path: string, base: string) => trimBase(base) + path;
 export function canonicalUrl(pathname: string, base: string): string {
   const b = trimBase(base);
   const path = b && pathname.startsWith(b) ? pathname.slice(b.length) : pathname;
-  return PRODUCTION_URL + (path.startsWith('/') ? path : `/${path}`);
+  return PRODUCTION + (path.startsWith('/') ? path : `/${path}`);
 }
 
 export const levelPath = (slug: string) => `/levels/${slug}/`;
 export const worldPath = (id: string) => `/worlds/${id}/`;
 
-const PERSON_ID = `${PRODUCTION_URL}/#person`;
-const ORG_ID = `${PRODUCTION_URL}/#organization`;
+const PERSON_ID = `${PRODUCTION}/#person`;
+const ORG_ID = `${PRODUCTION}/#organization`;
 
 export const siteJsonLd = () => [
   {
@@ -40,7 +39,7 @@ export const siteJsonLd = () => [
     '@id': PERSON_ID,
     name: 'Canhua Li',
     jobTitle: 'AI engineer',
-    url: PRODUCTION_URL,
+    url: PRODUCTION,
     sameAs: ['https://licanhuadev.github.io/profile/'],
     worksFor: { '@id': ORG_ID },
   },
@@ -61,8 +60,8 @@ export const blogPostingJsonLd = (level: NumberedLevel) => ({
   description: level.seo.description,
   keywords: level.seo.keyphrase,
   datePublished: level.date,
-  url: PRODUCTION_URL + levelPath(level.slug),
-  mainEntityOfPage: PRODUCTION_URL + levelPath(level.slug),
+  url: PRODUCTION + levelPath(level.slug),
+  mainEntityOfPage: PRODUCTION + levelPath(level.slug),
   author: { '@id': PERSON_ID },
   publisher: { '@id': ORG_ID },
 });
@@ -76,7 +75,7 @@ const xmlEscape = (s: string) =>
 export const sitemapXml = (paths: string[]) =>
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths.map((p) => `  <url><loc>${xmlEscape(PRODUCTION_URL + p)}</loc></url>`).join('\n')}
+${paths.map((p) => `  <url><loc>${xmlEscape(PRODUCTION + p)}</loc></url>`).join('\n')}
 </urlset>
 `;
 
@@ -85,12 +84,12 @@ export const rssXml = (levels: NumberedLevel[]) =>
 <rss version="2.0">
 <channel>
   <title>New Journey · Canhua Li</title>
-  <link>${PRODUCTION_URL}/</link>
+  <link>${PRODUCTION}/</link>
   <description>Laid off from Microsoft, building MyNewWish: a real restart, one level at a time.</description>
   <language>en</language>
 ${levels
   .map((l) => {
-    const url = xmlEscape(PRODUCTION_URL + levelPath(l.slug));
+    const url = xmlEscape(PRODUCTION + levelPath(l.slug));
     return `  <item>
     <title>${xmlEscape(l.title)}</title>
     <link>${url}</link>

@@ -1,24 +1,35 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import Layout from '../../layouts/Layout.astro';
+import CompactBar from '../../components/CompactBar.astro';
 import { levels } from '../../data/levels';
 import { site } from '../../data/site';
 import { buildJourney, type NumberedLevel } from '../../lib/journey';
 import { formatDate } from '../../lib/format';
 import { blogPostingJsonLd } from '../../lib/seo';
+import { PRODUCTION } from '../../lib/links';
 
-export const getStaticPaths = (() =>
-  buildJourney({ site, levels }, new Date()).levels.map((level) => ({
+export const getStaticPaths = (() => {
+  const journey = buildJourney({ site, levels }, new Date());
+  return journey.levels.map((level) => ({
     params: { slug: level.slug },
-    props: { level },
-  }))) satisfies GetStaticPaths;
+    props: { level, day: journey.day },
+  }));
+}) satisfies GetStaticPaths;
 
-const { level } = Astro.props as { level: NumberedLevel };
+const { level, day } = Astro.props as { level: NumberedLevel; day: number };
+// shortcut: only Day N and Earned ($0 today, spec Section 6) inline, add Spent and Achievements when the HUD data lands
+const hud = [{ value: `Day ${day}` }, { value: '$0', label: 'earned' }];
 // shortcut: body rendered as plain paragraphs, upgrade to a markdown renderer when bodies use markdown syntax
 const paragraphs = level.body.split(/\n\s*\n/);
 ---
 
-<Layout title={level.seo.title} description={level.seo.description} ogType="article" jsonLd={blogPostingJsonLd(level)}>
+<Layout title={level.seo.title} description={level.seo.description} ogType="article" jsonLd={blogPostingJsonLd(level)} ideas={false}>
+  <CompactBar
+    slot="header"
+    hud={hud}
+    share={{ url: `${PRODUCTION}/levels/${level.slug}`, title: level.seo.title, text: `Level ${level.number}: ${level.title}` }}
+  />
   <article>
     <p class="text-sm text-[#5d6170]">
       Level {level.number} · <time datetime={level.date}>{formatDate(level.date)}</time>
