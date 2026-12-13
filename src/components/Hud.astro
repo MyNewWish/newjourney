@@ -1,6 +1,7 @@
 ---
 import type { Money } from '../lib/money';
 import { TYPE_STYLE, formatDate, usd } from '../lib/format';
+import { earnedBadges } from '../data/automatic';
 
 interface Props {
   money: Money;
@@ -45,8 +46,7 @@ const value = 'font-display text-[26px] font-bold';
     </div>
     <div class={tile}>
       <div class="text-[13px] text-muted">Achievements</div>
-      {/* shortcut: placeholder until the achievements ticket lands, then pass the real count */}
-      <div class={value}>0</div>
+      <div class={value} data-achievements-earned>{earnedBadges}</div>
       <div class="text-xs text-muted">badges · updated {formatDate(buildDate.toISOString())}</div>
     </div>
   </div>

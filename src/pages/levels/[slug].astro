@@ -15,6 +15,7 @@ import { LINKEDIN, PRODUCTION } from '../../lib/links';
 import { buildMoney, type Money } from '../../lib/money';
 import { blogPostingJsonLd, withBase } from '../../lib/seo';
 import { bodyBlocks, levelLinks, readingMinutes, viewsNote } from '../../lib/story';
+import { earnedBadges } from '../../data/automatic';
 
 export const getStaticPaths = (() => {
   const journey = buildJourney({ site, levels }, new Date());
@@ -26,7 +27,7 @@ export const getStaticPaths = (() => {
 }) satisfies GetStaticPaths;
 
 const { level, world, prev, next, day, money } = Astro.props as LevelNav & { day: number; money: Money };
-const hud = [{ value: `Day ${day}` }, { value: usd(money.spent.amount), label: 'spent' }, { value: usd(money.earned), label: 'earned' }];
+const hud = [{ value: `Day ${day}` }, { value: usd(money.spent.amount), label: 'spent' }, { value: usd(money.earned), label: 'earned' }, { value: String(earnedBadges), label: 'badges' }];
 const cost = costLabel(money.levels[level.slug]);
 const t = TYPE_STYLE[level.type];
 const dates = level.endDate ? `${formatDate(level.date)} – ${formatDate(level.endDate)}` : formatDate(level.date);
