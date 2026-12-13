@@ -3,13 +3,19 @@ import Layout from '../layouts/Layout.astro';
 import { levels } from '../data/levels';
 import { site } from '../data/site';
 import { buildJourney } from '../lib/journey';
-import { OPENS_LABEL, TYPE_STYLE, dateLabel, dayLabel } from '../lib/format';
+import Hud from '../components/Hud.astro';
+import { ledger } from '../data/ledger';
+import { income } from '../data/income';
+import { buildMoney } from '../lib/money';
+import { OPENS_LABEL, TYPE_STYLE, costLabel, dateLabel, dayLabel, usd } from '../lib/format';
 
-const journey = buildJourney({ site, levels }, new Date());
+const buildDate = new Date();
+const journey = buildJourney({ site, levels }, buildDate);
+const money = buildMoney({ startDate: site.startDate, ledger, income }, journey);
 const [current, ...past] = journey.worlds;
 const levelCount = (n: number) => (n === 1 ? '1 level' : `${n} levels`);
 const worldMeta = (w: (typeof journey.worlds)[number]) =>
-  [`Day ${w.days.from}–${w.days.to}`, levelCount(w.levels.length), w.boss && `Boss: ${w.boss}`].filter(Boolean).join(' · ');
+  [`Day ${w.days.from}–${w.days.to}`, levelCount(w.levels.length), `${usd(money.worlds[w.id]?.amount ?? 0)} spent`, w.boss && `Boss: ${w.boss}`].filter(Boolean).join(' · ');
 ---
 
 <Layout
@@ -25,6 +31,8 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
       engineer roles while I build my own company.
     </p>
   </section>
+
+  <Hud money={money} day={journey.day} startDate={site.startDate} buildDate={buildDate} />
 
   <div class="mt-7 flex flex-col gap-7">
     <div class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3">
@@ -98,7 +106,10 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
                     </span>
                     <span class="text-[17px] leading-[1.3] font-semibold">{level.title}</span>
                     <span class="text-sm text-muted">{level.summary}</span>
-                    <span class="text-[13px] font-semibold text-accent">{OPENS_LABEL[level.opens]}</span>
+                    <span class="flex justify-between gap-2 text-[13px] font-semibold">
+                      <span class="text-accent">{OPENS_LABEL[level.opens]}</span>
+                      <span style={`color: ${TYPE_STYLE.trap.fg}`}>{costLabel(money.levels[level.slug])}</span>
+                    </span>
                   </a>
                   <div class="map-node flex justify-center" style="order: 2">
                     <div
@@ -158,6 +169,12 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
                         <span class="text-[13px] text-muted">
                           <time datetime={level.date}>{dateLabel(level)}</time> · Day {dayLabel(level)} · {t.label}
                         </span>
+                        {costLabel(money.levels[level.slug]) && (
+                          <span class="text-[13px]" style={`color: ${TYPE_STYLE.trap.fg}`}>
+                            {' · '}
+                            {costLabel(money.levels[level.slug])}
+                          </span>
+                        )}
                       </span>
                     </a>
                   </li>

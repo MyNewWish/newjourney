@@ -27,7 +27,7 @@ describe('built site', () => {
 
   it('shows the current World open and past Worlds collapsed, with their level text still in the HTML', () => {
     expect(home).toContain('World · Dec 7–13');
-    expect(home.match(/aria-expanded="false"/g)).toHaveLength(3);
+    expect(home.match(/class="world-toggle[^>]*aria-expanded="false"/g)).toHaveLength(3);
     expect(home).toContain('Laid off from Microsoft');
   });
 
@@ -35,6 +35,31 @@ describe('built site', () => {
     expect(home).toContain('Publish Bear Bright on Google Play');
     expect(home).toMatch(/In progress · Day \d+/);
     expect(home).toContain('Starting inventory');
+  });
+
+  it('shows the HUD tiles from the ledger, with Day N and the build date', () => {
+    const hud = home.slice(home.indexOf('id="hud"'));
+    expect(hud).toContain('$530.87');
+    expect(hud).toContain('incl. $25.00 refund pending');
+    expect(hud).toMatch(/<span[^>]*data-day-n[^>]*>\d+<\/span>/);
+    expect(hud).toContain('Earned');
+    expect(hud).toContain('$0');
+    expect(hud).toContain('Achievements');
+    expect(hud).toMatch(/updated [A-Z][a-z]{2} \d{1,2}, \d{4}/);
+  });
+
+  it('toggles the category breakdown from Spent, with Traps in the trap color', () => {
+    expect(home).toMatch(/<button[^>]*aria-expanded="false"[^>]*aria-controls="cost-breakdown"/);
+    const breakdown = home.slice(home.indexOf('id="cost-breakdown"'));
+    expect(breakdown).toMatch(/Company &amp; legal[\s\S]*\$282\.37/);
+    expect(breakdown).toMatch(/Traps[\s\S]*background: #b54708[\s\S]*\$25\.00/);
+  });
+
+  it('shows what each World and level cost', () => {
+    expect(home).toContain('$50.00 spent');
+    expect(home).toContain('$363.99 spent');
+    expect(home).toContain('−$94.82');
+    expect(home).toContain('−$25.00 · refund pending');
   });
 
   it('has no emoji', () => {
