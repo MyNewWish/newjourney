@@ -9,8 +9,8 @@ import { levelPath, rssXml, sitemapXml, targetConfig, worldPath } from '../lib/s
 export const getStaticPaths = (() => {
   if (!targetConfig(process.env.DEPLOY_TARGET).indexed) return [];
   const journey = buildJourney({ site, levels }, new Date());
-  // shortcut: page list is hand-kept, add each new page route (lessons, achievements) here
-  const paths = ['/', '/lessons/', ...journey.levels.map((l) => levelPath(l.slug)), ...journey.worlds.map((w) => worldPath(w.id))];
+  // shortcut: page list is hand-kept, add each new page route here
+  const paths = ['/', '/lessons/', '/achievements/',...journey.levels.map((l) => levelPath(l.slug)), ...journey.worlds.map((w) => worldPath(w.id))];
   return [
     { params: { feed: 'sitemap.xml' }, props: { type: 'application/xml', body: sitemapXml(paths) } },
     { params: { feed: 'rss.xml' }, props: { type: 'application/rss+xml', body: rssXml(journey.levels) } },

@@ -4,7 +4,7 @@ import type { NumberedLevel } from './journey';
 export const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
-const monthDay = (iso: string) =>
+export const monthDay =(iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
 // 'Dec 12', 'Dec 8–11', or 'Nov 30 – Dec 2'

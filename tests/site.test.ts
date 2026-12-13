@@ -11,7 +11,8 @@ const build = (target: Target) =>
   execSync(`npx astro build --outDir ${OUT[target]}`, {
     stdio: 'inherit',
     // Vitest puts BASE_URL=/ in process.env, which would override Astro's base in the child build.
-    env: { ...process.env, BASE_URL: undefined, DEPLOY_TARGET: target },
+    // Offline: repos and videos come from the committed snapshot in src/data/cache/.
+    env: { ...process.env, BASE_URL: undefined, DEPLOY_TARGET: target, NEWJOURNEY_OFFLINE: '1' },
   });
 const read = (target: Target, file: string) => readFileSync(`${OUT[target]}/${file}`, 'utf8');
 const readBuiltHtml = (path: string) => read('production', `${path}index.html`);
@@ -126,12 +127,36 @@ describe('built site', () => {
 
   it('has no emoji', () => {
     expect(home).not.toMatch(/\p{Extended_Pictographic}/u);
+    expect(readBuiltHtml('achievements/')).not.toMatch(/\p{Extended_Pictographic}/u);
     expect(readBuiltHtml('lessons/')).not.toMatch(/\p{Extended_Pictographic}/u);
+  });
+
+  it('shows repos from the snapshot as coins in the current World', () => {
+    const world = home.slice(home.indexOf('World · Dec 7–13'), home.indexOf('World · Dec 1–6'));
+    expect(world).toContain('New repo · OpenMontage · <time datetime="2026-12-10"');
+    expect(world).not.toContain('hackerrank'); // Nov 16 is in a past World
+  });
+
+  it('has an Achievements page with a summary, badges and automatic pickups linking out', () => {
+    const page = readBuiltHtml('achievements/');
+    const [, earned] = page.match(/(\d+) earned · \d+ still locked/) ?? [];
+    expect(Number(earned)).toBeGreaterThan(0);
+    expect(page).toContain('Company founded');
+    expect(page).toContain('568 / 1,000');
+    expect(page).toContain('Picked up automatically');
+    expect(page).toContain('href="https://github.com/MyNewWish/hackerrank"');
+    expect(page).not.toContain('iv-studio'); // a fork
+    expect(page).not.toContain('blank-app'); // created before Day 0
+    expect(page).toContain('https://www.youtube.com/watch?v=');
+    // The HUD tile on home and the compact bar on level pages show the earned count.
+    expect(home).toMatch(new RegExp(`data-achievements-earned>${earned}<`));
+    expect(readBuiltHtml('levels/enrolled-in-claude-pro/')).toMatch(new RegExp(`<b[^>]*>${earned}</b> badges`));
   });
 
   it.each([
     ['', 'Timeline'],
     ['lessons/', 'Lessons'],
+    ['achievements/', 'Achievements'],
   ])('tabs link to their routes and mark the current one on /%s', (path, current) => {
     const nav = readBuiltHtml(path).match(/<nav aria-label="Views".*?<\/nav>/s)?.[0] ?? '';
     expect(nav).toMatch(/href="\/"[^>]*>\s*Timeline/);
@@ -308,7 +333,27 @@ describe.each(['production', 'ghpages'] as const)('SEO on %s', (target) => {
     },
   );
 
-  it(target === 'production' ? 'links without a base path' : 'applies the /newjourney/ base path to links', () => {
+  it('gives every page a large production share image that exists in the build, its own one on level pages', () => {
+    for (const { path, html } of pages()) {
+      const image = attr(html, /<meta property="og:image" content="([^"]*)"/);
+      const own = path.startsWith('/levels/') ? `/og/levels/${path.split('/')[2]}.png` : '/og/home.png';
+      expect(image, path).toBe(PROD + own);
+      expect(attr(html, /<meta name="twitter:image" content="([^"]*)"/), path).toBe(image);
+      expect(attr(html, /<meta name="twitter:card" content="([^"]*)"/), path).toBe('summary_large_image');
+      const png = readFileSync(`${OUT[target]}${own}`);
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)], path).toEqual([1200, 630]); // PNG IHDR width, height
+    }
+  });
+
+  it('previews its own share image in the level page side column', () => {
+    const prefix = target === 'ghpages' ? '/newjourney' : '';
+    for (const l of numbered) {
+      const aside = read(target, `levels/${l.slug}/index.html`).match(/<aside.*?<\/aside>/s)?.[0] ?? '';
+      expect(aside, l.slug).toMatch(new RegExp(`<img[^>]*src="${prefix}/og/levels/${l.slug}\\.png"[^>]*alt="[^"]+"`));
+    }
+  });
+
+  it(target === 'production' ? 'links without a base path': 'applies the /newjourney/ base path to links', () => {
     const prefix = target === 'ghpages' ? '/newjourney' : '';
     expect(read(target, 'index.html')).toContain(`href="${prefix}/levels/${numbered[0].slug}"`);
     for (const { path, html } of pages()) {
