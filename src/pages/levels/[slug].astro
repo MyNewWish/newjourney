@@ -13,6 +13,7 @@ import { TYPE_STYLE, costLabel, dayLabel, formatDate, usd } from '../../lib/form
 import { TOPICS } from '../../lib/lessons';
 import { LINKEDIN, PRODUCTION } from '../../lib/links';
 import { buildMoney, type Money } from '../../lib/money';
+import { blogPostingJsonLd, withBase } from '../../lib/seo';
 import { bodyBlocks, levelLinks, readingMinutes, viewsNote } from '../../lib/story';
 
 export const getStaticPaths = (() => {
@@ -31,10 +32,11 @@ const t = TYPE_STYLE[level.type];
 const dates = level.endDate ? `${formatDate(level.date)} – ${formatDate(level.endDate)}` : formatDate(level.date);
 const topicLabel = (topic: string) => TOPICS.find((x) => x.topic === topic)?.label;
 const h2 = 'mt-3 mb-0 font-display text-[26px] font-bold';
+const base = import.meta.env.BASE_URL;
 const card = 'rounded-card border border-line bg-surface px-4 py-3 text-ink no-underline';
 ---
 
-<Layout title={level.seo.title} description={level.seo.description} ideas={false}>
+<Layout title={level.seo.title} description={level.seo.description} ogType="article" jsonLd={blogPostingJsonLd(level)} ideas={false}>
   <CompactBar
     slot="header"
     hud={hud}
@@ -43,7 +45,7 @@ const card = 'rounded-card border border-line bg-surface px-4 py-3 text-ink no-u
   <div class="flex flex-wrap items-start gap-10 text-[17px] leading-relaxed">
     <article class="flex min-w-0 flex-[999_1_560px] flex-col gap-[18px]">
       <nav aria-label="Breadcrumb" class="text-sm text-muted">
-        <a href="/" class="text-accent">Timeline</a> › World · {world.label} › Level {level.number}
+        <a href={withBase('/', base)} class="text-accent">Timeline</a> › World · {world.label} › Level {level.number}
       </nav>
       <div class="flex flex-wrap items-center gap-2.5 text-sm">
         <span class="rounded-full px-2.5 py-0.5 font-bold" style={`color: ${t.fg}; background: ${t.bg}`}>
@@ -68,7 +70,7 @@ const card = 'rounded-card border border-line bg-surface px-4 py-3 text-ink no-u
             </div>
             <div class="text-[19px] leading-snug font-semibold">{l.text}</div>
             {l.note && <p class="mt-1 mb-0 text-[15px]">{l.note}</p>}
-            <a href={`/lessons#topic-${l.topic}`} class="text-sm font-semibold text-accent">See all lessons →</a>
+            <a href={withBase(`/lessons#topic-${l.topic}`, base)} class="text-sm font-semibold text-accent">See all lessons →</a>
           </div>
         ))
       }
@@ -86,7 +88,7 @@ const card = 'rounded-card border border-line bg-surface px-4 py-3 text-ink no-u
       <nav aria-label="Other levels" class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3 border-t border-line pt-[18px]">
         {
           prev && (
-            <a href={`/levels/${prev.slug}`} class={card}>
+            <a href={withBase(`/levels/${prev.slug}`, base)} class={card}>
               <span class="text-[13px] text-muted">← Level {prev.number}</span>
               <br />
               <b>{prev.title}</b>
@@ -95,7 +97,7 @@ const card = 'rounded-card border border-line bg-surface px-4 py-3 text-ink no-u
         }
         {
           next && (
-            <a href={`/levels/${next.slug}`} class={`${card} text-right`}>
+            <a href={withBase(`/levels/${next.slug}`, base)} class={`${card} text-right`}>
               <span class="text-[13px] text-muted">Level {next.number} →</span>
               <br />
               <b>{next.title}</b>

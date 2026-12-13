@@ -1,14 +1,20 @@
 ---
 import '../styles/global.css';
+import { canonicalUrl, jsonLdScript, siteJsonLd, targetConfig } from '../lib/seo';
 import TopNav from '../components/TopNav.astro';
 import YourIdeas from '../components/YourIdeas.astro';
 
 interface Props {
   title: string;
   description: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: object; // page-specific structured data, added to the site-wide Person and Organization
   ideas?: boolean; // the Your ideas section, on the three tabs (spec Section 15)
 }
-const { title, description, ideas = true } = Astro.props;
+const { title, description, ogType = 'website', jsonLd, ideas = true } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const { indexed } = targetConfig(process.env.DEPLOY_TARGET);
+const canonical = canonicalUrl(Astro.url.pathname, base);
 ---
 
 <!doctype html>
@@ -18,7 +24,18 @@ const { title, description, ideas = true } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="canonical" href={canonical} />
+    {!indexed && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="New Journey · Canhua Li" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {indexed && <link rel="alternate" type="application/rss+xml" title="New Journey · Canhua Li" href="/rss.xml" />}
+    <script type="application/ld+json" set:html={jsonLdScript(jsonLd ? [...siteJsonLd(), jsonLd] : siteJsonLd())} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
