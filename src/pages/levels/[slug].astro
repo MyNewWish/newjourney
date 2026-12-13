@@ -9,7 +9,7 @@ import { ledger } from '../../data/ledger';
 import { income } from '../../data/income';
 import { buildJourney } from '../../lib/journey';
 import { levelNav, type LevelNav } from '../../lib/levelNav';
-import { TYPE_STYLE, costLabel, dayLabel, formatDate, usd } from '../../lib/format';
+import { TYPE_STYLE, costLabel, dayLabel, formatDate, usd, typeColor } from '../../lib/format';
 import { TOPICS } from '../../lib/lessons';
 import { LINKEDIN, PRODUCTION } from '../../lib/links';
 import { buildMoney, type Money } from '../../lib/money';
@@ -29,12 +29,12 @@ export const getStaticPaths = (() => {
 const { level, world, prev, next, day, money } = Astro.props as LevelNav & { day: number; money: Money };
 const hud = [{ value: `Day ${day}` }, { value: usd(money.spent.amount), label: 'spent' }, { value: usd(money.earned), label: 'earned' }, { value: String(earnedBadges), label: 'badges' }];
 const cost = costLabel(money.levels[level.slug]);
-const t = TYPE_STYLE[level.type];
+const t = { ...TYPE_STYLE[level.type], ...typeColor(level.type) };
 const dates = level.endDate ? `${formatDate(level.date)} – ${formatDate(level.endDate)}` : formatDate(level.date);
 const topicLabel = (topic: string) => TOPICS.find((x) => x.topic === topic)?.label;
 const h2 = 'mt-3 mb-0 font-display text-[26px] font-bold';
 const base = import.meta.env.BASE_URL;
-const card = 'rounded-card border border-line bg-surface px-4 py-3 text-ink no-underline';
+const card = 'min-h-11 rounded-card border border-line bg-surface px-4 py-3 text-ink no-underline';
 ---
 
 <Layout title={level.seo.title} description={level.seo.description} ogType="article" jsonLd={blogPostingJsonLd(level)} ideas={false}>
@@ -46,7 +46,7 @@ const card = 'rounded-card border border-line bg-surface px-4 py-3 text-ink no-u
   <div class="flex flex-wrap items-start gap-10 text-[17px] leading-relaxed">
     <article class="flex min-w-0 flex-[999_1_560px] flex-col gap-[18px]">
       <nav aria-label="Breadcrumb" class="text-sm text-muted">
-        <a href={withBase('/', base)} class="text-accent">Timeline</a> › World · {world.label} › Level {level.number}
+        <a href={withBase('/', base)} class="inline-flex min-h-11 items-center text-accent">Timeline</a> › World · {world.label} › Level {level.number}
       </nav>
       <div class="flex flex-wrap items-center gap-2.5 text-sm">
         <span class="rounded-full px-2.5 py-0.5 font-bold" style={`color: ${t.fg}; background: ${t.bg}`}>
@@ -57,7 +57,7 @@ const card = 'rounded-card border border-line bg-surface px-4 py-3 text-ink no-u
         </span>
       </div>
       <h1 class="m-0 font-display text-[clamp(32px,4.5vw,46px)] leading-[1.1] font-bold tracking-[-0.02em]">{level.title}</h1>
-      <p class="m-0 text-xl text-[#3d4150]">{level.summary}</p>
+      <p class="m-0 text-xl text-body">{level.summary}</p>
 
       {level.video && <Video video={level.video} title={level.title} note={viewsNote(level)} />}
 
@@ -71,7 +71,7 @@ const card = 'rounded-card border border-line bg-surface px-4 py-3 text-ink no-u
             </div>
             <div class="text-[19px] leading-snug font-semibold">{l.text}</div>
             {l.note && <p class="mt-1 mb-0 text-[15px]">{l.note}</p>}
-            <a href={withBase(`/lessons#topic-${l.topic}`, base)} class="text-sm font-semibold text-accent">See all lessons →</a>
+            <a href={withBase(`/lessons#topic-${l.topic}`, base)} class="inline-flex min-h-11 items-center text-sm font-semibold text-accent">See all lessons →</a>
           </div>
         ))
       }
@@ -79,7 +79,7 @@ const card = 'rounded-card border border-line bg-surface px-4 py-3 text-ink no-u
       <div class="flex flex-wrap gap-2.5">
         {
           levelLinks(level).map((l) => (
-            <a href={l.href} class="inline-flex min-h-11 items-center rounded-[10px] border border-[#d8d4ca] px-3.5 text-[15px] font-semibold text-accent no-underline">
+            <a href={l.href} class="inline-flex min-h-11 items-center rounded-[10px] border border-edge px-3.5 text-[15px] font-semibold text-accent no-underline">
               {l.label}
             </a>
           ))
@@ -127,7 +127,7 @@ const card = 'rounded-card border border-line bg-surface px-4 py-3 text-ink no-u
           }
         </dl>
       </div>
-      <a href={LINKEDIN} class="rounded-xl bg-accent px-4 py-3.5 text-center font-semibold text-white no-underline">
+      <a href={LINKEDIN} class="min-h-11 rounded-xl bg-accent px-4 py-3.5 text-center font-semibold text-on-accent no-underline">
         Hiring an AI engineer? Let's talk
       </a>
     </aside>

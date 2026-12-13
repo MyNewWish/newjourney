@@ -15,6 +15,7 @@ const lessonCount = (n: number) => (n === 1 ? '1 lesson' : `${n} lessons`);
   title="Lessons from a Tech Layoff Journey: AI Tools, Business, Job Search | Canhua Li"
   description="Every lesson from a real restart after a Microsoft layoff, grouped by topic, each linked to the level where it happened."
 >
+  <h1 class="sr-only">Lessons</h1>
   <Tabs current="lessons" />
 
   <div class="mt-7 flex flex-col gap-7">
@@ -35,7 +36,7 @@ const lessonCount = (n: number) => (n === 1 ? '1 lesson' : `${n} lessons`);
                   {l.note && <p class="m-0 text-sm text-muted">{l.note}</p>}
                   <a
                     href={withBase(`/levels/${l.level.slug}`, import.meta.env.BASE_URL)}
-                    class="inline-flex min-h-8 items-center self-start text-[13px] font-semibold text-accent no-underline hover:underline"
+                    class="inline-flex min-h-11 items-center self-start text-[13px] font-semibold text-accent no-underline hover:underline"
                   >
                     From level {l.level.number} · {TYPE_STYLE[l.level.type].label}: {l.level.title} →
                   </a>

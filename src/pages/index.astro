@@ -12,7 +12,7 @@ import Hud from '../components/Hud.astro';
 import { ledger } from '../data/ledger';
 import { income } from '../data/income';
 import { buildMoney } from '../lib/money';
-import { OPENS_LABEL, TYPE_STYLE, costLabel, dateLabel, dayLabel, usd } from '../lib/format';
+import { OPENS_LABEL, TYPE_STYLE, costLabel, dateLabel, dayLabel, usd, typeColor } from '../lib/format';
 import { withBase } from '../lib/seo';
 
 const buildDate = new Date();
@@ -48,7 +48,7 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
         journey.goals.slice(0, 3).map((g) => {
           const pct = g.goal?.target ? Math.min(100, Math.round(((g.goal.progress ?? 0) / g.goal.target) * 100)) : 0;
           return (
-            <div class="flex flex-col gap-2 rounded-card border border-dashed border-[#b9b4a8] bg-surface p-4">
+            <div class="flex flex-col gap-2 rounded-card border border-dashed border-edge bg-surface p-4">
               <div class="flex items-center gap-2 text-[13px] font-semibold text-muted">
                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <rect x="5" y="11" width="14" height="10" rx="2" />
@@ -58,7 +58,7 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
               </div>
               <div class="text-[17px] font-semibold">{g.title}</div>
               <div
-                class="h-2.5 rounded-[5px] bg-[#efede8]"
+                class="h-2.5 rounded-[5px] bg-track"
                 role="progressbar"
                 aria-label={`${g.title} progress`}
                 aria-valuenow={pct}
@@ -78,7 +78,7 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
       <div class="size-3.5 flex-none rounded-full bg-accent shadow-[0_0_0_6px_rgba(47,91,211,0.18)]" />
       <div>
         <div class="font-bold">In progress · Day {journey.day}</div>
-        <div class="text-[15px] text-[#3d4150]">{site.inProgress}</div>
+        <div class="text-[15px] text-body">{site.inProgress}</div>
       </div>
     </div>
 
@@ -97,13 +97,13 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
             {placeCoins(current, pickups, site.startDate).map((entry) => {
               if ('coin' in entry) return <Coin coin={entry.coin} />;
               const { level } = entry;
-              const t = TYPE_STYLE[level.type];
+              const t = { ...TYPE_STYLE[level.type], ...typeColor(level.type) };
               const left = current.levels.indexOf(level) % 2 === 0;
               return (
                 <li class="map-row relative">
                   <a
                     href={withBase(`/levels/${level.slug}`, import.meta.env.BASE_URL)}
-                    class="map-card flex flex-col gap-1.5 rounded-card border border-line bg-surface px-4 py-3.5 text-ink no-underline shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+                    class="map-card flex min-h-11 flex-col gap-1.5 rounded-card border border-line bg-surface px-4 py-3.5 text-ink no-underline shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
                     style={`order: ${left ? 1 : 3}`}
                   >
                     <span class="flex flex-wrap items-center gap-2 text-[13px]">
@@ -118,7 +118,7 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
                     <span class="text-sm text-muted">{level.summary}</span>
                     <span class="flex justify-between gap-2 text-[13px] font-semibold">
                       <span class="text-accent">{OPENS_LABEL[level.opens]}</span>
-                      <span style={`color: ${TYPE_STYLE.trap.fg}`}>{costLabel(money.levels[level.slug])}</span>
+                      <span style={`color: ${typeColor('trap').fg}`}>{costLabel(money.levels[level.slug])}</span>
                     </span>
                   </a>
                   <div class="map-node flex justify-center" style="order: 2">
@@ -159,7 +159,7 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
             </h2>
             <ol id={`world-${w.id}`} class="m-0 list-none border-t border-line px-2.5 pt-1.5 pb-2.5" hidden>
               {w.levels.map((level) => {
-                const t = TYPE_STYLE[level.type];
+                const t = { ...TYPE_STYLE[level.type], ...typeColor(level.type) };
                 return (
                   <li>
                     <a
@@ -180,7 +180,7 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
                           <time datetime={level.date}>{dateLabel(level)}</time> · Day {dayLabel(level)} · {t.label}
                         </span>
                         {costLabel(money.levels[level.slug]) && (
-                          <span class="text-[13px]" style={`color: ${TYPE_STYLE.trap.fg}`}>
+                          <span class="text-[13px]" style={`color: ${typeColor('trap').fg}`}>
                             {' · '}
                             {costLabel(money.levels[level.slug])}
                           </span>
@@ -196,7 +196,7 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
       }
     </div>
 
-    <section class="rounded-card bg-[#f3f1ec] p-[18px]" aria-labelledby="inventory">
+    <section class="rounded-card bg-soft p-[18px]" aria-labelledby="inventory">
       <h2 id="inventory" class="m-0 font-display text-[19px] font-bold">Starting inventory · Day 0</h2>
       <p class="mt-0 mb-2.5 text-sm text-muted">Already owned before the journey, so $0 counted.</p>
       <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-2.5 p-0 text-sm">

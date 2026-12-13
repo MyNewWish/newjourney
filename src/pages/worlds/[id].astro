@@ -21,7 +21,7 @@ const description = `World ${world.label} of Canhua Li's restart after a Microso
 ---
 
 <Layout title={`World · ${world.label}: Laid Off from Microsoft, Building MyNewWish | Canhua Li`} description={description}>
-  <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href={withBase('/', base)} class="text-accent">Timeline</a> › World · {world.label}</nav>
+  <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href={withBase('/', base)} class="inline-flex min-h-11 items-center text-accent">Timeline</a> › World · {world.label}</nav>
   <h1 class="mt-2 font-display text-3xl font-bold">World · {world.label}</h1>
   <p class="text-muted">
     Day {world.days.from}–{world.days.to} · {count}{world.boss && ` · Boss: ${world.boss}`}
@@ -30,7 +30,7 @@ const description = `World ${world.label} of Canhua Li's restart after a Microso
     {
       world.levels.map((level) => (
         <li>
-          <a href={withBase(`/levels/${level.slug}`, base)} class="block rounded-card border border-line bg-surface px-4 py-3 text-ink no-underline">
+          <a href={withBase(`/levels/${level.slug}`, base)} class="block min-h-11 rounded-card border border-line bg-surface px-4 py-3 text-ink no-underline">
             <span class="text-[13px] text-muted">
               Level {level.number} · {TYPE_STYLE[level.type].label} · <time datetime={level.date}>{dateLabel(level)}</time> · Day {dayLabel(level)}
             </span>

@@ -115,7 +115,7 @@ describe('built site', () => {
     expect(home).toMatch(/<button[^>]*aria-expanded="false"[^>]*aria-controls="cost-breakdown"/);
     const breakdown = home.slice(home.indexOf('id="cost-breakdown"'));
     expect(breakdown).toMatch(/Company &amp; legal[\s\S]*\$282\.37/);
-    expect(breakdown).toMatch(/Traps[\s\S]*background: #b54708[\s\S]*\$25\.00/);
+    expect(breakdown).toMatch(/Traps[\s\S]*background: var\(--type-trap\)[\s\S]*\$25\.00/);
   });
 
   it('shows what each World and level cost', () => {
@@ -261,6 +261,91 @@ describe('level card and level page', () => {
     expect(boss).toContain('data-video="TBDkyA8UYWI"');
     expect(boss).toContain('data-start="41"');
     expect(boss).toContain('plays from 0:41');
+  });
+});
+
+// WCAG contrast ratio of two #rgb / #rrggbb colors.
+const contrast = (a: string, b: string) => {
+  const lum = (hex: string) => {
+    const h = hex.length === 4 ? [...hex.slice(1)].map((c) => c + c).join('') : hex.slice(1);
+    const [r, g, bl] = [0, 2, 4].map((i) => {
+      const c = parseInt(h.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+
+describe('accessibility', () => {
+  const pages = () => pagePaths('production').map((path) => ({ path, html: read('production', `${path.slice(1)}index.html`) }));
+  const css = () =>
+    readdirSync('dist/_astro')
+      .filter((f) => f.endsWith('.css'))
+      .map((f) => readFileSync(`dist/_astro/${f}`, 'utf8'))
+      .join('\n');
+  const vars = (block: string) => Object.fromEntries([...block.matchAll(/(--[\w-]+):\s*(#[0-9a-f]{3,6})\b/gi)].map((m) => [m[1], m[2].toLowerCase()]).reverse());
+
+  it('uses only real links and buttons for clickable things, each at least 44px tall', () => {
+    for (const { path, html } of pages()) {
+      expect(html, path).not.toMatch(/role="button"|onclick=|tabindex="[0-9]/);
+      const clickables = html.match(/<(a|button)\b[^>]*>/g) ?? [];
+      expect(clickables.filter((tag) => !/\b(min-h-11|size-11)\b/.test(tag)), path).toEqual([]);
+      const pointers = html.match(/<(?!a\b|button\b)\w+[^>]*\bcursor-pointer\b[^>]*>/g) ?? [];
+      expect(pointers, path).toEqual([]);
+    }
+  });
+
+  it('hides decorative SVGs, labels icon-only buttons, and makes every dialog modal', () => {
+    for (const { path, html } of pages()) {
+      expect((html.match(/<svg\b[^>]*>/g) ?? []).filter((s) => !s.includes('aria-hidden="true"')), path).toEqual([]);
+      const buttons = [...html.matchAll(/<button\b([^>]*)>(.*?)<\/button>/gs)];
+      const unlabeled = buttons.filter(([, attrs, inner]) => !attrs.includes('aria-label=') && !inner.replace(/<svg.*?<\/svg>/gs, '').replace(/<[^>]+>/g, '').trim());
+      expect(unlabeled.map((b) => b[0]), path).toEqual([]);
+      for (const dialog of html.match(/<dialog\b[^>]*>/g) ?? []) {
+        expect(dialog).toContain('aria-modal="true"');
+        expect(dialog).toContain('aria-labelledby=');
+      }
+      for (const toggle of html.match(/<button\b[^>]*aria-(controls|haspopup)=[^>]*>/g) ?? []) expect(toggle).toContain('aria-expanded="false"');
+    }
+  });
+
+  it('has header, main and footer landmarks and one h1 with no skipped heading levels', () => {
+    for (const { path, html } of pages()) {
+      const page = html.replace(/<dialog\b.*?<\/dialog>/gs, ''); // each card dialog restarts at its own h2
+      for (const tag of ['<header', '<main', '<footer', '<nav']) expect(page, path).toContain(tag);
+      const levels = [...page.matchAll(/<h([1-6])\b/g)].map((m) => Number(m[1]));
+      expect(levels.filter((l) => l === 1), path).toHaveLength(1);
+      expect(levels[0], path).toBe(1);
+      levels.forEach((l, i) => i && expect(l - levels[i - 1], `${path} h${levels[i - 1]} -> h${l}`).toBeLessThanOrEqual(1));
+    }
+  });
+
+  it('shows a visible focus ring', () => {
+    expect(css()).toMatch(/:focus-visible\s*\{[^}]*outline:/);
+  });
+
+  it('uses the spec dark colors, and every text color pair meets 4.5:1 in light and dark', () => {
+    const all = css();
+    const darkBlock = all.match(/@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root\s*\{([^}]*)\}/)?.[1] ?? '';
+    const light = vars(all.replace(darkBlock, ''));
+    const dark = { ...light, ...vars(darkBlock) };
+    expect(dark).toMatchObject({ '--color-paper': '#111317', '--color-surface': '#181b21', '--color-ink': '#e9eaee', '--color-accent': '#8aa8ff' });
+    const pairs = [
+      ['ink', 'paper'], ['ink', 'surface'], ['muted', 'paper'], ['muted', 'surface'], ['muted', 'soft'], ['body', 'surface'],
+      ['accent', 'paper'], ['accent', 'surface'], ['accent', 'accent-soft'], ['on-accent', 'accent'], ['coin', 'coin-bg'],
+    ].map(([fg, bg]) => [`--color-${fg}`, `--color-${bg}`]);
+    for (const type of ['cleared', 'boss', 'experiment', 'trap', 'goal']) {
+      pairs.push([`--type-${type}`, `--type-${type}-bg`], [`--type-${type}`, '--color-surface']);
+    }
+    for (const [scheme, colors] of [['light', light], ['dark', dark]] as const) {
+      for (const [fg, bg] of pairs) {
+        expect(colors[fg], `${scheme} ${fg}`).toBeTruthy();
+        expect(colors[bg], `${scheme} ${bg}`).toBeTruthy();
+        expect(contrast(colors[fg], colors[bg]), `${scheme} ${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
   });
 });
 

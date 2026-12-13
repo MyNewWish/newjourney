@@ -1,7 +1,7 @@
 ---
 // The level card overlay on the timeline: a native modal <dialog>, opened by LevelCardScript.
 import type { NumberedLevel } from '../lib/journey';
-import { TYPE_STYLE, dateLabel, dayLabel } from '../lib/format';
+import { TYPE_STYLE, dateLabel, dayLabel, typeColor } from '../lib/format';
 import { withBase } from '../lib/seo';
 import { levelLinks, viewsNote } from '../lib/story';
 import Video from './Video.astro';
@@ -11,7 +11,7 @@ interface Props {
   cost?: string; // for example "−$25.00 · refund pending"; empty when the level cost nothing
 }
 const { level, cost } = Astro.props;
-const t = TYPE_STYLE[level.type];
+const t = { ...TYPE_STYLE[level.type], ...typeColor(level.type) };
 const lesson = level.lessons?.[0];
 const button = 'inline-flex min-h-11 items-center rounded-[10px] px-3.5 text-sm font-semibold no-underline';
 ---
@@ -41,9 +41,9 @@ const button = 'inline-flex min-h-11 items-center rounded-[10px] px-3.5 text-sm 
       </button>
     </div>
     <h2 id={`card-title-${level.slug}`} class="m-0 font-display text-[26px] leading-[1.2] font-bold">{level.title}</h2>
-    <p class="m-0 text-[#3d4150]">{level.body.split(/\n\s*\n/)[0]}</p>
+    <p class="m-0 text-body">{level.body.split(/\n\s*\n/)[0]}</p>
     {level.video && <Video video={level.video} title={level.title} note={viewsNote(level)} />}
-    {cost && <div class="rounded-[10px] bg-[#fdefe3] px-3 py-2.5 text-sm font-semibold text-[#8a3505]">This level cost {cost}</div>}
+    {cost && <div class="rounded-[10px] bg-[var(--type-trap-bg)] px-3 py-2.5 text-sm font-semibold text-[var(--type-trap)]">This level cost {cost}</div>}
     {
       lesson && (
         <div class="border-t border-line pt-3">
@@ -53,8 +53,8 @@ const button = 'inline-flex min-h-11 items-center rounded-[10px] px-3.5 text-sm 
       )
     }
     <div class="flex flex-wrap gap-2.5">
-      {levelLinks(level).map((l) => <a href={l.href} class={`${button} border border-[#d8d4ca]`}>{l.label}</a>)}
-      <a href={withBase(`/levels/${level.slug}`, import.meta.env.BASE_URL)} class={`${button} bg-accent text-white`}>Read the full story →</a>
+      {levelLinks(level).map((l) => <a href={l.href} class={`${button} border border-edge`}>{l.label}</a>)}
+      <a href={withBase(`/levels/${level.slug}`, import.meta.env.BASE_URL)} class={`${button} bg-accent text-on-accent`}>Read the full story →</a>
     </div>
   </div>
 </dialog>

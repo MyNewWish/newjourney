@@ -14,7 +14,7 @@ const at = videoStartLabel(video.start);
   <!-- Poster only: nothing loads from YouTube until the button is pressed. -->
   <button
     type="button"
-    class="lite-video flex aspect-video w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-card border-0 bg-[#2a2620] p-0 text-white"
+    class="lite-video flex min-h-11 aspect-video w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-card border-0 bg-[#2a2620] p-0 text-white"
     data-video={video.id}
     data-start={video.start ?? 0}
     data-title={title}

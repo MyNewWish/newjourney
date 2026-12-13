@@ -18,6 +18,9 @@ export function dateLabel({ date, endDate }: NumberedLevel): string {
 export const dayLabel = ({ day, endDay }: NumberedLevel) => (endDay === undefined ? `${day}` : `${day}–${endDay}`);
 
 // Badge text on tint; all pass 4.5:1 (spec Section 3).
+// Page colors that follow dark mode (global.css); TYPE_STYLE keeps the light hex for build-time images.
+export const typeColor = (type: LevelType) => ({ fg: `var(--type-${type})`, bg: `var(--type-${type}-bg)` });
+
 export const TYPE_STYLE: Record<LevelType, { label: string; fg: string; bg: string }> = {
   cleared: { label: 'Cleared', fg: '#2f5bd3', bg: '#e9eefc' },
   boss: { label: 'Boss', fg: '#6b3fc2', bg: '#f0eafc' },
