@@ -1,11 +1,14 @@
 ---
 import '../styles/global.css';
+import TopNav from '../components/TopNav.astro';
+import YourIdeas from '../components/YourIdeas.astro';
 
 interface Props {
   title: string;
   description: string;
+  ideas?: boolean; // the Your ideas section, on the three tabs (spec Section 15)
 }
-const { title, description } = Astro.props;
+const { title, description, ideas = true } = Astro.props;
 ---
 
 <!doctype html>
@@ -21,12 +24,8 @@ const { title, description } = Astro.props;
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   </head>
   <body class="bg-paper text-ink leading-normal">
-    <header class="mx-auto max-w-[1040px] px-6 pt-5 pb-2">
-      <a href="/" class="font-display text-lg font-bold text-ink no-underline">
-        New Journey <span class="font-medium text-muted">· Canhua Li</span>
-      </a>
-    </header>
-    <main class="mx-auto max-w-[1040px] px-6 pt-4 pb-20"><slot /></main>
+    <slot name="header"><TopNav /></slot>
+    <main class="mx-auto max-w-[1040px] px-6 pt-4 pb-20"><slot />{ideas && <YourIdeas />}</main>
     <footer class="border-t border-line p-6 text-center text-sm text-muted">
       Canhua Li · MyNewWish LLC · Built in public with Claude Code
     </footer>

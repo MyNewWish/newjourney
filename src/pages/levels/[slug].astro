@@ -1,29 +1,41 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import Layout from '../../layouts/Layout.astro';
+import CompactBar from '../../components/CompactBar.astro';
 import Video from '../../components/Video.astro';
 import { levels } from '../../data/levels';
 import { site } from '../../data/site';
 import { buildJourney } from '../../lib/journey';
 import { levelNav, type LevelNav } from '../../lib/levelNav';
 import { TYPE_STYLE, dayLabel, formatDate } from '../../lib/format';
-import { TOPIC_LABEL, bodyBlocks, levelLinks, readingMinutes, viewsNote } from '../../lib/story';
+import { TOPICS } from '../../lib/lessons';
+import { LINKEDIN, PRODUCTION } from '../../lib/links';
+import { bodyBlocks, levelLinks, readingMinutes, viewsNote } from '../../lib/story';
 
 export const getStaticPaths = (() => {
   const journey = buildJourney({ site, levels }, new Date());
-  return journey.levels.map((level) => ({ params: { slug: level.slug }, props: { ...levelNav(journey, level.slug) } }));
+  return journey.levels.map((level) => ({
+    params: { slug: level.slug },
+    props: { ...levelNav(journey, level.slug), day: journey.day },
+  }));
 }) satisfies GetStaticPaths;
 
-const { level, world, prev, next } = Astro.props as LevelNav;
+const { level, world, prev, next, day } = Astro.props as LevelNav & { day: number };
+// shortcut: only Day N and Earned ($0 today, spec Section 6) inline, add Spent and Achievements when the HUD data lands
+const hud = [{ value: `Day ${day}` }, { value: '$0', label: 'earned' }];
 const t = TYPE_STYLE[level.type];
 const dates = level.endDate ? `${formatDate(level.date)} – ${formatDate(level.endDate)}` : formatDate(level.date);
+const topicLabel = (topic: string) => TOPICS.find((x) => x.topic === topic)?.label;
 const h2 = 'mt-3 mb-0 font-display text-[26px] font-bold';
 const card = 'rounded-card border border-line bg-surface px-4 py-3 text-ink no-underline';
-// shortcut: hire link hard-coded, move to site settings when the top nav (#10) adds it there
-const LINKEDIN = 'https://www.linkedin.com/in/licanhua';
 ---
 
-<Layout title={level.seo.title} description={level.seo.description}>
+<Layout title={level.seo.title} description={level.seo.description} ideas={false}>
+  <CompactBar
+    slot="header"
+    hud={hud}
+    share={{ url: `${PRODUCTION}/levels/${level.slug}`, title: level.seo.title, text: `Level ${level.number}: ${level.title}` }}
+  />
   <div class="flex flex-wrap items-start gap-10 text-[17px] leading-relaxed">
     <article class="flex min-w-0 flex-[999_1_560px] flex-col gap-[18px]">
       <nav aria-label="Breadcrumb" class="text-sm text-muted">
@@ -48,11 +60,11 @@ const LINKEDIN = 'https://www.linkedin.com/in/licanhua';
         level.lessons?.map((l) => (
           <div class="rounded-card px-[18px] py-4" style={`background: ${t.bg}`}>
             <div class="text-[13px] font-bold uppercase" style={`color: ${t.fg}`}>
-              Lesson · {TOPIC_LABEL[l.topic]}
+              Lesson · {topicLabel(l.topic)}
             </div>
             <div class="text-[19px] leading-snug font-semibold">{l.text}</div>
             {l.note && <p class="mt-1 mb-0 text-[15px]">{l.note}</p>}
-            <a href="/lessons" class="text-sm font-semibold text-accent">See all lessons →</a>
+            <a href={`/lessons#topic-${l.topic}`} class="text-sm font-semibold text-accent">See all lessons →</a>
           </div>
         ))
       }

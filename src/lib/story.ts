@@ -1,4 +1,4 @@
-import type { Level, Topic } from '../data/types';
+import type { Level } from '../data/types';
 import { OPENS_LABEL } from './format';
 
 // Level body helpers for the level page and card.
@@ -30,14 +30,6 @@ export const levelLinks = (level: Pick<Level, 'opens' | 'url' | 'links' | 'priva
   return level.url && !links.some((l) => l.href === level.url)
     ? [{ label: OPENS_LABEL[level.opens], href: level.url }, ...links]
     : links;
-};
-
-export const TOPIC_LABEL: Record<Topic, string> = {
-  'ai-tools': 'AI tools',
-  business: 'Starting a business',
-  content: 'Content creation',
-  'job-search': 'Job search',
-  money: 'Money',
 };
 
 // "564 views as of Dec 13", from a "Views" stat
