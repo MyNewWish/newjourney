@@ -64,5 +64,42 @@ describe('built site', () => {
 
   it('has no emoji', () => {
     expect(home).not.toMatch(/\p{Extended_Pictographic}/u);
+    expect(readBuiltHtml('lessons/')).not.toMatch(/\p{Extended_Pictographic}/u);
+  });
+
+  it.each([
+    ['', 'Timeline'],
+    ['lessons/', 'Lessons'],
+  ])('tabs link to their routes and mark the current one on /%s', (path, current) => {
+    const nav = readBuiltHtml(path).match(/<nav aria-label="Views".*?<\/nav>/s)?.[0] ?? '';
+    expect(nav).toMatch(/href="\/"[^>]*>\s*Timeline/);
+    expect(nav).toMatch(/href="\/lessons"[^>]*>\s*Lessons/);
+    expect(nav).toMatch(/href="\/achievements"[^>]*>\s*Achievements/);
+    expect(nav.match(/aria-current="page"/g)).toHaveLength(1);
+    expect(nav).toMatch(new RegExp(`aria-current="page"[^>]*>\\s*${current}`));
+  });
+
+  describe('/lessons', () => {
+    let page = '';
+    beforeAll(() => {
+      page = readBuiltHtml('lessons/');
+    });
+
+    it('shows every topic in the fixed order with its count, empty topics included', () => {
+      const headings = [...page.matchAll(/<h2[^>]*>(.*?)<\/h2>/gs)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+      expect(headings).toEqual([
+        'AI tools · 2 lessons',
+        'Starting a business · 2 lessons',
+        'Content creation · 1 lesson',
+        'Job search · 2 lessons',
+        'Money · 1 lesson',
+      ]);
+    });
+
+    it('links each lesson back to its level', () => {
+      expect(page).toMatch(
+        /A Washington LLC costs \$200 to file online\.[\s\S]*?href="\/levels\/filed-mynewwish-llc"[^>]*>\s*From level \d+ · Cleared: Filed MyNewWish LLC →/,
+      );
+    });
   });
 });

@@ -1,4 +1,5 @@
 import type { Level, SiteSettings } from '../data/types';
+import { groupLessons, type TopicLessons } from './lessons';
 
 export interface JourneyData {
   site: Pick<SiteSettings, 'startDate' | 'worldBosses'>;
@@ -25,6 +26,7 @@ export interface Journey {
   goals: Level[];
   levels: NumberedLevel[]; // newest first
   worlds: World[]; // newest first
+  topics: TopicLessons[]; // lessons by topic, fixed order
 }
 
 const DAY_MS = 86_400_000;
@@ -91,10 +93,12 @@ export function buildJourney({ site, levels }: JourneyData, buildDate: Date): Jo
   worlds.reverse();
   if (worlds[0]) worlds[0].current = true;
 
+  const newestFirst = [...oldestFirst].reverse();
   return {
     day: buildDay - startDay,
     goals: levels.filter((l) => l.type === 'goal'),
-    levels: [...oldestFirst].reverse(),
+    levels: newestFirst,
     worlds,
+    topics: groupLessons(newestFirst),
   };
 }
