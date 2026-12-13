@@ -10,7 +10,7 @@ import { withBase } from '../lib/seo';
     New Journey <span class="font-medium text-muted">· Canhua Li</span>
   </a>
   <nav aria-label="Main" class="flex flex-wrap items-center gap-4 text-[15px]">
-    <a href={PROFILE} class="inline-flex min-h-11 items-center text-ink">Profile</a>
+    <a href={withBase(PROFILE, import.meta.env.BASE_URL)} class="inline-flex min-h-11 items-center text-ink">Profile</a>
     <a href={IDEAS} class="inline-flex min-h-11 items-center text-ink">Your ideas</a>
     <GitHubLink />
     <ShareMenu url={`${PRODUCTION}/`} title="New Journey · Canhua Li" text={HOME_SHARE_TEXT} label="Share" />

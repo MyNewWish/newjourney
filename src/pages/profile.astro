@@ -1,0 +1,103 @@
+---
+// The career profile (spec #15): standalone, no HUD or tabs. Same data as /profile.json, /profile.md and /llms.txt.
+import Layout from '../layouts/Layout.astro';
+import DemoList from '../components/DemoList.astro';
+import { journey } from '../data/built';
+import { demos } from '../data/automatic';
+import { profileDocumentNow as doc } from '../data/profileBuilt';
+import { profile } from '../data/profile';
+import { site } from '../data/site';
+import { LINKEDIN } from '../lib/links';
+import { profileJsonLd } from '../lib/profile';
+import { levelPath, withBase } from '../lib/seo';
+
+const base = import.meta.env.BASE_URL;
+const { basics } = doc;
+const [now, ...past] = doc.work;
+const selected = profile.projects;
+const range = (s?: string, e?: string) => (s ? `${s.slice(0, 4)}${e?.slice(0, 4) === s.slice(0, 4) ? '' : ` – ${e?.slice(0, 4) ?? 'now'}`}` : '');
+const h2 = 'mt-0 mb-3 font-display text-[26px] font-bold';
+const card = 'rounded-card border border-line bg-surface px-4 py-3.5';
+const link = 'inline-flex min-h-11 items-center font-semibold text-accent no-underline hover:underline';
+---
+
+<Layout
+  title="Canhua Li: Senior Software Engineer, AI Agents & Evaluation | Profile"
+  description="Canhua Li builds enterprise AI agents and proves they work: Microsoft 365 Copilot agents, LLM evaluation and quality tooling, 10 years at Microsoft."
+  ideas={false}
+  jsonLd={profileJsonLd(doc)}
+>
+  <div class="mt-6 flex flex-col gap-10">
+    <section aria-labelledby="who" class="flex flex-col gap-3">
+      <h1 id="who" class="m-0 font-display text-[clamp(32px,4.5vw,46px)] leading-[1.1] font-bold tracking-[-0.02em]">{basics.name}</h1>
+      <p class="m-0 text-lg font-semibold">{basics.label} · {basics.location.city}, {basics.location.region}</p>
+      <p class="m-0 max-w-[720px]">{basics.summary}</p>
+      <div class="flex flex-wrap items-center gap-x-5">
+        <a href={LINKEDIN} class="inline-flex min-h-11 items-center rounded-[10px] bg-accent px-4 font-semibold text-on-accent no-underline">Hire me</a>
+        {basics.profiles.map((p) => <a href={p.url} class={link}>{p.network === 'GitHub' ? `GitHub · ${p.username}` : p.network}</a>)}
+      </div>
+    </section>
+
+    <section aria-labelledby="now" class="flex flex-col gap-3">
+      <h2 id="now" class={h2}>Now: {now.name}</h2>
+      <p class="m-0 max-w-[720px]">{now.position} since {now.startDate}. {now.summary} Day {journey.day} of the journey: {site.inProgress}</p>
+      <ul class="m-0 flex list-none flex-col p-0">
+        {journey.levels.slice(0, 3).map((l) => (
+          <li><a href={withBase(levelPath(l.slug), base)} class={link}>Level {l.number}: {l.title} →</a></li>
+        ))}
+      </ul>
+      <h3 class="m-0 font-display text-lg font-bold">Newest demos</h3>
+      <DemoList demos={demos.slice(0, 4)} />
+      <a href={withBase('/demos/', base)} class={`${link} self-start`}>See all {demos.length} demos →</a>
+    </section>
+
+    <section aria-labelledby="experience" class="flex flex-col gap-3">
+      <h2 id="experience" class={h2}>Experience</h2>
+      {past.map((w) => (
+        <article class={card}>
+          <h3 class="m-0 text-base font-bold">{w.position} · {w.name}</h3>
+          <p class="m-0 text-sm text-muted">{[range(w.startDate, w.endDate), w.location].filter(Boolean).join(' · ')}</p>
+          {w.highlights.length > 0 && (
+            <ul class="mt-2 mb-0 flex flex-col gap-1.5 pl-5">{w.highlights.map((h) => <li>{h}</li>)}</ul>
+          )}
+        </article>
+      ))}
+    </section>
+
+    <section aria-labelledby="work" class="flex flex-col gap-3">
+      <h2 id="work" class={h2}>Selected work</h2>
+      <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-2.5 p-0">
+        {selected.map((p) => (
+          <li class={`${card} flex flex-col gap-1`}>
+            <span class="text-sm text-muted">{range(p.startDate, p.endDate)}{p.keywords && ` · ${p.keywords.join(' · ')}`}</span>
+            {p.url ? <a href={p.url} class={`${link} self-start`}>{p.name}</a> : <span class="font-semibold">{p.name}</span>}
+            <span>{p.description}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="skills" class="flex flex-col gap-3">
+      <h2 id="skills" class={h2}>Skills</h2>
+      {doc.skills.map((s) => (
+        <p class="m-0"><span class="font-bold">{s.name}:</span> {s.keywords.join(', ')}</p>
+      ))}
+    </section>
+
+    <section aria-labelledby="patent" class="flex flex-col gap-2">
+      <h2 id="patent" class={h2}>Patent and education</h2>
+      {doc.awards.map((a) => <p class="m-0">{a.title} ({a.awarder})</p>)}
+      {doc.education.map((e) => <p class="m-0">{e.studyType}, {e.area}, {e.institution}</p>)}
+    </section>
+
+    <section aria-labelledby="links" class="flex flex-col gap-1">
+      <h2 id="links" class={h2}>For AI agents</h2>
+      <p class="m-0 text-muted">The same profile, machine-readable. As of {doc.meta.lastModified}.</p>
+      <div class="flex flex-wrap gap-x-5">
+        <a href={withBase('/profile.json', base)} class={link}>JSON Resume</a>
+        <a href={withBase('/profile.md', base)} class={link}>Markdown</a>
+        <a href={withBase('/llms.txt', base)} class={link}>llms.txt</a>
+      </div>
+    </section>
+  </div>
+</Layout>

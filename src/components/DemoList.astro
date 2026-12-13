@@ -1,0 +1,33 @@
+---
+// Demos newest first (spec #15): date, kind, name and description, the main link and any extra links.
+import type { Demo } from '../lib/demos';
+import { KIND_LABEL } from '../lib/profile';
+import { monthDay } from '../lib/format';
+
+interface Props {
+  demos: Demo[];
+}
+const { demos } = Astro.props;
+---
+
+<ul class="m-0 list-none overflow-hidden rounded-card border border-line bg-surface p-0">
+  {
+    demos.map((d) => (
+      <li class="grid grid-cols-[70px_64px_minmax(0,1fr)] gap-3 border-b border-line px-4 py-3 text-[15px] last:border-b-0">
+        <time datetime={d.date} class="pt-2.5 text-muted">{monthDay(d.date)}</time>
+        <span class="pt-2.5 font-bold text-coin">{KIND_LABEL[d.kind]}</span>
+        <div class="flex flex-col">
+          <a href={d.url} class="inline-flex min-h-11 items-center self-start font-semibold text-accent no-underline hover:underline">{d.name}</a>
+          <span class="text-muted">{d.description}</span>
+          {d.links.length > 0 && (
+            <span class="flex flex-wrap gap-x-4">
+              {d.links.map((k) => (
+                <a href={k.href} class="inline-flex min-h-11 items-center text-[13px] font-semibold text-accent no-underline hover:underline">{k.label} →</a>
+              ))}
+            </span>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ul>

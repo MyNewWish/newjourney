@@ -61,4 +61,22 @@ export interface Channel {
   url: string;
   subscribers: number;
   asOf: string; // ISO yyyy-mm-dd
+  started: string; // ISO yyyy-mm-dd, the channel's public "Joined" date on YouTube; orders it in Demos
+}
+
+// Career profile in the JSON Resume shape (jsonresume.org/schema). There is deliberately no email or phone:
+// an object literal with either key fails the type check, and the built-site test guards the outputs too.
+export interface Profile {
+  basics: {
+    name: string;
+    label: string;
+    summary: string;
+    location: { city: string; region: string; countryCode: string };
+    profiles: { network: string; username: string; url: string }[];
+  };
+  work: { name: string; position: string; url?: string; location?: string; startDate: string; endDate?: string; summary?: string; highlights: string[] }[];
+  projects: { name: string; description: string; url?: string; startDate?: string; endDate?: string; keywords?: string[] }[];
+  skills: { name: string; keywords: string[] }[];
+  education: { institution: string; studyType: string; area: string }[];
+  awards: { title: string; awarder: string; summary?: string }[];
 }

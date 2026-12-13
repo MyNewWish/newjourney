@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hud from '../components/Hud.astro';
+import Tabs from '../components/Tabs.astro';
+import DemoList from '../components/DemoList.astro';
+import { demos } from '../data/automatic';
+---
+
+<Layout
+  title="Demos Since a Microsoft Layoff: Games, Sites, YouTube Channels, Repos | Canhua Li"
+  description="Every public demo built since a Microsoft layoff, newest first: browser games, sites, YouTube channels and open-source GitHub repos."
+>
+  <h1 class="sr-only">Demos</h1>
+  <Hud><Tabs current="demos" /></Hud>
+
+  <div class="mt-7 flex flex-col gap-4">
+    <p class="m-0 max-w-[640px] text-muted">
+      Everything public I have built since Day 0, newest first. Games, sites, channels and repos are picked up from the journey automatically.
+    </p>
+    <DemoList demos={demos} />
+  </div>
+</Layout>

@@ -53,7 +53,7 @@ describe('built site', () => {
 
   it('links every internal page with the trailing slash its canonical URL has', () => {
     for (const path of pagePaths('production')) {
-      const links = readBuiltHtml(path.slice(1)).match(/href="\/(levels|worlds|lessons|achievements)[^"#]*/g) ?? [];
+      const links = readBuiltHtml(path.slice(1)).match(/href="\/(levels|worlds|lessons|achievements|demos)[^"#]*/g) ?? [];
       expect(links.filter((l) => !l.endsWith('/')), path).toEqual([]);
     }
   });
@@ -105,7 +105,7 @@ describe('built site', () => {
   const enc = encodeURIComponent;
 
   it('has the top navigation, share menu and Your ideas section on home', () => {
-    expect(home).toContain('href="https://licanhuadev.github.io/profile/"');
+    expect(home).toContain('href="/profile/"');
     expect(home).toContain(IDEAS);
     expect(home).toContain(REPO);
     expect(home).toContain('href="https://www.linkedin.com/in/licanhua"');
@@ -526,5 +526,57 @@ describe('production feeds', () => {
       `<link rel="alternate" type="application/rss+xml" title="New Journey · Canhua Li" href="/rss.xml"`,
     );
     expect(read('ghpages', 'index.html')).not.toContain('application/rss+xml');
+  });
+});
+
+describe.each(['production', 'ghpages'] as const)('profile and demos on %s', (target) => {
+  const prefix = target === 'ghpages' ? '/newjourney' : '';
+  const outputs = ['profile/index.html', 'demos/index.html', 'profile.json', 'profile.md', 'llms.txt'];
+
+  it('links Profile in the top nav and Demos as the fourth tab', () => {
+    const home = read(target, 'index.html');
+    expect(home).toContain(`href="${prefix}/profile/"`);
+    const tabs = [...home.matchAll(/<nav aria-label="Views".*?<\/nav>/gs)][0][0];
+    expect([...tabs.matchAll(/>\s*(\w+)\s*<\/a>/g)].map((m) => m[1])).toEqual(['Timeline', 'Lessons', 'Achievements', 'Demos']);
+    expect(read(target, 'demos/index.html')).toMatch(new RegExp(`href="${prefix}/demos/"[^>]*aria-current="page"`));
+  });
+
+  it('builds /profile/ standalone, with a ProfilePage and every section', () => {
+    const page = read(target, 'profile/index.html');
+    expect(jsonLdTypes(page)).toContain('ProfilePage');
+    expect(page).not.toContain('id="hud"');
+    expect(page).not.toContain('aria-label="Views"');
+    for (const h of ['Now: MyNewWish LLC', 'Experience', 'Selected work', 'Skills', 'Patent and education', 'For AI agents'])
+      expect(text(page)).toContain(h);
+    expect(page).toContain(`href="${prefix}/demos/"`);
+  });
+
+  it('lists demos newest first with their links, and channels without numbers', () => {
+    const page = read(target, 'demos/index.html');
+    const dates = [...page.matchAll(/<time datetime="([\d-]+)"/g)].map((m) => m[1]);
+    expect(dates.length).toBeGreaterThan(3);
+    expect(dates).toEqual([...dates].sort().reverse());
+    expect(page).toContain('href="https://bearbright.mynewwish.com/"');
+    expect(page).toContain('href="https://licanhua.itch.io/bear-bright"');
+    expect(page).toContain('href="https://www.youtube.com/@TheAIEngineerInterview"');
+    expect(text(page)).not.toMatch(/subscribers/i);
+  });
+
+  it('serves the profile as JSON Resume, markdown and llms.txt that point at each other', () => {
+    const json = JSON.parse(read(target, 'profile.json'));
+    expect(json.basics.name).toBe('Canhua Li');
+    expect(json.projects[0].url).toBe('https://bearbright.mynewwish.com/');
+    expect(read(target, 'profile.md')).toMatch(/^# Canhua Li\n/);
+    const llms = read(target, 'llms.txt');
+    for (const path of ['/profile.md', '/profile.json', '/demos/']) expect(llms).toContain(`${PROD}${path}`);
+  });
+
+  it('never publishes a phone number or an email address', () => {
+    for (const file of outputs) {
+      const body = read(target, file);
+      expect(body.match(/\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g), file).toBeNull();
+      expect(body.match(/[\w.+-]+@[\w-]+\.[\w.]+/g), file).toBeNull();
+      expect(body, file).not.toMatch(/mailto:|tel:/);
+    }
   });
 });

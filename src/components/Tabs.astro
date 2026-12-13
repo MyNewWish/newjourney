@@ -2,13 +2,14 @@
 import { withBase } from '../lib/seo';
 
 interface Props {
-  current: 'timeline' | 'lessons' | 'achievements';
+  current: 'timeline' | 'lessons' | 'achievements' | 'demos';
 }
 const { current } = Astro.props;
 const tabs = [
   { id: 'timeline', label: 'Timeline', href: '/' },
   { id: 'lessons', label: 'Lessons', href: '/lessons/' },
   { id: 'achievements', label: 'Achievements', href: '/achievements/' },
+  { id: 'demos', label: 'Demos', href: '/demos/' },
 ] as const;
 ---
 

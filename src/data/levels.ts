@@ -418,6 +418,7 @@ Before paying for a hosted API, check what your own hardware can already do. A t
     type: 'cleared',
     opens: 'game',
     url: 'https://games.mynewwish.com',
+    links: [{ label: 'Source on GitHub', href: 'https://github.com/MyNewWish/games' }],
     summary: 'Free, ad-free browser games.',
     body: `On Day 44 I launched games.mynewwish.com: free, ad-free browser games under the MyNewWish name.
 
@@ -519,7 +520,7 @@ Look for the one thing that differs between them and treat it as a test. Write d
     title: 'Launched my profile site',
     type: 'cleared',
     opens: 'link',
-    url: 'https://licanhuadev.github.io/profile/',
+    url: '/profile/',
     summary: 'Career story, skills and a level map of my work.',
     body: `On Day 48 I launched a plain, fast profile site with my career story, my skills and a level map of my work.
 
@@ -529,11 +530,11 @@ A job search needs a place to send people. A résumé is a file, and a LinkedIn 
 
 ## What is on it
 
-It has my career story, my skills as an AI engineer, and a level map of my work. It lives at licanhuadev.github.io/profile. It is deliberately plain and fast. There is nothing to wait for and nothing in the way of the content.
+It has my career story, my skills as an AI engineer, and a level map of my work. It first lived at licanhuadev.github.io/profile. It is deliberately plain and fast. There is nothing to wait for and nothing in the way of the content.
 
 ## How it relates to this site
 
-The two sites link to each other, and they have different jobs. The profile site is the career résumé: the long view of my work. This site, New Journey, is the live record of what happened after the layoff, one level at a time. This site also takes its look from the profile site, so they read as a pair.
+The profile now lives on this site, at /profile/. One data file feeds the page, a JSON Resume, a markdown copy and an llms.txt, so people and AI agents read the same facts. The profile is the career résumé: the long view of my work. The timeline is the live record of what happened after the layoff, one level at a time.
 
 ## What it cost
 

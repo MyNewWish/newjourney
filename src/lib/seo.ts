@@ -1,6 +1,6 @@
 // Pure SEO helpers: build-target settings, URLs, JSON-LD, sitemap and RSS. No I/O, no clock reads.
 import type { NumberedLevel } from './journey';
-import { HOME_SHARE_TEXT, PRODUCTION, PROFILE } from './links';
+import { GITHUB, HOME_SHARE_TEXT, LINKEDIN, PRODUCTION } from './links';
 
 export interface TargetConfig {
   site: string;
@@ -29,7 +29,7 @@ export function canonicalUrl(pathname: string, base: string): string {
 export const levelPath = (slug: string) => `/levels/${slug}/`;
 export const worldPath = (id: string) => `/worlds/${id}/`;
 
-const PERSON_ID = `${PRODUCTION}/#person`;
+export const PERSON_ID = `${PRODUCTION}/#person`;
 const ORG_ID = `${PRODUCTION}/#organization`;
 
 export const siteJsonLd = () => [
@@ -40,7 +40,7 @@ export const siteJsonLd = () => [
     name: 'Canhua Li',
     jobTitle: 'AI engineer',
     url: PRODUCTION,
-    sameAs: [PROFILE],
+    sameAs: [LINKEDIN, GITHUB],
     worksFor: { '@id': ORG_ID },
   },
   {

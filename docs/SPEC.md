@@ -25,7 +25,7 @@ real costs, real mistakes.
 | Build target | The environment variable `DEPLOY_TARGET=production\|ghpages` sets the Astro `site`/`base` (the `/newjourney/` prefix on GitHub Pages) and the SEO mode (Section 4). |
 | DNS | Domain registered at Squarespace, DNS on Cloudflare: a CNAME `newjourney` record pointing to the Pages project |
 | Analytics | Cloudflare Web Analytics: no cookies, no consent banner |
-| Contact | Links only: LinkedIn ("Hire me"), GitHub, profile site. No backend. |
+| Contact | Links only: LinkedIn ("Hire me"), GitHub, the /profile page. No phone number or email anywhere. No backend. |
 | Your ideas | Visitor ideas are collected as **GitHub issues on this repo** with the `idea` label and an issue form at `.github/ISSUE_TEMPLATE/idea.yml`. Visitors need a free GitHub account. These links only work once the repo is public. |
 
 ## 3. Stack
@@ -39,7 +39,7 @@ real costs, real mistakes.
   - System-ui for body text, **Space Grotesk** (Google Fonts, weights 500 and 700) for headings and HUD numbers, 14px corner radius.
   - Colors for the level types (badge text on tint; all pass 4.5:1): cleared = accent on `#e9eefc`, boss `#6b3fc2` on `#f0eafc`, experiment `#0f766e` on `#e2f3f0`, trap `#b54708` on `#fdefe3`, goal `#5d6170` with a dashed border. Coins: `#6b5310` on `#fff7e0`.
   - No emoji in the UI. Icons are inline stroke SVG. The emoji in this spec are shorthand only.
-- The two sites link to each other. The profile site stays the career résumé, and this site is the live post-layoff journey.
+- The career profile lives on this site at `/profile/` (ADR 0002, spec #15). It replaces the old "two sites" split; licanhuadev.github.io/profile is left as it is, and this repo does not depend on it.
 
 ## 4. SEO (from day one)
 
@@ -59,6 +59,9 @@ real costs, real mistakes.
 | `/` | 🗺️ Timeline (home) |
 | `/lessons` | 📖 Lessons, grouped by topic |
 | `/achievements` | 🏆 Achievements: badges and the full list of automatic items |
+| `/demos` | Demos: every public game, site, YouTube channel and GitHub repo since Day 0, newest first |
+| `/profile` | The career profile (standalone: top nav and footer, no HUD or tabs) |
+| `/profile.json`, `/profile.md`, `/llms.txt` | The same profile for AI agents: JSON Resume, markdown, and an llms.txt index |
 | `/levels/<slug>` | One page per level, 300–800 words. **These URLs are flat and never change.** |
 | `/worlds/<id>` | Thin hub page for each World (for example `2026-11` or `2026-w50`), with a canonical URL |
 
@@ -75,7 +78,7 @@ On the timeline, clicking a level opens its card in place and updates the URL to
 
 Freshness: 📅 Day N always counts up live in the browser. 💸, 🪙, 🏆 and the automatic data are frozen at build time and show a small "updated <build date>" note. On production that date is the last promote.
 
-Tabs below the HUD: **🗺️ Timeline | 📖 Lessons | 🏆 Achievements**.
+Tabs below the HUD: **🗺️ Timeline | 📖 Lessons | 🏆 Achievements | Demos**.
 
 ## 7. Timeline (level map)
 
@@ -213,7 +216,7 @@ Design canvas: https://claude.ai/artifact/V2EXKkstrMsmQ1DnhPNRZj (private; two c
 
 Left: the **"New Journey · Canhua Li"** wordmark, which links home. Right, in this order:
 
-1. **Profile**, linking to licanhuadev.github.io/profile.
+1. **Profile**, linking to `/profile/` on this site.
 2. **Your ideas**, linking to the repo's issues filtered by `label:idea`.
 3. **GitHub** (with the GitHub mark), linking to the repo.
 4. **Share**: a button that opens a menu (below).
@@ -237,7 +240,7 @@ On level pages the top bar is compact. It shows the wordmark, the four HUD numbe
 1. **Hero:** the H1 "Laid off from Microsoft. / Building MyNewWish." and a one-paragraph intro: real restart, every date, dollar and mistake is real, open to AI engineer roles.
 2. **Sticky HUD:** four tiles (Spent, Day N, Earned, Achievements), as in Section 6.
    - Tapping Spent opens bars by category, with Traps in the trap color.
-   - Under the tiles are the tabs Timeline | Lessons | Achievements. The current tab is shown by an underline and `aria-current="page"`, and each tab is its own URL (Section 5).
+   - Under the tiles are the tabs Timeline | Lessons | Achievements | Demos. The current tab is shown by an underline and `aria-current="page"`, and each tab is its own URL (Section 5).
 3. **Timeline:**
    - Goal cards with a lock icon, a progress bar and a note.
    - A blue "In progress · Day N" strip.
@@ -253,7 +256,7 @@ On level pages the top bar is compact. It shows the wordmark, the four HUD numbe
    - Then, where the level has them: a lightweight video, the cost line ("This level cost …"), the lesson, and link buttons.
    - It ends with **"Read the full story →"**, linking to the level page.
    - The close button is 44px. Closing returns focus to the card that opened it.
-5. **Your ideas section:** sits above the footer on all three tabs. It has the label "YOUR IDEAS", the heading "What should MyNewWish build next?" and a short invitation that says a free GitHub account is needed, with two buttons:
+5. **Your ideas section:** sits above the footer on all four tabs. It has the label "YOUR IDEAS", the heading "What should MyNewWish build next?" and a short invitation that says a free GitHub account is needed, with two buttons:
    - **Share an idea:** `issues/new?labels=idea&template=idea.yml`
    - **See all ideas:** `issues?q=is:issue+label:idea`
 6. **Footer:** "Canhua Li · MyNewWish LLC · Built in public with Claude Code".

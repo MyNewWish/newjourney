@@ -89,7 +89,7 @@ const crumb = 'inline-flex min-h-11 items-center text-accent';
       <div class="flex flex-wrap gap-2.5">
         {
           levelLinks(level).map((l) => (
-            <a href={l.href} class="inline-flex min-h-11 items-center rounded-[10px] border border-edge px-3.5 text-[15px] font-semibold text-accent no-underline">
+            <a href={l.href.startsWith('/') ? withBase(l.href, import.meta.env.BASE_URL) : l.href} class="inline-flex min-h-11 items-center rounded-[10px] border border-edge px-3.5 text-[15px] font-semibold text-accent no-underline">
               {l.label}
             </a>
           ))
