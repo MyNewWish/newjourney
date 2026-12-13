@@ -9,7 +9,7 @@ export const KIND_LABEL: Record<DemoKind, string> = { game: 'Game', site: 'Site'
 
 export type ProfileDocument = ReturnType<typeof profileDocument>;
 // A JSON Resume project; demos add their kind and extra links.
-type ResumeProject = Profile['projects'][number] & { type?: DemoKind; links?: Demo['links'] };
+type ResumeProject = Partial<Profile['projects'][number]> & { name: string; description: string; type?: DemoKind };
 
 export const profileDocument = (profile: Profile, demos: Demo[], asOf: string) => ({
   $schema: 'https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json',

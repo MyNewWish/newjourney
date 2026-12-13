@@ -21,6 +21,7 @@ export const profile: Profile = {
     {
       name: 'MyNewWish LLC',
       position: 'Founder',
+      keywords: ['Python', 'TypeScript', 'AI coding agents', 'MCP'],
       url: 'https://mynewwish.com',
       startDate: '2026-11',
       summary: 'Self-employed. Prototyping and shipping products built with AI coding agents, in public.',
@@ -33,6 +34,7 @@ export const profile: Profile = {
     {
       name: 'Microsoft',
       position: 'Senior Software Engineer, Copilot, Agents & Platform',
+      keywords: ['Python', 'C#', 'LLM evaluation', 'Claude Code', 'GitHub Copilot'],
       location: 'Redmond, WA',
       startDate: '2024-09',
       endDate: '2026-10',
@@ -47,6 +49,7 @@ export const profile: Profile = {
     {
       name: 'Microsoft',
       position: 'Senior Software Engineer (Full Stack), Viva Goals',
+      keywords: ['Ruby', 'C#', 'TypeScript'],
       location: 'Redmond, WA',
       startDate: '2022-09',
       endDate: '2024-09',
@@ -58,6 +61,7 @@ export const profile: Profile = {
     {
       name: 'Microsoft',
       position: 'Senior Software Engineer, Windows, WSL & Developer Platform',
+      keywords: ['C++', 'C#', 'TypeScript', 'JavaScript', 'Kernel debugging'],
       location: 'Redmond, WA',
       startDate: '2017-03',
       endDate: '2022',
@@ -71,6 +75,7 @@ export const profile: Profile = {
     {
       name: 'Egencia (an Expedia company)',
       position: 'Software Engineer in Test',
+      keywords: ['Java', 'Selenium', 'Backend services'],
       startDate: '2015-08',
       endDate: '2017-03',
       highlights: [
@@ -82,15 +87,29 @@ export const profile: Profile = {
     { name: 'CIeNet (Motorola contractor)', position: 'Senior Software Engineer', location: 'Beijing', startDate: '2004-08', endDate: '2007-12', highlights: [] },
     { name: 'Datang Mobile', position: 'Software Engineer', location: 'Beijing', startDate: '2003', endDate: '2004', highlights: [] },
   ],
-  // Selected work before the layoff. Demos since Day 0 are added automatically.
   projects: [
-    { name: 'Workforce Insights agent', description: 'A Microsoft 365 Copilot agent that answers questions about an organization. Accuracy went from 80% to 95%.', url: 'https://learn.microsoft.com/en-us/copilot/manage/workforce-insights-agent', startDate: '2025', endDate: '2026', keywords: ['AI agent', 'Python', 'C#'] },
-    { name: 'Employee Self-Service Agent', description: 'A Microsoft 365 Copilot agent for HR and IT help. Built its LLM-as-judge test infrastructure and drove quality across 5 teams.', url: 'https://learn.microsoft.com/en-us/copilot/employee-self-service/declarative-agent-overview', startDate: '2024', endDate: '2025', keywords: ['AI agent', 'LLM evaluation'] },
-    { name: 'Viva Goals Azure DevOps extension', description: 'Led it from design to public release on the Visual Studio Marketplace.', url: 'https://learn.microsoft.com/en-us/viva/goals/azure-devops-extension', startDate: '2022', endDate: '2024', keywords: ['Full stack', 'Ruby'] },
-    { name: 'Adaptive Cards', description: 'An open card format for UI in Teams, Outlook, and Windows. Worked on its early development.', url: 'https://github.com/microsoft/AdaptiveCards', startDate: '2021', endDate: '2022', keywords: ['TypeScript', 'C#'] },
-    { name: 'WSL and File Explorer', description: 'Linux files in File Explorer, driven across the Shell and Kernel teams.', url: 'https://learn.microsoft.com/en-us/windows/wsl/filesystems', startDate: '2020', keywords: ['C++', 'Kernel / OS'] },
-    { name: 'React Native for Windows', description: 'Its first JavaScript E2E test framework, and W3C support in WinAppDriver.', url: 'https://github.com/microsoft/react-native-windows', startDate: '2019', endDate: '2020', keywords: ['C++', 'TypeScript'] },
-    { name: 'WinUI', description: 'The native UI framework for Windows: NavigationView, Acrylic, Reveal and the Japanese-era CalendarView.', url: 'https://github.com/microsoft/microsoft-ui-xaml', startDate: '2017', endDate: '2022', keywords: ['C++', 'C#'] },
+    {
+      name: 'AI-made YouTube channels',
+      description: 'A demo of using AI and agents to create and deliver digital content.',
+      url: 'https://www.youtube.com/@TheAIEngineerInterview',
+      startDate: '2025',
+      keywords: ['AI agents', 'TypeScript', 'Python'],
+      world: 4,
+      current: true,
+      links: [
+        { label: 'Kids Bedtime Picture Book Stories', href: 'https://www.youtube.com/@KidsBedtimePictureBookStories' },
+        { label: 'Doodle Family Sing Along', href: 'https://www.youtube.com/@DoodleFamilySingAlong' },
+        { label: 'The AI Engineer Interview', href: 'https://www.youtube.com/@TheAIEngineerInterview' },
+      ],
+    },
+    { name: 'Workforce Insights Agent', description: 'A Copilot agent that answers questions about an organization. Accuracy went from 80% to 95%, and it serves tens of thousands of requests a day.', url: 'https://learn.microsoft.com/en-us/copilot/manage/workforce-insights-agent', startDate: '2025', endDate: '2026', keywords: ['AI agent', 'Python', 'C#'], world: 3 },
+    { name: 'Employee Self-Service Agent', description: 'A Microsoft 365 Copilot agent for HR and IT help. I built its LLM-as-judge test infrastructure and drove quality across 5 teams.', url: 'https://learn.microsoft.com/en-us/copilot/employee-self-service/declarative-agent-overview', startDate: '2024', endDate: '2025', keywords: ['AI agent', 'Python', 'C#'], world: 3 },
+    { name: 'Viva Goals', description: 'OKR software for Microsoft 365. I led the Azure DevOps extension from design to public release, and built the notifications platform.', url: 'https://learn.microsoft.com/en-us/viva/goals/intro-to-ms-viva-goals', startDate: '2022', endDate: '2024', keywords: ['Full stack', 'Ruby', 'C#', 'TypeScript'], world: 2 },
+    { name: 'Adaptive Cards', description: 'An open card format for UI snippets in Teams, Outlook, and Windows. I worked on its early development.', url: 'https://github.com/microsoft/AdaptiveCards', startDate: '2021', endDate: '2022', keywords: ['TypeScript', 'C#'], world: 1 },
+    { name: 'WSL and File Explorer', description: 'Users had asked for it for a year. I drove it across the Shell and Kernel teams and used kernel debugging to ship Linux files in File Explorer.', url: 'https://learn.microsoft.com/en-us/windows/wsl/filesystems', startDate: '2020', endDate: '2020', keywords: ['C++', 'Kernel / OS'], world: 1 },
+    { name: 'React Native for Windows', description: 'I built its first JavaScript E2E test framework and added W3C support to WinAppDriver.', url: 'https://github.com/microsoft/react-native-windows', startDate: '2019', endDate: '2020', keywords: ['C++', 'TypeScript', 'JavaScript'], world: 1 },
+    { name: 'WinUI', description: 'The native UI framework for Windows. I shipped NavigationView, Acrylic, Reveal, and the Japanese-era CalendarView in Windows 10 and 11.', url: 'https://github.com/microsoft/microsoft-ui-xaml', startDate: '2017', endDate: '2022', keywords: ['C++', 'C#', 'TypeScript'], world: 1 },
+    { name: 'Egencia, Yahoo, Alcatel-Lucent, CIeNet, Datang Mobile', description: 'Backend services, test automation, performance engineering, and Linux performance tuning for large-scale distributed, telecom, and embedded systems.', startDate: '2003', endDate: '2017', keywords: ['Java', 'Python', 'C++', 'Linux'], world: 0 },
   ],
   skills: [
     { name: 'AI & Agents', keywords: ['Agent orchestration', 'MCP servers', 'OpenAI-compatible APIs', 'Prompt engineering', 'LLM evaluation (LLM-as-judge, golden queries)', 'Hallucination mitigation', 'Text-to-SQL', 'Claude Code and GitHub Copilot (skills, subagents)'] },
@@ -102,4 +121,21 @@ export const profile: Profile = {
     { institution: 'University of Science and Technology Beijing', studyType: 'B.S.', area: 'Computer Science & Technology' },
   ],
   awards: [{ title: 'US patent application: context-aware search autocomplete', awarder: 'Yahoo' }],
+  headline: 'I build enterprise AI agents, and prove they work.',
+  impact: [
+    { value: '80% → 95%', label: 'Workforce Insights agent accuracy and eval pass rate' },
+    { value: '10,000s', label: 'agent requests per day, available to all Microsoft enterprise customers' },
+    { value: '1–2d → 1h', label: 'per eval investigation (1–2 days down to about 1 hour), using AI agent skills I built' },
+    { value: 'Weekly', label: 'upstream regressions caught by my AI quality dashboard' },
+  ],
+  highlights: [
+    { title: 'Workforce Insights agent', context: 'Microsoft 365 Copilot', tags: ['AI orchestration', 'Backend', 'Prompt tuning'], body: 'Backend and AI orchestration work: agent logic, API integrations, prompt tuning, and hallucination mitigation. I was on an 8-engineer team working with infrastructure and backend teams.', result: '80% → 95% accuracy and pass rate. Available to all Microsoft enterprise customers, serving tens of thousands of requests per day.' },
+    { title: 'Employee Self-Service Agent', context: 'Microsoft 365 Copilot', tags: ['LLM-as-judge', 'Golden queries', 'Cross-team'], body: 'I started as the packaging owner and expanded to drive quality and integration across 5 teams. I built the test infrastructure with LLM-as-judge evaluation and golden queries, and I was the dev contact for the first customer.', result: 'Private preview shipped on schedule in early 2025. The agent opened to all Microsoft employees in 2025 and is now available to all customers.' },
+    { title: 'Finding the real root cause', context: 'LLM evaluation', tags: ['Eval analysis', 'Data-driven decisions'], body: 'The team believed agent failures came from dropped constraints. I analyzed a 200-query, assertion-based eval suite that runs twice a day (about 70 GB of logs a week). The real problem turned out to be the opposite: the agent was adding constraints users never asked for.', result: 'Only 10% of failures matched the assumed cause. The analysis stopped the shipment of a fix that would only have added complexity.' },
+    { title: 'AI quality dashboard', context: 'Telemetry + evaluation', tags: ['Observability', 'Release health'], body: 'The dashboard joins production telemetry with eval results and lets you drill down by model version, feature, scenario, query, and release.', result: 'It became the primary tool for monitoring AI quality and release health. Leadership and 10+ people use it daily, and it catches upstream regressions more than once a week.' },
+    { title: 'Claude Code & Copilot skills for eval analysis', context: 'AI-assisted engineering', tags: ['Claude Code', 'Agent skills'], body: 'These agent skills synthesize findings from hundreds of GB of eval logs. They surface every failure, not just a sample.', result: 'Each investigation dropped from 1–2 days to about 1 hour. 3 data scientists and 5 developers use the skills to validate models, prompts, and major changes before shipping.' },
+    { title: 'Viva Goals Azure DevOps extension', context: 'Full stack · 2022–2024', tags: ['Ruby', 'Full stack', 'Public release'], body: 'I led the design, full-stack delivery, and public release of the extension. It brings OKR alignment and check-ins into Azure DevOps work items. I also led, designed, and built the platform behind in-product, email, and Teams notifications.', result: '', url: 'https://learn.microsoft.com/en-us/viva/goals/azure-devops-extension', urlLabel: 'Live on the Visual Studio Marketplace' },
+    { title: 'WSL and File Explorer integration', context: 'Windows · 2020', tags: ['Kernel debugging', 'Cross-org'], body: 'Users had requested this feature for a year, but it was never scheduled. I drove it across the Shell and Kernel teams and used kernel debugging to fix eager distro launches and cross-domain errors.', result: 'Shipped: users can browse Linux file systems natively in File Explorer.' },
+    { title: 'React Native for Windows & WinUI', context: 'Windows developer platform · 2017–2022', tags: ['C++', 'C#', 'JavaScript', 'Open source'], body: 'For React Native for Windows, I built its first JavaScript E2E test framework and added W3C support to WinAppDriver. For WinUI, I shipped NavigationView, Acrylic, Reveal, and the Japanese-era CalendarView.', result: 'These features shipped in Windows 10 and 11. I also contributed to early Adaptive Cards development.' },
+  ],
 };

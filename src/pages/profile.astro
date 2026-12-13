@@ -1,24 +1,33 @@
 ---
-// The career profile (spec #15): standalone, no HUD or tabs. Same data as /profile.json, /profile.md and /llms.txt.
+// The career profile (spec #15), in the old profile site's design (styles/profile.css). Standalone: no HUD or tabs.
+// The same data serves /profile.json, /profile.md and /llms.txt.
 import Layout from '../layouts/Layout.astro';
-import DemoList from '../components/DemoList.astro';
-import { journey } from '../data/built';
+import '../styles/profile.css';
 import { demos } from '../data/automatic';
-import { profileDocumentNow as doc } from '../data/profileBuilt';
 import { profile } from '../data/profile';
-import { site } from '../data/site';
+import { profileDocumentNow as doc } from '../data/profileBuilt';
+import { profileJsonLd, KIND_LABEL } from '../lib/profile';
 import { LINKEDIN } from '../lib/links';
-import { profileJsonLd } from '../lib/profile';
-import { levelPath, withBase } from '../lib/seo';
+import { withBase } from '../lib/seo';
 
 const base = import.meta.env.BASE_URL;
-const { basics } = doc;
-const [now, ...past] = doc.work;
-const selected = profile.projects;
-const range = (s?: string, e?: string) => (s ? `${s.slice(0, 4)}${e?.slice(0, 4) === s.slice(0, 4) ? '' : ` – ${e?.slice(0, 4) ?? 'now'}`}` : '');
-const h2 = 'mt-0 mb-3 font-display text-[26px] font-bold';
-const card = 'rounded-card border border-line bg-surface px-4 py-3.5';
-const link = 'inline-flex min-h-11 items-center font-semibold text-accent no-underline hover:underline';
+const { basics } = profile;
+const WORLDS = ['Before Microsoft', 'Windows', 'Full stack', 'AI agents', 'AI studio'];
+const FILTERS = ['AI & agents', 'Full stack', 'Python', 'TypeScript', 'JavaScript', 'C++', 'C#', 'Ruby', 'Java'];
+const filterOf = (keyword: string) => (keyword.startsWith('AI') ? 'AI & agents' : keyword);
+const islands = profile.projects.map((p, i) => ({ ...p, number: profile.projects.length - i }));
+const cleared = islands.filter((p) => !p.current).length;
+const years = (s?: string, e?: string) => (!s ? '' : e === s ? s : `${s} – ${e ?? 'now'}`);
+const hostLabel = (url: string) => (url.includes('github.com') ? 'GitHub' : url.includes('youtube.com') ? 'YouTube' : 'Microsoft Learn');
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const month = (d: string) => (d.length > 4 ? `${MONTHS[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}` : d);
+const [now, ...roles] = profile.work;
+const main = roles.filter((w) => w.highlights.length);
+const earlier = roles.filter((w) => !w.highlights.length);
+const profileName = (p: { network: string; username: string }) => (p.network === 'GitHub' ? `GitHub · ${p.username}` : p.network === 'Website' ? p.username : p.network);
+const sections = [
+  ['levels', 'Levels'], ['impact', 'Impact'], ['work', 'Work'], ['now', 'Now'], ['experience', 'Experience'], ['skills', 'Skills'], ['contact', 'Contact'],
+];
 ---
 
 <Layout
@@ -27,77 +36,237 @@ const link = 'inline-flex min-h-11 items-center font-semibold text-accent no-und
   ideas={false}
   jsonLd={profileJsonLd(doc)}
 >
-  <div class="mt-6 flex flex-col gap-10">
-    <section aria-labelledby="who" class="flex flex-col gap-3">
-      <h1 id="who" class="m-0 font-display text-[clamp(32px,4.5vw,46px)] leading-[1.1] font-bold tracking-[-0.02em]">{basics.name}</h1>
-      <p class="m-0 text-lg font-semibold">{basics.label} · {basics.location.city}, {basics.location.region}</p>
-      <p class="m-0 max-w-[720px]">{basics.summary}</p>
-      <div class="flex flex-wrap items-center gap-x-5">
-        <a href={LINKEDIN} class="inline-flex min-h-11 items-center rounded-[10px] bg-accent px-4 font-semibold text-on-accent no-underline">Hire me</a>
-        {basics.profiles.map((p) => <a href={p.url} class={link}>{p.network === 'GitHub' ? `GitHub · ${p.username}` : p.network}</a>)}
+  <div class="pf">
+    <nav class="pf-nav" aria-label="Profile sections">
+      <ul>{sections.map(([id, label]) => <li><a href={`#${id}`} class="min-h-11">{label}</a></li>)}</ul>
+    </nav>
+
+    <section class="hero" aria-labelledby="who">
+      <p class="eyebrow">{basics.name} · {basics.label}</p>
+      <h1 id="who">{profile.headline}</h1>
+      <p class="lede">{basics.summary.replace(/^[^.]*\.\s*/, '')} {basics.location.city}, {basics.location.region}.</p>
+      <div class="cta">
+        <a class="btn primary min-h-11" href={LINKEDIN}>Hire me</a>
+        {basics.profiles.map((p) => <a class="btn min-h-11" href={p.url}>{profileName(p)}</a>)}
       </div>
     </section>
 
-    <section aria-labelledby="now" class="flex flex-col gap-3">
-      <h2 id="now" class={h2}>Now: {now.name}</h2>
-      <p class="m-0 max-w-[720px]">{now.position} since {now.startDate}. {now.summary} Day {journey.day} of the journey: {site.inProgress}</p>
-      <ul class="m-0 flex list-none flex-col p-0">
-        {journey.levels.slice(0, 3).map((l) => (
-          <li><a href={withBase(levelPath(l.slug), base)} class={link}>Level {l.number}: {l.title} →</a></li>
+    <section id="levels" class="levels" aria-labelledby="levels-title">
+      <div class="levels-head">
+        <div>
+          <p class="eyebrow">Career mode</p>
+          <h2 id="levels-title">Level select</h2>
+          <p class="section-sub">Everything here shipped and is public. Follow the trail from today back to where it started in 2003.</p>
+        </div>
+        <div class="xp" aria-label={`Progress: ${cleared} levels cleared, ${islands.length - cleared} in progress`}>
+          <div class="xp-label"><span>XP</span><span>{cleared} / {islands.length} cleared</span></div>
+          <div class="xp-bar"><span style={`width: ${Math.round((cleared / islands.length) * 100)}%`}></span></div>
+        </div>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter levels by skill">
+        <button type="button" class="chip min-h-11" data-filter="all" aria-pressed="true">All</button>
+        {FILTERS.map((f) => <button type="button" class="chip min-h-11" data-filter={f} aria-pressed="false">{f}</button>)}
+      </div>
+
+      <div class="map" id="level-map">
+        <svg class="trail" aria-hidden="true"><path d=""></path></svg>
+        <ol class="islands">
+          {islands.map((p) => (
+            <li class:list={['level', `w${p.world}`, { current: p.current }]} data-tags={p.keywords.map(filterOf).join('|')}>
+              <div class="node"><span>{p.number}</span></div>
+              <div class="tile">
+                <div class="tile-top">
+                  <span class="world">World {p.world} · {WORLDS[p.world]}</span>
+                  {p.current ? (
+                    <span class="badge-live">Now playing</span>
+                  ) : (
+                    <span class="stars">
+                      <span class="sr-only">Cleared</span>
+                      {[0, 1, 2].map(() => (
+                        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z" /></svg>
+                      ))}
+                    </span>
+                  )}
+                </div>
+                <h3>{p.name}</h3>
+                <p class="years">{years(p.startDate, p.endDate)}</p>
+                <p>{p.description}</p>
+                <ul class="tags">{p.keywords.map((k) => <li>{k}</li>)}</ul>
+                {p.links ? (
+                  <div class="play-list">
+                    {p.links.map((l) => (
+                      <a class="play min-h-11" href={l.href}>
+                        <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><path d="M1 0l9 5-9 5z" /></svg>
+                        {l.label}
+                      </a>
+                    ))}
+                  </div>
+                ) : (
+                  p.url && (
+                    <a class="play min-h-11" href={p.url}>
+                      <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><path d="M1 0l9 5-9 5z" /></svg>
+                      Play · {hostLabel(p.url)}
+                    </a>
+                  )
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="impact" aria-labelledby="impact-title">
+      <h2 id="impact-title">Impact at a glance</h2>
+      <p class="section-sub">Measured results from the Copilot, Agents &amp; Platform team at Microsoft.</p>
+      <div class="metrics">
+        {profile.impact.map((m) => (
+          <div class="metric"><div class="num">{m.value}</div><div class="label">{m.label}</div></div>
         ))}
-      </ul>
-      <h3 class="m-0 font-display text-lg font-bold">Newest demos</h3>
-      <DemoList demos={demos.slice(0, 4)} />
-      <a href={withBase('/demos/', base)} class={`${link} self-start`}>See all {demos.length} demos →</a>
+      </div>
     </section>
 
-    <section aria-labelledby="experience" class="flex flex-col gap-3">
-      <h2 id="experience" class={h2}>Experience</h2>
-      {past.map((w) => (
-        <article class={card}>
-          <h3 class="m-0 text-base font-bold">{w.position} · {w.name}</h3>
-          <p class="m-0 text-sm text-muted">{[range(w.startDate, w.endDate), w.location].filter(Boolean).join(' · ')}</p>
-          {w.highlights.length > 0 && (
-            <ul class="mt-2 mb-0 flex flex-col gap-1.5 pl-5">{w.highlights.map((h) => <li>{h}</li>)}</ul>
-          )}
-        </article>
-      ))}
+    <section id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Selected work</h2>
+      <p class="section-sub">What I built, and what changed because of it.</p>
+      <div class="cards">
+        {profile.highlights.map((h) => (
+          <article class="card">
+            <h3>{h.title}</h3>
+            <p class="meta">{h.context}</p>
+            <ul class="tags">{h.tags.map((t) => <li>{t}</li>)}</ul>
+            <p>{h.body}</p>
+            {h.result && <p class="result">{h.result}</p>}
+            {h.url && <p class="result"><a href={h.url} class="inline-flex min-h-11 items-center">{h.urlLabel} →</a></p>}
+          </article>
+        ))}
+      </div>
     </section>
 
-    <section aria-labelledby="work" class="flex flex-col gap-3">
-      <h2 id="work" class={h2}>Selected work</h2>
-      <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-2.5 p-0">
-        {selected.map((p) => (
-          <li class={`${card} flex flex-col gap-1`}>
-            <span class="text-sm text-muted">{range(p.startDate, p.endDate)}{p.keywords && ` · ${p.keywords.join(' · ')}`}</span>
-            {p.url ? <a href={p.url} class={`${link} self-start`}>{p.name}</a> : <span class="font-semibold">{p.name}</span>}
-            <span>{p.description}</span>
+    <section id="now" aria-labelledby="now-title">
+      <h2 id="now-title">Now: {now.name}</h2>
+      <p class="section-sub">{now.summary} The newest demos, picked up from the journey:</p>
+      <div class="cards">
+        {demos.slice(0, 4).map((d) => (
+          <article class="card">
+            <h3><a href={d.url} class="inline-flex min-h-11 items-center">{d.name}</a></h3>
+            <p class="meta">{KIND_LABEL[d.kind]} · {month(d.date)}</p>
+            <p>{d.description}</p>
+            {d.links.length > 0 && (
+              <p class="result">{d.links.map((k) => <a href={k.href} class="mr-4 inline-flex min-h-11 items-center">{k.label} →</a>)}</p>
+            )}
+          </article>
+        ))}
+      </div>
+      <p class="mt-4 mb-0">
+        <a href={withBase('/demos/', base)} class="inline-flex min-h-11 items-center font-semibold">See all {demos.length} demos →</a>
+        <span class="text-muted"> · </span>
+        <a href={withBase('/', base)} class="inline-flex min-h-11 items-center font-semibold">Follow the journey →</a>
+      </p>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <ol class="timeline">
+        {[now, ...main].map((w) => (
+          <li>
+            <h3>{w.position} · {w.name}</h3>
+            <div class="when">{month(w.startDate)} – {w.endDate ? month(w.endDate) : 'Present'}{w.location && ` · ${w.location}`}</div>
+            {w.keywords && <p class="stack">{w.keywords.join(' · ')}</p>}
+            <ul>{w.highlights.map((h) => <li>{h}</li>)}</ul>
           </li>
         ))}
-      </ul>
+        <li>
+          <h3>Earlier · Beijing</h3>
+          <div class="when">{earlier.at(-1)?.startDate} – {earlier[0]?.endDate}</div>
+          <p class="stack">C++ · Python · Java · Linux · performance tuning</p>
+          <ul>{earlier.map((w) => <li><strong>{w.name}</strong>, {w.position} · {years(w.startDate, w.endDate)}</li>)}</ul>
+        </li>
+      </ol>
+      <p class="edu">
+        <strong>Education:</strong> {profile.education.map((e) => `${e.studyType}, ${e.area}`).join(', and ')}, {profile.education[0].institution}.
+        <strong> Patent:</strong> {profile.awards.map((a) => `${a.title} (${a.awarder})`).join('; ')}.
+      </p>
     </section>
 
-    <section aria-labelledby="skills" class="flex flex-col gap-3">
-      <h2 id="skills" class={h2}>Skills</h2>
-      {doc.skills.map((s) => (
-        <p class="m-0"><span class="font-bold">{s.name}:</span> {s.keywords.join(', ')}</p>
-      ))}
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <div class="skills">
+        {profile.skills.map((s) => (
+          <div class="card"><h3>{s.name}</h3><ul class="tags">{s.keywords.map((k) => <li>{k}</li>)}</ul></div>
+        ))}
+      </div>
     </section>
 
-    <section aria-labelledby="patent" class="flex flex-col gap-2">
-      <h2 id="patent" class={h2}>Patent and education</h2>
-      {doc.awards.map((a) => <p class="m-0">{a.title} ({a.awarder})</p>)}
-      {doc.education.map((e) => <p class="m-0">{e.studyType}, {e.area}, {e.institution}</p>)}
-    </section>
-
-    <section aria-labelledby="links" class="flex flex-col gap-1">
-      <h2 id="links" class={h2}>For AI agents</h2>
-      <p class="m-0 text-muted">The same profile, machine-readable. As of {doc.meta.lastModified}.</p>
-      <div class="flex flex-wrap gap-x-5">
-        <a href={withBase('/profile.json', base)} class={link}>JSON Resume</a>
-        <a href={withBase('/profile.md', base)} class={link}>Markdown</a>
-        <a href={withBase('/llms.txt', base)} class={link}>llms.txt</a>
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p class="section-sub">Links only. For AI agents, the same profile is machine-readable (as of {doc.meta.lastModified}).</p>
+      <div class="contact-links">
+        <a href={LINKEDIN} class="min-h-11">LinkedIn</a>
+        {basics.profiles.filter((p) => p.network !== 'LinkedIn').map((p) => <a href={p.url} class="min-h-11">{profileName(p)}</a>)}
+        <a href={withBase('/profile.json', base)} class="min-h-11">JSON Resume</a>
+        <a href={withBase('/profile.md', base)} class="min-h-11">Markdown</a>
+        <a href={withBase('/llms.txt', base)} class="min-h-11">llms.txt</a>
       </div>
     </section>
   </div>
 </Layout>
+
+<script>
+  // The island map from the old profile site: serpentine grid, a dotted trail between islands, and skill filters.
+  const map = document.getElementById('level-map')!;
+  const list = map.querySelector<HTMLElement>('.islands')!;
+  const levels = [...list.querySelectorAll<HTMLElement>('.level')];
+  const svg = map.querySelector('svg')!;
+  const path = svg.querySelector('path')!;
+
+  function drawTrail() {
+    const box = map.getBoundingClientRect();
+    svg.setAttribute('width', String(box.width));
+    svg.setAttribute('height', String(box.height));
+    const pts = levels.map((lv) => {
+      const r = lv.querySelector('.node')!.getBoundingClientRect();
+      return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
+    });
+    let d = `M${pts[0].x} ${pts[0].y}`;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      if (Math.abs(a.y - b.y) < 4) {
+        d += ` Q${(a.x + b.x) / 2} ${a.y + (i % 2 ? -36 : 36)} ${b.x} ${b.y}`; // same row: gentle wave
+      } else {
+        const dy = b.y - a.y; // row change: swing out around the edge
+        const bulge = Math.abs(a.x - b.x) < 40 ? (a.x > box.width / 2 ? 1 : -1) * 90 : 0;
+        d += ` C${a.x + bulge} ${a.y + dy * 0.55} ${b.x + bulge} ${b.y - dy * 0.55} ${b.x} ${b.y}`;
+      }
+    }
+    path.setAttribute('d', d);
+  }
+
+  function layout() {
+    const w = list.clientWidth;
+    const cols = w >= 880 ? 3 : w >= 560 ? 2 : 1;
+    list.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+    levels.forEach((lv, i) => {
+      const row = Math.floor(i / cols), pos = i % cols;
+      lv.style.gridRow = String(row + 1);
+      lv.style.gridColumn = String((row % 2 === 0 ? pos : cols - 1 - pos) + 1); // serpentine
+      lv.classList.toggle('offset-l', cols === 1 && i % 2 === 0);
+      lv.classList.toggle('offset-r', cols === 1 && i % 2 === 1);
+    });
+    drawTrail();
+  }
+
+  layout();
+  addEventListener('resize', layout);
+  addEventListener('load', drawTrail);
+
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.filters .chip')];
+  for (const chip of chips) {
+    chip.addEventListener('click', () => {
+      const f = chip.dataset.filter!;
+      for (const c of chips) c.setAttribute('aria-pressed', String(c === chip));
+      for (const lv of levels) lv.classList.toggle('locked', f !== 'all' && !lv.dataset.tags!.split('|').includes(f));
+    });
+  }
+</script>

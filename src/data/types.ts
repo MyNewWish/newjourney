@@ -74,9 +74,14 @@ export interface Profile {
     location: { city: string; region: string; countryCode: string };
     profiles: { network: string; username: string; url: string }[];
   };
-  work: { name: string; position: string; url?: string; location?: string; startDate: string; endDate?: string; summary?: string; highlights: string[] }[];
-  projects: { name: string; description: string; url?: string; startDate?: string; endDate?: string; keywords?: string[] }[];
+  work: { name: string; position: string; url?: string; location?: string; startDate: string; endDate?: string; summary?: string; highlights: string[]; keywords?: string[] }[];
+  // The career map's islands, newest first. world: 0 Before Microsoft, 1 Windows, 2 Full stack, 3 AI agents, 4 AI studio.
+  projects: { name: string; description: string; url?: string; startDate?: string; endDate?: string; keywords: string[]; world: 0 | 1 | 2 | 3 | 4; current?: boolean; links?: { label: string; href: string }[] }[];
   skills: { name: string; keywords: string[] }[];
   education: { institution: string; studyType: string; area: string }[];
   awards: { title: string; awarder: string; summary?: string }[];
+  // Page-only extras (not JSON Resume fields): the hero line, the impact stats and the Selected work cards.
+  headline: string;
+  impact: { value: string; label: string }[];
+  highlights: { title: string; context: string; tags: string[]; body: string; result: string; url?: string; urlLabel?: string }[];
 }

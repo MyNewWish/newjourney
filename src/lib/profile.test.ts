@@ -14,10 +14,13 @@ const tiny: Profile = {
     profiles: [{ network: 'LinkedIn', username: 'ada', url: 'https://www.linkedin.com/in/ada' }],
   },
   work: [{ name: 'Acme', position: 'Dev', startDate: '2020-01', endDate: '2021-02', highlights: ['Shipped X.'] }],
-  projects: [{ name: 'Old thing', description: 'Before.', url: 'https://old.example', startDate: '2019' }],
+  projects: [{ name: 'Old thing', description: 'Before.', url: 'https://old.example', startDate: '2019', keywords: ['C++'], world: 1 }],
   skills: [{ name: 'Core', keywords: ['TypeScript', 'Python'] }],
   education: [{ institution: 'Uni', studyType: 'M.S.', area: 'CS' }],
   awards: [{ title: 'Patent X', awarder: 'Acme' }],
+  headline: 'I build things.',
+  impact: [],
+  highlights: [],
 };
 const doc = profileDocument(tiny, demos, '2026-12-13');
 

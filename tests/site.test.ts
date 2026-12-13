@@ -345,7 +345,7 @@ describe('accessibility', () => {
   it('uses only real links and buttons for clickable things, each at least 44px tall', () => {
     for (const { path, html } of pages()) {
       expect(html, path).not.toMatch(/role="button"|onclick=|tabindex="[0-9]/);
-      const clickables = html.match(/<(a|button)\b[^>]*>/g) ?? [];
+      const clickables = html.replace(/<script\b.*?<\/script>/gs, '').match(/<(a|button)\b[^>]*>/g) ?? [];
       expect(clickables.filter((tag) => !/\b(min-h-11|size-11)\b/.test(tag)), path).toEqual([]);
       const pointers = html.match(/<(?!a\b|button\b)\w+[^>]*\bcursor-pointer\b[^>]*>/g) ?? [];
       expect(pointers, path).toEqual([]);
@@ -541,13 +541,15 @@ describe.each(['production', 'ghpages'] as const)('profile and demos on %s', (ta
     expect(read(target, 'demos/index.html')).toMatch(new RegExp(`href="${prefix}/demos/"[^>]*aria-current="page"`));
   });
 
-  it('builds /profile/ standalone, with a ProfilePage and every section', () => {
+  it('builds /profile/ standalone in the old profile design, with a ProfilePage and every section', () => {
     const page = read(target, 'profile/index.html');
     expect(jsonLdTypes(page)).toContain('ProfilePage');
     expect(page).not.toContain('id="hud"');
     expect(page).not.toContain('aria-label="Views"');
-    for (const h of ['Now: MyNewWish LLC', 'Experience', 'Selected work', 'Skills', 'Patent and education', 'For AI agents'])
-      expect(text(page)).toContain(h);
+    const h2s = [...page.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map((m) => m[1]);
+    expect(h2s).toEqual(['Level select', 'Impact at a glance', 'Selected work', 'Now: MyNewWish LLC', 'Experience', 'Skills', 'Contact']);
+    expect(page.match(/class="level w\d/g)).toHaveLength(9);
+    expect(page).toContain('href="https://learn.microsoft.com/en-us/copilot/manage/workforce-insights-agent"');
     expect(page).toContain(`href="${prefix}/demos/"`);
   });
 
