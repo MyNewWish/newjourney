@@ -2,9 +2,14 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
+import { targetConfig } from './src/lib/seo.ts';
+
+// DEPLOY_TARGET=production (default) | ghpages sets the site URL and base path (spec Section 2).
+const { site, base } = targetConfig(process.env.DEPLOY_TARGET);
 
 export default defineConfig({
-  site: 'https://newjourney.mynewwish.com',
+  site,
+  base,
   output: 'static',
   integrations: [react()],
   vite: { plugins: [tailwindcss()] },

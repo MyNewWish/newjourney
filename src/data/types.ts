@@ -29,6 +29,22 @@ export interface SiteSettings {
   startingInventory: { name: string; note: string }[]; // owned before Day 0, $0 counted
 }
 
+export type Category = 'ai-tools' | 'company-legal' | 'domain-web' | 'publishing' | 'traps';
+
+// Income uses the same shape as a charge, without a category.
+export interface Income {
+  date: string; // ISO yyyy-mm-dd
+  item: string;
+  amount: number; // dollars, to the cent
+  level?: string; // slug
+  status?: 'paid' | 'refund-pending' | 'refunded' | 'refund-denied'; // missing means paid
+  recurring?: { every: 'month' | 'year'; next?: string }; // hint only, never added to totals
+}
+
+export interface Charge extends Income {
+  category: Category;
+}
+
 // Hand-entered achievement: earned once it has a date (or its progress reaches the target).
 export interface Achievement {
   mark: string; // short text on the badge disc, e.g. 'LLC'

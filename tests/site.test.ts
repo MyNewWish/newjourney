@@ -1,18 +1,46 @@
 import { execSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { levels } from '../src/data/levels';
 
-const readBuiltHtml = (path: string) => readFileSync(`dist/${path}index.html`, 'utf8');
+const PROD = 'https://newjourney.mynewwish.com';
+const OUT = { production: 'dist', ghpages: 'dist-ghpages' } as const;
+type Target = keyof typeof OUT;
+
+const build = (target: Target) =>
+  execSync(`npx astro build --outDir ${OUT[target]}`, {
+    stdio: 'inherit',
+    // Vitest puts BASE_URL=/ in process.env, which would override Astro's base in the child build.
+    // Offline: repos and videos come from the committed snapshot in src/data/cache/.
+    env: { ...process.env, BASE_URL: undefined, DEPLOY_TARGET: target, NEWJOURNEY_OFFLINE: '1' },
+  });
+const read = (target: Target, file: string) => readFileSync(`${OUT[target]}/${file}`, 'utf8');
+const readBuiltHtml = (path: string) => read('production', `${path}index.html`);
+// Every built page as its URL path ('/', '/levels/x/', ...).
+const pagePaths = (target: Target) =>
+  readdirSync(OUT[target], { recursive: true, encoding: 'utf8' })
+    .map((f) => f.replace(/\\/g, '/'))
+    .filter((f) => f.endsWith('index.html'))
+    .map((f) => `/${f.slice(0, -'index.html'.length)}`)
+    .sort();
+const attr = (html: string, pattern: RegExp) => html.match(pattern)?.[1];
+const jsonLdTypes = (html: string) =>
+  [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
+    .flatMap((m) => [JSON.parse(m[1])].flat())
+    .map((n: { '@type': string }) => n['@type']);
+
 const numbered = levels.filter((l) => l.type !== 'goal');
+
+beforeAll(() => {
+  build('production');
+  build('ghpages');
+}, 360_000);
 
 describe('built site', () => {
   let home = '';
   beforeAll(() => {
-    // Offline: repos and videos come from the committed snapshot in src/data/cache/.
-    execSync('npx astro build', { stdio: 'inherit', env: { ...process.env, NEWJOURNEY_OFFLINE: '1' } });
     home = readBuiltHtml('');
-  }, 180_000);
+  });
 
   it.each(numbered.map((l) => [l.slug, l.title]))('has a level page and a home link for %s', (slug, title) => {
     expect(existsSync(`dist/levels/${slug}/index.html`)).toBe(true);
@@ -28,7 +56,7 @@ describe('built site', () => {
 
   it('shows the current World open and past Worlds collapsed, with their level text still in the HTML', () => {
     expect(home).toContain('World · Dec 7–13');
-    expect(home.match(/aria-expanded="false"/g)).toHaveLength(3);
+    expect(home.match(/class="world-toggle[^>]*aria-expanded="false"/g)).toHaveLength(3);
     expect(home).toContain('Laid off from Microsoft');
   });
 
@@ -38,9 +66,69 @@ describe('built site', () => {
     expect(home).toContain('Starting inventory');
   });
 
+  const IDEAS = 'href="https://github.com/MyNewWish/newjourney/issues?q=is%3Aissue+label%3Aidea"';
+  const REPO = 'href="https://github.com/MyNewWish/newjourney"';
+  const enc = encodeURIComponent;
+
+  it('has the top navigation, share menu and Your ideas section on home', () => {
+    expect(home).toContain('href="https://licanhuadev.github.io/profile/"');
+    expect(home).toContain(IDEAS);
+    expect(home).toContain(REPO);
+    expect(home).toContain('href="https://www.linkedin.com/in/licanhua"');
+    expect(home).toContain('Share this journey');
+    const url = enc('https://newjourney.mynewwish.com/');
+    expect(home).toContain(`href="https://www.linkedin.com/sharing/share-offsite/?url=${url}"`);
+    expect(home).toContain(`href="https://twitter.com/intent/tweet?url=${url}&amp;text=Laid%20off%20from%20Microsoft%2C`);
+    expect(home).toContain(`href="https://www.facebook.com/sharer/sharer.php?u=${url}"`);
+    expect(home).toContain('What should MyNewWish build next?');
+    expect(home).toContain('href="https://github.com/MyNewWish/newjourney/issues/new?labels=idea&amp;template=idea.yml"');
+    expect(home).toContain('See all ideas');
+    expect(home.indexOf('YOUR IDEAS')).toBeLessThan(home.indexOf('<footer'));
+    expect(home).toContain('Canhua Li · MyNewWish LLC · Built in public with Claude Code');
+  });
+
+  it('has the compact bar with HUD numbers and Share level on a level page, sharing its production URL', () => {
+    const page = readBuiltHtml('levels/enrolled-in-claude-pro/');
+    expect(page).toMatch(/Day \d+/);
+    expect(page).toContain('$530.87');
+    expect(page).toContain(IDEAS);
+    expect(page).toContain(REPO);
+    expect(page).toContain('Share level');
+    expect(page).not.toContain('Hire me<');
+    const url = enc('https://newjourney.mynewwish.com/levels/enrolled-in-claude-pro');
+    expect(page).toContain(`href="https://www.linkedin.com/sharing/share-offsite/?url=${url}"`);
+    expect(page).toContain(`href="https://www.facebook.com/sharer/sharer.php?u=${url}"`);
+  });
+
+  it('shows the HUD tiles from the ledger, with Day N and the build date', () => {
+    const hud = home.slice(home.indexOf('id="hud"'));
+    expect(hud).toContain('$530.87');
+    expect(hud).toContain('incl. $25.00 refund pending');
+    expect(hud).toMatch(/<span[^>]*data-day-n[^>]*>\d+<\/span>/);
+    expect(hud).toContain('Earned');
+    expect(hud).toContain('$0');
+    expect(hud).toContain('Achievements');
+    expect(hud).toMatch(/updated [A-Z][a-z]{2} \d{1,2}, \d{4}/);
+  });
+
+  it('toggles the category breakdown from Spent, with Traps in the trap color', () => {
+    expect(home).toMatch(/<button[^>]*aria-expanded="false"[^>]*aria-controls="cost-breakdown"/);
+    const breakdown = home.slice(home.indexOf('id="cost-breakdown"'));
+    expect(breakdown).toMatch(/Company &amp; legal[\s\S]*\$282\.37/);
+    expect(breakdown).toMatch(/Traps[\s\S]*background: #b54708[\s\S]*\$25\.00/);
+  });
+
+  it('shows what each World and level cost', () => {
+    expect(home).toContain('$50.00 spent');
+    expect(home).toContain('$363.99 spent');
+    expect(home).toContain('−$94.82');
+    expect(home).toContain('−$25.00 · refund pending');
+  });
+
   it('has no emoji', () => {
     expect(home).not.toMatch(/\p{Extended_Pictographic}/u);
     expect(readBuiltHtml('achievements/')).not.toMatch(/\p{Extended_Pictographic}/u);
+    expect(readBuiltHtml('lessons/')).not.toMatch(/\p{Extended_Pictographic}/u);
   });
 
   it('shows repos from the snapshot as coins in the current World', () => {
@@ -60,7 +148,149 @@ describe('built site', () => {
     expect(page).not.toContain('iv-studio'); // a fork
     expect(page).not.toContain('blank-app'); // created before Day 0
     expect(page).toContain('https://www.youtube.com/watch?v=');
-    // The HUD achievements tile shows the earned count on both pages.
-    for (const html of [page, home]) expect(html).toMatch(new RegExp(`data-achievements-earned>${earned}<`));
+    // The HUD tile on home and the compact bar on level pages show the earned count.
+    expect(home).toMatch(new RegExp(`data-achievements-earned>${earned}<`));
+    expect(readBuiltHtml('levels/enrolled-in-claude-pro/')).toMatch(new RegExp(`<b[^>]*>${earned}</b> badges`));
+  });
+
+  it.each([
+    ['', 'Timeline'],
+    ['lessons/', 'Lessons'],
+    ['achievements/', 'Achievements'],
+  ])('tabs link to their routes and mark the current one on /%s', (path, current) => {
+    const nav = readBuiltHtml(path).match(/<nav aria-label="Views".*?<\/nav>/s)?.[0] ?? '';
+    expect(nav).toMatch(/href="\/"[^>]*>\s*Timeline/);
+    expect(nav).toMatch(/href="\/lessons"[^>]*>\s*Lessons/);
+    expect(nav).toMatch(/href="\/achievements"[^>]*>\s*Achievements/);
+    expect(nav.match(/aria-current="page"/g)).toHaveLength(1);
+    expect(nav).toMatch(new RegExp(`aria-current="page"[^>]*>\\s*${current}`));
+  });
+
+  describe('/lessons', () => {
+    let page = '';
+    beforeAll(() => {
+      page = readBuiltHtml('lessons/');
+    });
+
+    it('shows every topic in the fixed order with its count, empty topics included', () => {
+      const headings = [...page.slice(0, page.indexOf('YOUR IDEAS')).matchAll(/<h2[^>]*>(.*?)<\/h2>/gs)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+      expect(headings).toEqual([
+        'AI tools · 2 lessons',
+        'Starting a business · 2 lessons',
+        'Content creation · 1 lesson',
+        'Job search · 2 lessons',
+        'Money · 1 lesson',
+      ]);
+    });
+
+    it('links each lesson back to its level', () => {
+      expect(page).toMatch(
+        /A Washington LLC costs \$200 to file online\.[\s\S]*?href="\/levels\/filed-mynewwish-llc"[^>]*>\s*From level \d+ · Cleared: Filed MyNewWish LLC →/,
+      );
+    });
+  });
+});
+
+describe.each(['production', 'ghpages'] as const)('SEO on %s', (target) => {
+  const pages = () => pagePaths(target).map((path) => ({ path, html: read(target, `${path.slice(1)}index.html`) }));
+
+  it('builds home, every level page and a hub page per World', () => {
+    const paths = pagePaths(target);
+    expect(paths).toContain('/');
+    for (const l of numbered) expect(paths).toContain(`/levels/${l.slug}/`);
+    expect(paths).toContain('/worlds/2026-w50/');
+    expect(paths).toContain('/worlds/2026-10/');
+  });
+
+  it('gives every page a unique title and description, a production canonical URL, and OG and Twitter tags', () => {
+    const titles = new Set<string>();
+    const descriptions = new Set<string>();
+    for (const { path, html } of pages()) {
+      const title = attr(html, /<title>(.*?)<\/title>/s);
+      const description = attr(html, /<meta name="description" content="([^"]*)"/);
+      expect(title, path).toBeTruthy();
+      expect(description, path).toBeTruthy();
+      titles.add(title!);
+      descriptions.add(description!);
+      expect(attr(html, /<link rel="canonical" href="([^"]*)"/), path).toBe(PROD + path);
+      expect(attr(html, /<meta property="og:url" content="([^"]*)"/), path).toBe(PROD + path);
+      expect(attr(html, /<meta property="og:title" content="([^"]*)"/), path).toBe(title);
+      expect(html, path).toMatch(/<meta property="og:description" content="[^"]+"/);
+      expect(html, path).toMatch(/<meta property="og:type" content="(website|article)"/);
+      expect(html, path).toMatch(/<meta name="twitter:card" content="summary(_large_image)?"/);
+      expect(html, path).toMatch(/<meta name="twitter:title" content="[^"]+"/);
+    }
+    expect(titles.size).toBe(pages().length);
+    expect(descriptions.size).toBe(pages().length);
+  });
+
+  it('uses the agreed home title', () => {
+    expect(read(target, 'index.html')).toContain(
+      '<title>Laid Off from Microsoft → Building MyNewWish: A Real Restart Journey | Canhua Li</title>',
+    );
+  });
+
+  it("uses each level's seo fields", () => {
+    for (const l of numbered) {
+      const html = read(target, `levels/${l.slug}/index.html`);
+      expect(html).toContain(`<title>${l.seo.title}</title>`);
+      expect(attr(html, /<meta name="description" content="([^"]*)"/)).toBe(l.seo.description);
+    }
+  });
+
+  it('has Person and Organization JSON-LD everywhere, plus a BlogPosting on level pages', () => {
+    for (const { path, html } of pages()) {
+      const types = jsonLdTypes(html);
+      expect(types, path).toEqual(expect.arrayContaining(['Person', 'Organization']));
+      expect(types.includes('BlogPosting'), path).toBe(path.startsWith('/levels/'));
+    }
+  });
+
+  it(target === 'production' ? 'is indexable' : 'carries noindex on every page', () => {
+    for (const { path, html } of pages()) {
+      expect(/<meta name="robots" content="noindex/.test(html), path).toBe(target === 'ghpages');
+    }
+  });
+
+  it(
+    target === 'production' ? 'has sitemap.xml, robots.txt and RSS' : 'has no sitemap, robots.txt or RSS',
+    () => {
+      const files = ['sitemap.xml', 'robots.txt', 'rss.xml'];
+      expect(files.map((f) => existsSync(`${OUT[target]}/${f}`))).toEqual(files.map(() => target === 'production'));
+    },
+  );
+
+  it(target === 'production' ? 'links without a base path' : 'applies the /newjourney/ base path to links', () => {
+    const prefix = target === 'ghpages' ? '/newjourney' : '';
+    expect(read(target, 'index.html')).toContain(`href="${prefix}/levels/${numbered[0].slug}"`);
+    for (const { path, html } of pages()) {
+      const rootLinks = html.match(/(href|src)="\/[^"]*"/g) ?? [];
+      expect(rootLinks.filter((l) => !l.includes(`="${prefix}/`)), path).toEqual([]);
+      if (target === 'production') expect(rootLinks.filter((l) => l.includes('="/newjourney/')), path).toEqual([]);
+    }
+  });
+});
+
+describe('production feeds', () => {
+  it('lists every page in sitemap.xml at its production URL', () => {
+    const locs = [...read('production', 'sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]).sort();
+    expect(locs).toEqual(pagePaths('production').map((p) => PROD + p));
+  });
+
+  it('points robots.txt at the sitemap', () => {
+    expect(read('production', 'robots.txt')).toContain(`Sitemap: ${PROD}/sitemap.xml`);
+  });
+
+  it('has one RSS item per level', () => {
+    const rss = read('production', 'rss.xml');
+    expect(rss.match(/<item>/g)).toHaveLength(numbered.length);
+    for (const l of numbered) expect(rss).toContain(`<link>${PROD}/levels/${l.slug}/</link>`);
+  });
+
+  it('links the RSS feed from pages', () => {
+    expect(read('production', 'index.html')).toContain(
+      `<link rel="alternate" type="application/rss+xml" title="New Journey · Canhua Li" href="/rss.xml"`,
+    );
+    expect(read('ghpages', 'index.html')).not.toContain('application/rss+xml');
   });
 });

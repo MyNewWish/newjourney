@@ -1,0 +1,79 @@
+---
+import { shareLinks } from '../lib/links';
+
+interface Props {
+  url: string; // production URL to share
+  title: string;
+  text: string; // X prefilled text
+  label: string; // button text: 'Share' or 'Share level'
+  compact?: boolean;
+}
+const { url, title, text, label, compact } = Astro.props;
+const links = shareLinks(url, text);
+const item = 'flex min-h-11 items-center rounded-lg px-2.5 font-semibold text-ink no-underline hover:bg-[#f3f1ec]';
+---
+
+<div class="share relative" data-url={url} data-title={title} data-text={text}>
+  <button
+    type="button"
+    class:list={[
+      'inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] border border-[#d8d4ca] bg-surface font-semibold text-ink',
+      compact ? 'min-h-9 px-3 py-1.5' : 'min-h-11 px-3.5 py-2',
+    ]}
+    aria-expanded="false"
+    aria-haspopup="true"
+  >
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7" /><path d="M16 6l-4-4-4 4" /><path d="M12 2v13" />
+    </svg>
+    <span data-label>{label}</span>
+  </button>
+  <div
+    class="absolute top-[calc(100%+8px)] right-0 z-30 flex w-60 flex-col rounded-card border border-line bg-surface p-2 shadow-[0_12px_32px_rgba(0,0,0,0.14)]"
+    hidden
+  >
+    <div class="px-2.5 pt-1.5 pb-2 text-[13px] text-muted">Share this journey</div>
+    <a class={item} href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+    <a class={item} href={links.x} target="_blank" rel="noopener">X</a>
+    <a class={item} href={links.facebook} target="_blank" rel="noopener">Facebook</a>
+    <button type="button" class:list={[item, 'mt-1 cursor-pointer border-0 bg-[#f3f1ec] text-left']} data-copy>Copy link</button>
+  </div>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('.share')) {
+    const button = root.querySelector('button')!;
+    const menu = button.nextElementSibling as HTMLElement;
+    const copy = root.querySelector<HTMLButtonElement>('[data-copy]')!;
+    const { url, title, text } = root.dataset;
+
+    const setOpen = (open: boolean) => {
+      menu.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      if (open) copy.textContent = 'Copy link';
+    };
+    const close = () => {
+      if (menu.hidden) return;
+      setOpen(false);
+      button.focus();
+    };
+
+    button.addEventListener('click', async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text, url });
+          return;
+        } catch (e) {
+          if ((e as Error).name === 'AbortError') return; // user closed the native sheet
+        }
+      }
+      setOpen(menu.hidden === true);
+    });
+    copy.addEventListener('click', async () => {
+      const ok = await navigator.clipboard.writeText(url!).then(() => true, () => false);
+      copy.textContent = ok ? 'Link copied' : 'Copy failed';
+    });
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && close());
+    document.addEventListener('click', (e) => !root.contains(e.target as Node) && close());
+  }
+</script>

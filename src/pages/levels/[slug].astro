@@ -1,23 +1,39 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import Layout from '../../layouts/Layout.astro';
+import CompactBar from '../../components/CompactBar.astro';
 import { levels } from '../../data/levels';
 import { site } from '../../data/site';
 import { buildJourney, type NumberedLevel } from '../../lib/journey';
 import { formatDate } from '../../lib/format';
+import { blogPostingJsonLd } from '../../lib/seo';
+import { PRODUCTION } from '../../lib/links';
+import { ledger } from '../../data/ledger';
+import { income } from '../../data/income';
+import { buildMoney, type Money } from '../../lib/money';
+import { usd } from '../../lib/format';
+import { earnedBadges } from '../../data/automatic';
 
-export const getStaticPaths = (() =>
-  buildJourney({ site, levels }, new Date()).levels.map((level) => ({
+export const getStaticPaths = (() => {
+  const journey = buildJourney({ site, levels }, new Date());
+  return journey.levels.map((level) => ({
     params: { slug: level.slug },
-    props: { level },
-  }))) satisfies GetStaticPaths;
+    props: { level, day: journey.day, money: buildMoney({ startDate: site.startDate, ledger, income }, journey) },
+  }));
+}) satisfies GetStaticPaths;
 
-const { level } = Astro.props as { level: NumberedLevel };
+const { level, day, money } = Astro.props as { level: NumberedLevel; day: number; money: Money };
+const hud = [{ value: `Day ${day}` }, { value: usd(money.spent.amount), label: 'spent' }, { value: usd(money.earned), label: 'earned' }, { value: String(earnedBadges), label: 'badges' }];
 // shortcut: body rendered as plain paragraphs, upgrade to a markdown renderer when bodies use markdown syntax
 const paragraphs = level.body.split(/\n\s*\n/);
 ---
 
-<Layout title={level.seo.title} description={level.seo.description}>
+<Layout title={level.seo.title} description={level.seo.description} ogType="article" jsonLd={blogPostingJsonLd(level)} ideas={false}>
+  <CompactBar
+    slot="header"
+    hud={hud}
+    share={{ url: `${PRODUCTION}/levels/${level.slug}`, title: level.seo.title, text: `Level ${level.number}: ${level.title}` }}
+  />
   <article>
     <p class="text-sm text-[#5d6170]">
       Level {level.number} · <time datetime={level.date}>{formatDate(level.date)}</time>
