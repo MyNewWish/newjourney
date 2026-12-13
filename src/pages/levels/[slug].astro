@@ -3,6 +3,8 @@ import type { GetStaticPaths } from 'astro';
 import Layout from '../../layouts/Layout.astro';
 import CompactBar from '../../components/CompactBar.astro';
 import Video from '../../components/Video.astro';
+import SharePreview from '../../components/SharePreview.astro';
+import { levelCardText, levelImagePath } from '../../lib/shareImage';
 import { levels } from '../../data/levels';
 import { site } from '../../data/site';
 import { ledger } from '../../data/ledger';
@@ -37,7 +39,7 @@ const base = import.meta.env.BASE_URL;
 const card = 'rounded-card border border-line bg-surface px-4 py-3 text-ink no-underline';
 ---
 
-<Layout title={level.seo.title} description={level.seo.description} ogType="article" jsonLd={blogPostingJsonLd(level)} ideas={false}>
+<Layout title={level.seo.title} description={level.seo.description} ogType="article" image={levelImagePath(level.slug)} jsonLd={blogPostingJsonLd(level)} ideas={false}>
   <CompactBar
     slot="header"
     hud={hud}
@@ -127,6 +129,7 @@ const card = 'rounded-card border border-line bg-surface px-4 py-3 text-ink no-u
           }
         </dl>
       </div>
+      <SharePreview slug={level.slug} alt={Object.values(levelCardText(level, money.spent.amount)).join('. ')} />
       <a href={LINKEDIN} class="rounded-xl bg-accent px-4 py-3.5 text-center font-semibold text-white no-underline">
         Hiring an AI engineer? Let's talk
       </a>

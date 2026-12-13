@@ -333,7 +333,27 @@ describe.each(['production', 'ghpages'] as const)('SEO on %s', (target) => {
     },
   );
 
-  it(target === 'production' ? 'links without a base path' : 'applies the /newjourney/ base path to links', () => {
+  it('gives every page a large production share image that exists in the build, its own one on level pages', () => {
+    for (const { path, html } of pages()) {
+      const image = attr(html, /<meta property="og:image" content="([^"]*)"/);
+      const own = path.startsWith('/levels/') ? `/og/levels/${path.split('/')[2]}.png` : '/og/home.png';
+      expect(image, path).toBe(PROD + own);
+      expect(attr(html, /<meta name="twitter:image" content="([^"]*)"/), path).toBe(image);
+      expect(attr(html, /<meta name="twitter:card" content="([^"]*)"/), path).toBe('summary_large_image');
+      const png = readFileSync(`${OUT[target]}${own}`);
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)], path).toEqual([1200, 630]); // PNG IHDR width, height
+    }
+  });
+
+  it('previews its own share image in the level page side column', () => {
+    const prefix = target === 'ghpages' ? '/newjourney' : '';
+    for (const l of numbered) {
+      const aside = read(target, `levels/${l.slug}/index.html`).match(/<aside.*?<\/aside>/s)?.[0] ?? '';
+      expect(aside, l.slug).toMatch(new RegExp(`<img[^>]*src="${prefix}/og/levels/${l.slug}\\.png"[^>]*alt="[^"]+"`));
+    }
+  });
+
+  it(target === 'production' ? 'links without a base path': 'applies the /newjourney/ base path to links', () => {
     const prefix = target === 'ghpages' ? '/newjourney' : '';
     expect(read(target, 'index.html')).toContain(`href="${prefix}/levels/${numbered[0].slug}"`);
     for (const { path, html } of pages()) {
