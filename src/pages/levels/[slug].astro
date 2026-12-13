@@ -7,18 +7,21 @@ import { site } from '../../data/site';
 import { buildJourney, type NumberedLevel } from '../../lib/journey';
 import { formatDate } from '../../lib/format';
 import { PRODUCTION } from '../../lib/links';
+import { ledger } from '../../data/ledger';
+import { income } from '../../data/income';
+import { buildMoney, type Money } from '../../lib/money';
+import { usd } from '../../lib/format';
 
 export const getStaticPaths = (() => {
   const journey = buildJourney({ site, levels }, new Date());
   return journey.levels.map((level) => ({
     params: { slug: level.slug },
-    props: { level, day: journey.day },
+    props: { level, day: journey.day, money: buildMoney({ startDate: site.startDate, ledger, income }, journey) },
   }));
 }) satisfies GetStaticPaths;
 
-const { level, day } = Astro.props as { level: NumberedLevel; day: number };
-// shortcut: only Day N and Earned ($0 today, spec Section 6) inline, add Spent and Achievements when the HUD data lands
-const hud = [{ value: `Day ${day}` }, { value: '$0', label: 'earned' }];
+const { level, day, money } = Astro.props as { level: NumberedLevel; day: number; money: Money };
+const hud = [{ value: `Day ${day}` }, { value: usd(money.spent.amount), label: 'spent' }, { value: usd(money.earned), label: 'earned' }];
 // shortcut: body rendered as plain paragraphs, upgrade to a markdown renderer when bodies use markdown syntax
 const paragraphs = level.body.split(/\n\s*\n/);
 ---
