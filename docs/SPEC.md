@@ -18,10 +18,12 @@ real costs, real mistakes.
 | Item | Decision |
 |---|---|
 | URL | `https://newjourney.mynewwish.com` |
-| Repo | `MyNewWish/newjourney`, public |
-| Host | Cloudflare Pages, using its built-in Git integration (deploys on push to `main`, a preview for each PR) |
+| Repo | `MyNewWish/newjourney`, public. The default branch is **`master`**. |
+| Production | **Cloudflare Pages**, using Git integration with **`release`** as the production branch. Builds for other branches are turned off. It is served at `newjourney.mynewwish.com`. |
+| Promote | A manual GitHub Actions workflow, **"Promote to release"** (`workflow_dispatch`), fast-forwards `release` to `master`, and Cloudflare then deploys. No Cloudflare token is stored anywhere. `release` always equals what is live. |
+| Live preview | **GitHub Pages**, built by GitHub Actions from `master` on every push, **every 6 hours** (cron), and on manual dispatch. It is served at `mynewwish.github.io/newjourney/`. |
+| Build target | The environment variable `DEPLOY_TARGET=production\|ghpages` sets the Astro `site`/`base` (the `/newjourney/` prefix on GitHub Pages) and the SEO mode (Section 4). |
 | DNS | Domain registered at Squarespace, DNS on Cloudflare: a CNAME `newjourney` record pointing to the Pages project |
-| Daily rebuild | A GitHub Actions cron job (06:00 Pacific) calls a Cloudflare Pages deploy hook, plus a manual `workflow_dispatch` trigger. The hook URL is stored in Actions secrets and never committed. |
 | Analytics | Cloudflare Web Analytics: no cookies, no consent banner |
 | Contact | Links only: email, LinkedIn, GitHub, profile site. No backend. |
 
@@ -38,6 +40,7 @@ real costs, real mistakes.
 
 ## 4. SEO (from day one)
 
+- **Only production is indexed.** The GitHub Pages build adds `noindex` to every page, points every canonical URL at `https://newjourney.mynewwish.com/...`, and has no sitemap and no RSS feed.
 - Real static HTML for every page; all level text stays in the HTML even when a World is collapsed.
 - A unique `<title>`, meta description and canonical URL on every page. `sitemap.xml`, `robots.txt` and an RSS feed (one item per level).
 - Open Graph and Twitter tags, with a **share image generated for each level at build time** (a game-style "Level N cleared" card with HUD stats).
@@ -66,6 +69,8 @@ On the timeline, clicking a level opens its card in place and updates the URL to
 | 📅 Day N | Days since 2026-10-21 (Day 0). It is calculated in the browser, and the HTML holds the build-time value. |
 | 🪙 Earned | Income from own work only: business revenue, YouTube revenue, contract work. Excludes severance and benefits. It is $0 today, shown as "$0 — so far". |
 | 🏆 Achievements | Count of achievements |
+
+Freshness: 📅 Day N always counts up live in the browser. 💸, 🪙, 🏆 and the automatic data are frozen at build time and show a small "updated <build date>" note. On production that date is the last promote.
 
 Tabs below the HUD: **🗺️ Timeline | 📖 Lessons | 🏆 Achievements**.
 
@@ -195,4 +200,4 @@ Built-in mini-games, a Chinese translation, automatic subscriber counts (YouTube
 
 ## 14. Content workflow
 
-Claude drafts each level page and its lessons from these facts. Canhua edits them for voice before launch. Adding a level or charge later means editing one data file and pushing; the site rebuilds on push and every day.
+Claude drafts each level page and its lessons from these facts. Canhua edits them for voice before launch. Adding a level or charge later means editing one data file and pushing to `master`, which updates GitHub Pages within minutes. When the preview looks right, run "Promote to release" to update production.
