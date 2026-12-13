@@ -1,11 +1,17 @@
 ---
 import '../styles/global.css';
+import { canonicalUrl, jsonLdScript, siteJsonLd, targetConfig, withBase } from '../lib/seo';
 
 interface Props {
   title: string;
   description: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: object; // page-specific structured data, added to the site-wide Person and Organization
 }
-const { title, description } = Astro.props;
+const { title, description, ogType = 'website', jsonLd } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const { indexed } = targetConfig(process.env.DEPLOY_TARGET);
+const canonical = canonicalUrl(Astro.url.pathname, base);
 ---
 
 <!doctype html>
@@ -15,14 +21,25 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="canonical" href={canonical} />
+    {!indexed && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="New Journey · Canhua Li" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {indexed && <link rel="alternate" type="application/rss+xml" title="New Journey · Canhua Li" href="/rss.xml" />}
+    <script type="application/ld+json" set:html={jsonLdScript(jsonLd ? [...siteJsonLd(), jsonLd] : siteJsonLd())} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   </head>
   <body class="bg-paper text-ink leading-normal">
     <header class="mx-auto max-w-[1040px] px-6 pt-5 pb-2">
-      <a href="/" class="font-display text-lg font-bold text-ink no-underline">
+      <a href={withBase('/', base)} class="font-display text-lg font-bold text-ink no-underline">
         New Journey <span class="font-medium text-muted">· Canhua Li</span>
       </a>
     </header>
