@@ -1,0 +1,59 @@
+---
+// The level card overlay on the timeline: a native modal <dialog>, opened by LevelCardScript.
+import type { NumberedLevel } from '../lib/journey';
+import { TYPE_STYLE, dateLabel, dayLabel } from '../lib/format';
+import { levelLinks, viewsNote } from '../lib/story';
+import Video from './Video.astro';
+
+interface Props {
+  level: NumberedLevel;
+  cost?: string; // for example "$25.00 · refund pending"; filled in once the ledger exists
+}
+const { level, cost } = Astro.props;
+const t = TYPE_STYLE[level.type];
+const lesson = level.lessons?.[0];
+const button = 'inline-flex min-h-11 items-center rounded-[10px] px-3.5 text-sm font-semibold no-underline';
+---
+
+<dialog
+  data-card={level.slug}
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby={`card-title-${level.slug}`}
+  class="m-auto w-[calc(100%-32px)] max-w-[600px] rounded-[18px] border-0 bg-surface p-6 text-ink shadow-[0_20px_60px_rgba(0,0,0,0.25)] backdrop:bg-[rgba(20,22,28,0.45)]"
+>
+  <div class="flex flex-col gap-3.5">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2 text-[13px]">
+        <span class="rounded-full px-2 py-0.5 font-bold" style={`color: ${t.fg}; background: ${t.bg}`}>
+          Level {level.number} · {t.label}
+        </span>
+        <span class="text-muted"><time datetime={level.date}>{dateLabel(level)}</time> · Day {dayLabel(level)}</span>
+      </div>
+      <button
+        type="button"
+        data-close
+        aria-label="Close"
+        class="flex size-11 flex-none cursor-pointer items-center justify-center rounded-full border border-line bg-surface"
+      >
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <h2 id={`card-title-${level.slug}`} class="m-0 font-display text-[26px] leading-[1.2] font-bold">{level.title}</h2>
+    <p class="m-0 text-[#3d4150]">{level.body.split(/\n\s*\n/)[0]}</p>
+    {level.video && <Video video={level.video} title={level.title} note={viewsNote(level)} />}
+    {cost && <div class="rounded-[10px] bg-[#fdefe3] px-3 py-2.5 text-sm font-semibold text-[#8a3505]">This level cost {cost}</div>}
+    {
+      lesson && (
+        <div class="border-t border-line pt-3">
+          <div class="mb-1.5 text-[13px] font-bold text-muted">LESSON</div>
+          <div class="font-semibold">{lesson.text}</div>
+        </div>
+      )
+    }
+    <div class="flex flex-wrap gap-2.5">
+      {levelLinks(level).map((l) => <a href={l.href} class={`${button} border border-[#d8d4ca]`}>{l.label}</a>)}
+      <a href={`/levels/${level.slug}`} class={`${button} bg-accent text-white`}>Read the full story →</a>
+    </div>
+  </div>
+</dialog>

@@ -1,0 +1,44 @@
+---
+// All level cards for the timeline, plus the script that opens them in place of the level links.
+import type { NumberedLevel } from '../lib/journey';
+import LevelCard from './LevelCard.astro';
+
+interface Props {
+  levels: NumberedLevel[];
+}
+---
+
+{Astro.props.levels.map((level) => <LevelCard level={level} />)}
+
+<script>
+  // Opening pushes /levels/<slug>; closing (Escape, close button, Back) restores the previous URL
+  // and returns focus to the link that opened the card. Without JS the links go to the level pages.
+  let opener: HTMLElement | null = null;
+
+  const cardFor = (slug: string) => document.querySelector<HTMLDialogElement>(`dialog[data-card="${CSS.escape(slug)}"]`);
+
+  document.addEventListener('click', (e) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const target = e.target as Element;
+    if (target.closest('[data-close]')) return target.closest('dialog')?.close();
+    const link = target.closest<HTMLAnchorElement>('a[href^="/levels/"]');
+    if (!link || link.closest('dialog')) return;
+    const card = cardFor(link.pathname.split('/')[2]);
+    if (!card) return;
+    e.preventDefault();
+    opener = link;
+    history.pushState({ card: true }, '', link.pathname);
+    card.showModal();
+  });
+
+  for (const card of document.querySelectorAll<HTMLDialogElement>('dialog[data-card]')) {
+    card.addEventListener('close', () => {
+      if (history.state?.card) history.back();
+      opener?.focus();
+      opener = null;
+    });
+  }
+
+  // Back while a card is open closes it.
+  window.addEventListener('popstate', () => document.querySelector<HTMLDialogElement>('dialog[data-card][open]')?.close());
+</script>

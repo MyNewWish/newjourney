@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import LevelCards from '../components/LevelCards.astro';
 import { levels } from '../data/levels';
 import { site } from '../data/site';
 import { buildJourney } from '../lib/journey';
@@ -185,6 +186,8 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
       </ul>
     </section>
   </div>
+
+  <LevelCards levels={journey.levels} />
 </Layout>
 
 <script>
