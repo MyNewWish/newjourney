@@ -2,30 +2,39 @@
 import type { GetStaticPaths } from 'astro';
 import Layout from '../../layouts/Layout.astro';
 import CompactBar from '../../components/CompactBar.astro';
+import Video from '../../components/Video.astro';
 import { levels } from '../../data/levels';
 import { site } from '../../data/site';
-import { buildJourney, type NumberedLevel } from '../../lib/journey';
-import { formatDate } from '../../lib/format';
-import { blogPostingJsonLd } from '../../lib/seo';
-import { PRODUCTION } from '../../lib/links';
 import { ledger } from '../../data/ledger';
 import { income } from '../../data/income';
+import { buildJourney } from '../../lib/journey';
+import { levelNav, type LevelNav } from '../../lib/levelNav';
+import { TYPE_STYLE, costLabel, dayLabel, formatDate, usd } from '../../lib/format';
+import { TOPICS } from '../../lib/lessons';
+import { LINKEDIN, PRODUCTION } from '../../lib/links';
 import { buildMoney, type Money } from '../../lib/money';
-import { usd } from '../../lib/format';
+import { blogPostingJsonLd, withBase } from '../../lib/seo';
+import { bodyBlocks, levelLinks, readingMinutes, viewsNote } from '../../lib/story';
 import { earnedBadges } from '../../data/automatic';
 
 export const getStaticPaths = (() => {
   const journey = buildJourney({ site, levels }, new Date());
+  const money = buildMoney({ startDate: site.startDate, ledger, income }, journey);
   return journey.levels.map((level) => ({
     params: { slug: level.slug },
-    props: { level, day: journey.day, money: buildMoney({ startDate: site.startDate, ledger, income }, journey) },
+    props: { ...levelNav(journey, level.slug), day: journey.day, money },
   }));
 }) satisfies GetStaticPaths;
 
-const { level, day, money } = Astro.props as { level: NumberedLevel; day: number; money: Money };
+const { level, world, prev, next, day, money } = Astro.props as LevelNav & { day: number; money: Money };
 const hud = [{ value: `Day ${day}` }, { value: usd(money.spent.amount), label: 'spent' }, { value: usd(money.earned), label: 'earned' }, { value: String(earnedBadges), label: 'badges' }];
-// shortcut: body rendered as plain paragraphs, upgrade to a markdown renderer when bodies use markdown syntax
-const paragraphs = level.body.split(/\n\s*\n/);
+const cost = costLabel(money.levels[level.slug]);
+const t = TYPE_STYLE[level.type];
+const dates = level.endDate ? `${formatDate(level.date)} – ${formatDate(level.endDate)}` : formatDate(level.date);
+const topicLabel = (topic: string) => TOPICS.find((x) => x.topic === topic)?.label;
+const h2 = 'mt-3 mb-0 font-display text-[26px] font-bold';
+const base = import.meta.env.BASE_URL;
+const card = 'rounded-card border border-line bg-surface px-4 py-3 text-ink no-underline';
 ---
 
 <Layout title={level.seo.title} description={level.seo.description} ogType="article" jsonLd={blogPostingJsonLd(level)} ideas={false}>
@@ -34,11 +43,93 @@ const paragraphs = level.body.split(/\n\s*\n/);
     hud={hud}
     share={{ url: `${PRODUCTION}/levels/${level.slug}`, title: level.seo.title, text: `Level ${level.number}: ${level.title}` }}
   />
-  <article>
-    <p class="text-sm text-[#5d6170]">
-      Level {level.number} · <time datetime={level.date}>{formatDate(level.date)}</time>
-    </p>
-    <h1 class="text-3xl font-bold">{level.title}</h1>
-    {paragraphs.map((p) => <p class="mt-4">{p}</p>)}
-  </article>
+  <div class="flex flex-wrap items-start gap-10 text-[17px] leading-relaxed">
+    <article class="flex min-w-0 flex-[999_1_560px] flex-col gap-[18px]">
+      <nav aria-label="Breadcrumb" class="text-sm text-muted">
+        <a href={withBase('/', base)} class="text-accent">Timeline</a> › World · {world.label} › Level {level.number}
+      </nav>
+      <div class="flex flex-wrap items-center gap-2.5 text-sm">
+        <span class="rounded-full px-2.5 py-0.5 font-bold" style={`color: ${t.fg}; background: ${t.bg}`}>
+          Level {level.number} · {t.label}
+        </span>
+        <span class="text-muted">
+          <time datetime={level.date}>{dates}</time> · Day {dayLabel(level)} · {readingMinutes(level.body)} min read
+        </span>
+      </div>
+      <h1 class="m-0 font-display text-[clamp(32px,4.5vw,46px)] leading-[1.1] font-bold tracking-[-0.02em]">{level.title}</h1>
+      <p class="m-0 text-xl text-[#3d4150]">{level.summary}</p>
+
+      {level.video && <Video video={level.video} title={level.title} note={viewsNote(level)} />}
+
+      {bodyBlocks(level.body).map((b) => ('h2' in b ? <h2 class={h2}>{b.h2}</h2> : <p class="m-0">{b.p}</p>))}
+
+      {
+        level.lessons?.map((l) => (
+          <div class="rounded-card px-[18px] py-4" style={`background: ${t.bg}`}>
+            <div class="text-[13px] font-bold uppercase" style={`color: ${t.fg}`}>
+              Lesson · {topicLabel(l.topic)}
+            </div>
+            <div class="text-[19px] leading-snug font-semibold">{l.text}</div>
+            {l.note && <p class="mt-1 mb-0 text-[15px]">{l.note}</p>}
+            <a href={withBase(`/lessons#topic-${l.topic}`, base)} class="text-sm font-semibold text-accent">See all lessons →</a>
+          </div>
+        ))
+      }
+
+      <div class="flex flex-wrap gap-2.5">
+        {
+          levelLinks(level).map((l) => (
+            <a href={l.href} class="inline-flex min-h-11 items-center rounded-[10px] border border-[#d8d4ca] px-3.5 text-[15px] font-semibold text-accent no-underline">
+              {l.label}
+            </a>
+          ))
+        }
+      </div>
+
+      <nav aria-label="Other levels" class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3 border-t border-line pt-[18px]">
+        {
+          prev && (
+            <a href={withBase(`/levels/${prev.slug}`, base)} class={card}>
+              <span class="text-[13px] text-muted">← Level {prev.number}</span>
+              <br />
+              <b>{prev.title}</b>
+            </a>
+          )
+        }
+        {
+          next && (
+            <a href={withBase(`/levels/${next.slug}`, base)} class={`${card} text-right`}>
+              <span class="text-[13px] text-muted">Level {next.number} →</span>
+              <br />
+              <b>{next.title}</b>
+            </a>
+          )
+        }
+      </nav>
+    </article>
+
+    <aside class="flex min-w-0 flex-[1_1_260px] flex-col gap-3.5">
+      <div class="rounded-card border border-line bg-surface p-4 text-[15px]">
+        <div class="mb-2 font-bold">Level stats</div>
+        <dl class="m-0 grid grid-cols-[auto_1fr] gap-x-3.5 gap-y-1.5">
+          <dt class="text-muted">Type</dt><dd class="m-0">{t.label}</dd>
+          <dt class="text-muted">Day</dt><dd class="m-0">{dayLabel(level)}</dd>
+          <dt class="text-muted">Cost</dt><dd class="m-0">{cost || '$0'}</dd>
+          {
+            level.stats?.map((s) => (
+              <>
+                <dt class="text-muted">{s.label}</dt>
+                <dd class="m-0">
+                  {s.value} <span class="text-muted">as of {formatDate(s.asOf)}</span>
+                </dd>
+              </>
+            ))
+          }
+        </dl>
+      </div>
+      <a href={LINKEDIN} class="rounded-xl bg-accent px-4 py-3.5 text-center font-semibold text-white no-underline">
+        Hiring an AI engineer? Let's talk
+      </a>
+    </aside>
+  </div>
 </Layout>
