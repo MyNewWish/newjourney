@@ -567,7 +567,7 @@ describe.each(['production', 'ghpages'] as const)('profile and demos on %s', (ta
   it('serves the profile as JSON Resume, markdown and llms.txt that point at each other', () => {
     const json = JSON.parse(read(target, 'profile.json'));
     expect(json.basics.name).toBe('Canhua Li');
-    expect(json.projects[0].url).toBe('https://bearbright.mynewwish.com/');
+    expect(json.projects[0].url).toBe('https://github.com/MyNewWish/newjourney');
     expect(read(target, 'profile.md')).toMatch(/^# Canhua Li\n/);
     const llms = read(target, 'llms.txt');
     for (const path of ['/profile.md', '/profile.json', '/demos/']) expect(llms).toContain(`${PROD}${path}`);
