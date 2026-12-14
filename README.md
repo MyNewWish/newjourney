@@ -26,30 +26,30 @@ You don't have to choose between "find a job" and "build something". I did both,
 | Used my own GPU as an AI API | [comfy-gateway](https://github.com/MyNewWish/comfy-gateway) (images) and [chorus-tts](https://github.com/MyNewWish/chorus-tts) (voices), with ComfyUI behind an OpenAI-compatible API | $0, on an RTX 4080 I already had |
 | Shipped games | [games.mynewwish.com](https://games.mynewwish.com) and [Bear Bright](https://bearbright.mynewwish.com/), a cozy puzzle with 5,000 levels | $25 Play Console |
 | Kept making kids' videos | The OpenMontage pipeline and two YouTube channels | $0 |
-| Hosted everything | One domain, Cloudflare, GitHub | $59.56/yr |
+| Hosted everything | One domain, Cloudflare, GitHub | $59.56 for 3 years |
 
 ## 2. The real story, day by day
 
 | Day | Date | Level |
 |---|---|---|
-| 0 | Oct 21 | ✅ Laid off from Microsoft. Decided to job hunt **and** start a company. |
-| 3 | Oct 24 | ✅ First spend: Claude Pro, $22.06 |
-| 5 | Oct 26 | ✅ Started The AI Engineer Interview channel |
-| 19 | Nov 9 | ✅ Filed MyNewWish LLC in Washington, $200 |
-| 21 | Nov 11 | ✅ Bought mynewwish.com |
-| 26 | Nov 16 | 🪤 **Failed the Stripe online assessment.** So I built a practice app. |
-| 28 | Nov 18 | ✅ Washington business license, plus the MyNewWish GitHub org |
-| 41 | Dec 1 | ✅ VideoAgent: an AI studio that turns stories into video |
-| 43 | Dec 3 | ✅ Upgraded to Claude Max, because I was building more |
-| 44 | Dec 4 | ✅ comfy-gateway and games.mynewwish.com |
-| 47 | Dec 7 | 🧪 Experiment: ink vs crayon art style for kids' videos. Crayon won. |
-| 48 | Dec 8 | ✅ Profile site, and a résumé rebuilt with ai-job-search |
-| 49 | Dec 9 | ✅ chorus-tts: text-to-speech on my own GPU |
-| 51 | Dec 11 | 👾 **Boss:** an AI music model kept singing Old MacDonald off-key. Two hours later: it was the key setting. |
-| 52 | Dec 12 | ✅ Shipped Bear Bright on the web and itch.io |
-| 52 | Dec 12 | 🪤 **An AI chatbot sent me to the wrong Google console.** Paid $25 I didn't need to (disputed). |
 | next | | 🎯 Publish Bear Bright on Google Play |
 | next | | 🎯 1,000 subscribers on Kids' Bedtime Stories (568 now) |
+| 52 | Dec 12 | 🪤 **An AI chatbot sent me to the wrong Google console.** Paid $25 I didn't need to (disputed). |
+| 52 | Dec 12 | ✅ Shipped Bear Bright on the web and itch.io |
+| 51 | Dec 11 | 👾 **Boss:** an AI music model kept singing Old MacDonald off-key. Two hours later: it was the key setting. |
+| 49 | Dec 9 | ✅ chorus-tts: text-to-speech on my own GPU |
+| 48 | Dec 8 | ✅ Profile site, and a résumé rebuilt with ai-job-search |
+| 47 | Dec 7 | 🧪 Experiment: ink vs crayon art style for kids' videos. Crayon won. |
+| 44 | Dec 4 | ✅ comfy-gateway and games.mynewwish.com |
+| 43 | Dec 3 | ✅ Upgraded to Claude Max, because I was building more |
+| 41 | Dec 1 | ✅ VideoAgent: an AI studio that turns stories into video |
+| 28 | Nov 18 | ✅ Washington business license, plus the MyNewWish GitHub org |
+| 26 | Nov 16 | 🪤 **Failed the Stripe online assessment.** So I built a practice app. |
+| 21 | Nov 11 | ✅ Bought mynewwish.com |
+| 19 | Nov 9 | ✅ Filed MyNewWish LLC in Washington, $200 |
+| 5 | Oct 26 | ✅ Started The AI Engineer Interview channel |
+| 3 | Oct 24 | ✅ First spend: Claude Pro, $22.06 |
+| 0 | Oct 21 | ✅ Laid off from Microsoft. Decided to job hunt **and** start a company. |
 
 Earned from my own work so far: **$0**. I'm not hiding that. It's how most one-person companies start, and the number will stay honest when it changes.
 
@@ -63,7 +63,7 @@ Actual charges, to the cent, not list prices (Washington state, fall 2026):
 |---|---|
 | Washington LLC filing (online) | $200.00 |
 | WA Department of Revenue (business license) | $82.37 |
-| mynewwish.com domain, renews yearly | $59.56 |
+| mynewwish.com domain, 3-year registration | $59.56 |
 | Claude Pro, 2 months | $44.12 |
 | Claude Max upgrade | $94.82 |
 | Google Play Console account | $25.00 |

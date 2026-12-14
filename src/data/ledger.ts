@@ -6,11 +6,11 @@ export const ledger: Charge[] = [
   { date: '2026-11-09', item: 'Washington LLC registration', amount: 200.0, category: 'company-legal', level: 'filed-mynewwish-llc' },
   {
     date: '2026-11-11',
-    item: 'mynewwish.com domain (Squarespace, renews yearly)',
+    item: 'mynewwish.com domain (Squarespace, 3-year registration)',
     amount: 59.56,
     category: 'domain-web',
     level: 'claimed-mynewwish-com',
-    recurring: { every: 'year', next: '2027-11-11' },
+    recurring: { every: 'year', next: '2029-11-11' }, // paid for 3 years: next charge Nov 2029
   },
   { date: '2026-11-18', item: 'WA Department of Revenue', amount: 82.37, category: 'company-legal', level: 'business-license-and-github-org' },
   { date: '2026-11-24', item: 'Claude Pro, month 2', amount: 22.06, category: 'ai-tools' },

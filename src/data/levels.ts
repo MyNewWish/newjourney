@@ -169,7 +169,7 @@ Look up the official fee and the official steps for your own state before you st
 
 ## Why the domain came next
 
-A company needs an address. On Day 21, November 11, I bought mynewwish.com. It cost $59.56, and it renews every year, so this is not a one-time cost. It is in the ledger under Domain & web.
+A company needs an address. On Day 21, November 11, I bought mynewwish.com. It cost $59.56 for a three-year registration, so it comes back in November 2029: not a one-time cost. It is in the ledger under Domain & web.
 
 ## The setup
 
@@ -181,7 +181,7 @@ This site is one of them: newjourney.mynewwish.com, served by Cloudflare Pages. 
 
 ## The cost to watch
 
-The renewal is the part that is easy to forget. The ledger marks it as yearly, so the next charge is expected, not a surprise. If you are building a list of business costs, mark the recurring ones as recurring from the start.
+The renewal is the part that is easy to forget. The ledger notes the next renewal date, so the next charge is expected, not a surprise. If you are building a list of business costs, mark the recurring ones as recurring from the start.
 
 ## Where the ledger stood
 

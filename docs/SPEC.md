@@ -160,7 +160,7 @@ interface Charge {
 |---|---|---|---|---|---|
 | 2026-10-24 | 3 | Claude Pro, month 1 | 22.06 | AI tools | paid |
 | 2026-11-09 | 19 | Washington LLC registration | 200.00 | Company & legal | paid |
-| 2026-11-11 | 21 | mynewwish.com domain (Squarespace, renews yearly) | 59.56 | Domain & web | paid |
+| 2026-11-11 | 21 | mynewwish.com domain (Squarespace, 3-year registration) | 59.56 | Domain & web | paid |
 | 2026-11-18 | 28 | WA Department of Revenue | 82.37 | Company & legal | paid |
 | 2026-11-24 | 34 | Claude Pro, month 2 | 22.06 | AI tools | paid |
 | 2026-12-03 | 43 | Claude Max upgrade | 94.82 | AI tools | paid |
