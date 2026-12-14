@@ -4,6 +4,7 @@ import Hud from '../components/Hud.astro';
 import Tabs from '../components/Tabs.astro';
 import { badges, earnedBadges, pickups } from '../data/automatic';
 import { monthDay } from '../lib/format';
+import { Image } from 'astro:assets';
 
 const locked = badges.length - earnedBadges;
 ---
@@ -43,6 +44,11 @@ const locked = badges.length - earnedBadges;
               <span class="sr-only">{b.earned ? 'Earned: ' : 'Locked: '}</span>
               {b.note}
             </span>
+            {b.image && (
+              <a href={b.url} class="mt-1 block min-h-11 overflow-hidden rounded-md border border-line">
+                <Image src={b.image} alt={`Screenshot of ${b.note}`} width={360} class="block h-auto w-full" />
+              </a>
+            )}
           </li>
         ))
       }

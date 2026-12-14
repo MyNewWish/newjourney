@@ -64,6 +64,8 @@ export interface Badge {
   title: string;
   note: string; // earned: what earned it; locked: progress like '568 / 1,000'
   earned: boolean;
+  url?: string;
+  image?: ImageMetadata;
 }
 
 const count = (n: number) => n.toLocaleString('en-US');
@@ -91,8 +93,10 @@ export function buildBadges({ pickups, achievements, earned }: { pickups: Pickup
     counted('video', 50, '50', '50 videos'),
     counted('video', 100, '100', '100 videos'),
     { mark: '$1', title: 'First dollar earned', note: firstDollar ? earnedLabel(earned) : `${usd(earned)} / $1`, earned: firstDollar },
-    ...achievements.map(({ mark, title, note, date, progress }) => ({
+    ...achievements.map(({ mark, title, note, date, progress, url, image }) => ({
       mark,
+      url,
+      image,
       title,
       note: date
         ? [note, monthDay(date)].filter(Boolean).join(' · ')

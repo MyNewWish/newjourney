@@ -52,6 +52,8 @@ export interface Achievement {
   note: string;
   date?: string; // ISO yyyy-mm-dd when earned
   progress?: { current: number; target: number };
+  url?: string; // where the badge links, e.g. the live site
+  image?: ImageMetadata; // screenshot shown on the badge, imported from src/assets
 }
 
 // YouTube channel. Subscriber counts are typed by hand: the RSS feed does not include them.

@@ -1,5 +1,7 @@
 import { channels } from './channels';
 import type { Achievement } from './types';
+import bearBrightShot from '../assets/achievements/bearbright.jpg';
+import newJourneyShot from '../assets/achievements/newjourney.jpg';
 
 // Hand-entered achievements. Add `date` when one is earned.
 export const achievements: Achievement[] = [
@@ -7,6 +9,22 @@ export const achievements: Achievement[] = [
   { mark: '.com', title: 'Domain claimed', note: 'mynewwish.com', date: '2026-11-11' },
   { mark: 'OK', title: 'Licensed', note: 'WA Dept. of Revenue', date: '2026-11-18' },
   { mark: 'G', title: 'Game shipped', note: 'Bear Bright', date: '2026-12-12' },
+  {
+    mark: 'Play',
+    title: 'Game live on the web',
+    note: 'bearbright.mynewwish.com',
+    date: '2026-12-12',
+    url: 'https://bearbright.mynewwish.com/',
+    image: bearBrightShot,
+  },
+  {
+    mark: 'Web',
+    title: 'Sites live',
+    note: 'mynewwish.com + newjourney.mynewwish.com',
+    date: '2026-12-13',
+    url: 'https://newjourney.mynewwish.com/',
+    image: newJourneyShot,
+  },
   {
     mark: '1K',
     title: '1,000 subscribers',
