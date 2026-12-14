@@ -14,7 +14,9 @@ const base = import.meta.env.BASE_URL;
 const { basics } = profile;
 const WORLDS = ['Before Microsoft', 'Windows', 'Full stack', 'AI agents', 'AI studio'];
 const FILTERS = ['AI & agents', 'Full stack', 'Python', 'TypeScript', 'JavaScript', 'C++', 'C#', 'Ruby', 'Java'];
-const filterOf = (keyword: string) => (keyword.startsWith('AI') ? 'AI & agents' : keyword);
+// TypeScript counts as JavaScript too, so the JavaScript filter shows both.
+const filterOf = (keyword: string) =>
+  keyword.startsWith('AI') ? 'AI & agents' : keyword === 'TypeScript' ? 'TypeScript|JavaScript' : keyword;
 const islands = profile.projects.map((p, i) => ({ ...p, number: profile.projects.length - i }));
 const cleared = islands.filter((p) => !p.current).length;
 const years = (s?: string, e?: string) => (!s ? '' : e === s ? s : `${s} – ${e ?? 'now'}`);
