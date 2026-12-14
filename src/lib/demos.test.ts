@@ -137,6 +137,7 @@ describe('seed demos (regression)', () => {
     const result = buildDemos({ startDate, levels: seedLevels, repos: seedRepos as Repo[], channels: seedChannels });
     expect(result.map((d) => [d.date, d.kind, d.url])).toEqual([
       ['2026-12-13', 'repo', 'https://github.com/MyNewWish/newjourney'],
+      ['2026-12-12', 'repo', 'https://github.com/MyNewWish/bear-bright'],
       ['2026-12-12', 'game', 'https://bearbright.mynewwish.com/'],
       ['2026-12-10', 'repo', 'https://github.com/licanhuadev/OpenMontage'],
       ['2026-12-09', 'repo', 'https://github.com/MyNewWish/chorus-tts'],

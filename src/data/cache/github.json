@@ -1,6 +1,14 @@
 [
   {
     "owner": "MyNewWish",
+    "name": "bear-bright",
+    "url": "https://github.com/MyNewWish/bear-bright",
+    "createdAt": "2026-12-12T21:09:32Z",
+    "fork": false,
+    "private": false
+  },
+  {
+    "owner": "MyNewWish",
     "name": "chorus-tts",
     "url": "https://github.com/MyNewWish/chorus-tts",
     "createdAt": "2026-12-09T05:25:32Z",
