@@ -1,30 +1,105 @@
-# newjourney
+# Laid off from Microsoft. Building MyNewWish.
 
-The post-layoff journey site, served at https://newjourney.mynewwish.com. The design spec is `docs/SPEC.md`.
+**A real restart, played one level at a time. Every date, dollar and mistake is real.**
 
-## Edit data
+👉 **[mynewwish.com](https://mynewwish.com)**
 
-Everything on the site comes from the files in `src/data/` (types in `src/data/types.ts`):
+[![The New Journey site: spending, days on the journey, goals and a timeline of levels](docs/images/mynewwish-home.jpg)](https://mynewwish.com)
 
-| File | Holds |
+On October 21, 2026 I was laid off from Microsoft. That day is Day 0. Since then I've been doing two things at once: looking for my next AI engineer role, and building a one-person company, **MyNewWish LLC**. This repo is the public journal of that journey, shown as a game map. Wins are *levels*, mistakes are *traps*, hard bugs are *bosses*, and plans are *goals*.
+
+If you've just lost your job, this is for you.
+
+---
+
+## 1. What a laid-off engineer can actually do
+
+You don't have to choose between "find a job" and "build something". I did both, and each one helped the other. Everything I shipped for the company is also something I can show in an interview.
+
+| What I did | What I used | Cost |
+|---|---|---|
+| Got an AI coding partner on Day 3 | [Claude Pro](https://claude.ai), later Claude Max, with Claude Code | $22.06/mo, then $94.82/mo |
+| Prepared for interviews in public | A YouTube channel: [The AI Engineer Interview](https://www.youtube.com/@TheAIEngineerInterview) | $0 |
+| Turned a failed coding test into a tool | A local HackerRank-style [practice app](https://github.com/MyNewWish/hackerrank) | $0 |
+| Rebuilt my résumé | [ai-job-search](https://github.com/ai-job-search-dev/ai-job-search): write impact once, generate every résumé | $0 |
+| Put up a profile page that shows my work in under a minute | [My profile](https://newjourney.mynewwish.com/profile/) | $0 |
+| Used my own GPU as an AI API | [comfy-gateway](https://github.com/MyNewWish/comfy-gateway) (images) and [chorus-tts](https://github.com/MyNewWish/chorus-tts) (voices), with ComfyUI behind an OpenAI-compatible API | $0, on an RTX 4080 I already had |
+| Shipped games | [games.mynewwish.com](https://games.mynewwish.com) and [Bear Bright](https://bearbright.mynewwish.com/), a cozy puzzle with 5,000 levels | $25 Play Console |
+| Kept making kids' videos | The OpenMontage pipeline and two YouTube channels | $0 |
+| Hosted everything | One domain, Cloudflare, GitHub | $59.56/yr |
+
+## 2. The real story, day by day
+
+| Day | Date | Level |
+|---|---|---|
+| 0 | Oct 21 | ✅ Laid off from Microsoft. Decided to job hunt **and** start a company. |
+| 3 | Oct 24 | ✅ First spend: Claude Pro, $22.06 |
+| 5 | Oct 26 | ✅ Started The AI Engineer Interview channel |
+| 19 | Nov 9 | ✅ Filed MyNewWish LLC in Washington, $200 |
+| 21 | Nov 11 | ✅ Bought mynewwish.com |
+| 26 | Nov 16 | 🪤 **Failed the Stripe online assessment.** So I built a practice app. |
+| 28 | Nov 18 | ✅ Washington business license, plus the MyNewWish GitHub org |
+| 41 | Dec 1 | ✅ VideoAgent: an AI studio that turns stories into video |
+| 43 | Dec 3 | ✅ Upgraded to Claude Max, because I was building more |
+| 44 | Dec 4 | ✅ comfy-gateway and games.mynewwish.com |
+| 47 | Dec 7 | 🧪 Experiment: ink vs crayon art style for kids' videos. Crayon won. |
+| 48 | Dec 8 | ✅ Profile site, and a résumé rebuilt with ai-job-search |
+| 49 | Dec 9 | ✅ chorus-tts: text-to-speech on my own GPU |
+| 51 | Dec 11 | 👾 **Boss:** an AI music model kept singing Old MacDonald off-key. Two hours later: it was the key setting. |
+| 52 | Dec 12 | ✅ Shipped Bear Bright on the web and itch.io |
+| 52 | Dec 12 | 🪤 **An AI chatbot sent me to the wrong Google console.** Paid $25 I didn't need to (disputed). |
+| next | | 🎯 Publish Bear Bright on Google Play |
+| next | | 🎯 1,000 subscribers on Kids' Bedtime Stories (568 now) |
+
+Earned from my own work so far: **$0**. I'm not hiding that. It's how most one-person companies start, and the number will stay honest when it changes.
+
+Read every level in full at **[mynewwish.com](https://mynewwish.com)**, and every lesson on the [Lessons tab](https://newjourney.mynewwish.com/lessons/).
+
+## 3. What it really costs to start a one-person company
+
+Actual charges, to the cent, not list prices (Washington state, fall 2026):
+
+| Item | Paid |
 |---|---|
-| `levels.ts` | The levels: the hand-written story |
-| `ledger.ts` | Actual charges, to the cent |
-| `income.ts` | Earnings from your own work |
-| `site.ts` | Site settings: start date, World bosses, In progress, starting inventory and the like |
+| Washington LLC filing (online) | $200.00 |
+| WA Department of Revenue (business license) | $82.37 |
+| mynewwish.com domain, renews yearly | $59.56 |
+| Claude Pro, 2 months | $44.12 |
+| Claude Max upgrade | $94.82 |
+| Google Play Console account | $25.00 |
+| Wrong Google developer account (a trap, disputed) | $25.00 |
+| **Total in the first 54 days** | **$530.87** |
 
-Add or change an entry, then run `npm run check` and `npm test`, and push to `main`.
+Things I already had before Day 0 and didn't count: an RTX 4080 GPU, two kids' YouTube channels, and a video pipeline. Use what you already own before you buy anything.
 
-## Preview
+### Lessons, written down so you don't have to pay for them
 
-- **Locally:** `npm ci`, then `npm run dev` (live reload) or `npm run build && npm run preview` (the production build).
-  To check the GitHub Pages build, set `DEPLOY_TARGET=ghpages` before `npm run build`.
-- **GitHub Pages:** the "GitHub Pages preview" workflow rebuilds https://mynewwish.github.io/newjourney/ on every push to `main`,
-  every 6 hours (so "Day N" stays current) and on manual run. It is skipped while the repo is private,
-  because Pages on a private repo needs a paid plan.
+- 💵 **Log what you actually pay.** Claude Pro is $20 on the price list and $22.06 on my card.
+- 🏢 **In Washington, filing the LLC is only step one.** The Department of Revenue step is separate, and it costs another $82.37.
+- 🌐 **Buy one domain, then give each project a subdomain.** A new project then costs a DNS record, not another purchase.
+- 🤖 **An AI can be confidently wrong.** Check any step that charges money against the official docs.
+- 📝 **A failed assessment is a spec.** It tells you exactly what to practice.
+- 📄 **Write your impact down once,** then generate every résumé from it.
+- 🚀 **Ship to the web first.** People can play today while the app store review catches up.
+- 📊 **Run small experiments, then pick a direction.** Keep the losing side on the record.
+- 📅 **Start a dated record on Day 0.** Real dates and real costs are hard to rebuild later.
 
-## Promote to production
+## 4. If you're where I was on Day 0
 
-Production is Cloudflare Pages, which deploys the `release` branch. When the preview looks right, open
-**Actions → Promote to release → Run workflow**. It fast-forwards `release` to `main`, and Cloudflare deploys it.
-It fails if `release` has commits that `main` doesn't; never commit to `release` directly.
+Being laid off says nothing about how good you are. It's an event, not a verdict.
+
+Here is what I'd tell you:
+
+- **Start small, today.** One step, one date, one cost. Fifty small levels add up faster than you'd think.
+- **Your skills didn't leave with your badge.** Build something real, even something tiny. It's proof you can show, and it'll keep your hands warm for interviews.
+- **Write down the failures too.** My traps taught me more than my wins did, and they're probably the parts that will help you most.
+- **You don't need much money.** I've spent about $530 in 54 days, and most of it is optional.
+- **Do it in public, if you can.** People find you, and some of them are going through the same thing.
+
+If this helped, **⭐ star the repo**, share [mynewwish.com](https://mynewwish.com) with someone who needs it, or [share your idea](https://github.com/MyNewWish/newjourney/issues?q=is%3Aissue+label%3Aidea). And if you're hiring an AI engineer, I'm [open to work](https://www.linkedin.com/in/licanhua).
+
+You've got this. Day 0 is just the first level. 💪
+
+---
+
+<sub>Developers: how the site is built and deployed is in [DEVELOPER.md](DEVELOPER.md).</sub>
