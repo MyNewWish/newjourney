@@ -89,6 +89,47 @@ export const profile: Profile = {
   ],
   projects: [
     {
+      name: 'newjourney.mynewwish.com',
+      description: 'My restart after a layoff, built in public as a game map: every date, dollar and mistake is real. Static Astro site on Cloudflare.',
+      url: 'https://newjourney.mynewwish.com',
+      startDate: '2026',
+      keywords: ['TypeScript', 'Astro', 'Full stack'],
+      world: 4,
+      links: [
+        { label: 'Visit newjourney.mynewwish.com', href: 'https://newjourney.mynewwish.com' },
+        { label: 'Source on GitHub', href: 'https://github.com/MyNewWish/newjourney' },
+      ],
+    },
+    {
+      name: 'chorus-tts',
+      description: 'Self-hosted, multi-engine text-to-speech on my own GPU, behind an OpenAI-compatible API and MCP, with voice cloning and batching. Open source.',
+      url: 'https://github.com/MyNewWish/chorus-tts',
+      startDate: '2026',
+      keywords: ['AI agents', 'Python', 'MCP'],
+      world: 4,
+    },
+    {
+      name: 'games.mynewwish.com',
+      description: 'Free, ad-free browser games, including Bear Bright, a cozy circuit puzzle with 5,000 levels.',
+      url: 'https://games.mynewwish.com',
+      startDate: '2026',
+      keywords: ['TypeScript', 'Full stack'],
+      world: 4,
+      links: [
+        { label: 'Play at games.mynewwish.com', href: 'https://games.mynewwish.com' },
+        { label: 'Bear Bright', href: 'https://bearbright.mynewwish.com/' },
+        { label: 'Source on GitHub', href: 'https://github.com/MyNewWish/games' },
+      ],
+    },
+    {
+      name: 'comfy-gateway',
+      description: 'Turns local ComfyUI workflows into an OpenAI-compatible API and MCP server for image, video and audio generation. Open source.',
+      url: 'https://github.com/MyNewWish/comfy-gateway',
+      startDate: '2026',
+      keywords: ['AI agents', 'Python', 'MCP'],
+      world: 4,
+    },
+    {
       name: 'AI-made YouTube channels',
       description: 'A demo of using AI and agents to create and deliver digital content.',
       url: 'https://www.youtube.com/@TheAIEngineerInterview',
