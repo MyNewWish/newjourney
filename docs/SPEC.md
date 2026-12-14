@@ -19,7 +19,7 @@ real costs, real mistakes.
 |---|---|
 | URL | `https://newjourney.mynewwish.com` |
 | Repo | `MyNewWish/newjourney`, the default branch is **`main`**. **Private for now**, to be made public before launch, after the level text is edited. |
-| Production | **Cloudflare Pages**, using Git integration with **`release`** as the production branch. Builds for other branches are turned off. It is served at `newjourney.mynewwish.com`. |
+| Production | **Cloudflare Workers** (static assets only, `wrangler.jsonc` serves `dist/`), using Workers Builds Git integration with **`release`** as the production branch: build `npm run build` with `DEPLOY_TARGET=production`, deploy `npx wrangler deploy`. Builds for other branches are turned off. It is served at `newjourney.mynewwish.com`. |
 | Promote | A manual GitHub Actions workflow, **"Promote to release"** (`workflow_dispatch`), fast-forwards `release` to `main`, and Cloudflare then deploys. No Cloudflare token is stored anywhere. `release` always equals what is live. |
 | Live preview | **GitHub Pages**, built by GitHub Actions from `main` on every push, **every 6 hours** (cron), and on manual dispatch. It is served at `mynewwish.github.io/newjourney/`. GitHub Pages on a private repo needs a paid GitHub plan, so the preview goes live when the repo is made public. Until then, use `astro preview` locally; Cloudflare Pages works with private repos. |
 | Build target | The environment variable `DEPLOY_TARGET=production\|ghpages` sets the Astro `site`/`base` (the `/newjourney/` prefix on GitHub Pages) and the SEO mode (Section 4). |
