@@ -51,7 +51,9 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;7
       addEventListener('load', () => document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: FONTS })));
     </script>
     <noscript><link href={FONTS} rel="stylesheet" /></noscript>
-    <link rel="icon" href="data:," />
+    <link rel="icon" href={`${base}favicon.ico`} sizes="32x32" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
   </head>
   <body class="bg-paper text-ink leading-normal">
     <slot name="header"><TopNav /></slot>

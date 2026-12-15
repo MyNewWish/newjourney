@@ -49,6 +49,7 @@ export const siteJsonLd = () => [
     '@id': ORG_ID,
     name: 'MyNewWish LLC',
     url: 'https://mynewwish.com',
+    logo: `${PRODUCTION}/mynewwish-logo-512.png`,
     founder: { '@id': PERSON_ID },
   },
 ];
