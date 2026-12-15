@@ -38,6 +38,7 @@ You don't have to choose between "find a job" and "build something". I did both,
 |---|---|---|
 | next | | 🎯 Publish Bear Bright on Google Play (closed testing now) |
 | next | | 🎯 1,000 subscribers on Kids' Bedtime Stories (568 now) |
+| 55 | Dec 15 | ✅ **Put my AI work in a box.** A scary PyPI report, then half a day moving to WSL with Windows access off, a devcontainer and Claude in the cloud. |
 | 55 | Dec 15 | ✅ **Bear Bright in closed testing on Google Play.** Needs 12 testers for 14 days, or a D-U-N-S number. [Help wanted](https://play.google.com/store/apps/details?id=com.mynewwish.bearbright). |
 | 52 | Dec 12 | 🪤 **An AI chatbot sent me to the wrong Google console.** Paid $25 I didn't need to (disputed). |
 | 52 | Dec 12 | ✅ Shipped Bear Bright on the web and itch.io |
@@ -83,6 +84,7 @@ Things I already had before Day 0 and didn't count: an RTX 4080 GPU, two kids' Y
 - 🏢 **In Washington, filing the LLC is only step one.** The Department of Revenue step is separate, and it costs another $82.37.
 - 🌐 **Buy one domain, then give each project a subdomain.** A new project then costs a DNS record, not another purchase.
 - 🤖 **An AI can be confidently wrong.** Check any step that charges money against the official docs.
+- 📦 **Let AI agents install packages only inside a box:** WSL with Windows access turned off, a devcontainer, or a cloud session. Keep only the secrets that box needs inside it.
 - 📝 **A failed assessment is a spec.** It tells you exactly what to practice.
 - 📄 **Write your impact down once,** then generate every résumé from it.
 - 📱 **Publishing on Google Play takes about 15 days.** A personal account needs 12 testers for 14 days; an organization account needs a D-U-N-S number. Get the D-U-N-S number before the build is ready.

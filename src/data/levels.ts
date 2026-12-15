@@ -847,6 +847,62 @@ I learned this the slow way. You don't have to.`,
     },
   },
 
+  {
+    slug: 'put-my-ai-work-in-a-box',
+    date: '2026-12-15',
+    title: 'Put my AI work in a box',
+    type: 'cleared',
+    opens: 'card',
+    summary: 'A scary PyPI report, then half a day moving every machine into a sandbox.',
+    body: `A security report about a PyPI package tied to Microsoft's Agent Framework scared me. AI agents install packages for me every day. So I spent half a day making sure a bad package could only reach a box, not my whole computer.
+
+## Why it scared me
+
+On Day 54, December 14, I read a security report about a PyPI package tied to Microsoft's Agent Framework. The link is on this level. A package can run code on my machine the moment it is installed, and I don't read every package an AI agent adds. Until now, that code would have run with everything I can reach: my files, my logins, my Windows drive.
+
+## What I changed
+
+I work in three places, so I set up a box for each one.
+
+On my laptop, I work inside WSL, and I closed both doors back into Windows in /etc/wsl.conf. Under [automount] I set enabled = false, so the Windows drives are no longer mounted at /mnt/c. Under [interop] I set enabled = false and appendWindowsPath = false, so Linux can't start Windows programs. Code running in WSL now sees only the Linux side.
+
+On my desktop, I moved the work into a devcontainer, following the Claude Code devcontainer setup. The agent and every package it installs run in a container, not on the desktop itself.
+
+Work that doesn't need my local MCP servers or my GPU now runs as a Claude cloud session. My ai-creation-wiki repo is the first one. It runs on a fresh machine that is thrown away afterwards, and my own files are never on it.
+
+## What the box doesn't fix
+
+A box only protects what is outside it. Anything inside is still in reach.
+
+Secrets inside the box can still be read: SSH keys, GitHub tokens and .env files that live in the WSL distro or the container. I keep only the tokens each box needs, limited to the repos it needs.
+
+A devcontainer can write to the shared project folder, including git hooks and editor task files that later run on the desktop. And turning automount off doesn't stop root from mounting the drive by hand, so sudo in WSL still asks for my password.
+
+## What it cost
+
+Half a day and $0. WSL, Docker, devcontainers and Claude cloud sessions were all things I already had.
+
+## Why it is on the map
+
+Letting AI agents install packages saves me hours. That is exactly why I want them to do it somewhere a bad package can't reach everything else. If you build with AI agents too, set this up before you need it.`,
+    links: [
+      { label: 'The security report', href: 'https://cybersecuritynews.com/microsofts-agent-framework-pypi-package/' },
+      { label: 'Claude Code devcontainer', href: 'https://code.claude.com/docs/en/devcontainer' },
+      { label: 'ai-creation-wiki (runs in the cloud)', href: 'https://github.com/MyNewWish/ai-creation-wiki' },
+    ],
+    lessons: [
+      {
+        text: 'Let AI agents install packages only inside a box: WSL with Windows access turned off, a devcontainer, or a cloud session. Keep only the secrets that box needs inside it.',
+        topic: 'ai-tools',
+      },
+    ],
+    seo: {
+      title: 'Sandboxing AI Agents: WSL, Devcontainers and the Cloud',
+      description: 'After a scary PyPI report, I moved my AI agent work into WSL with interop off, a devcontainer and Claude cloud sessions.',
+      keyphrase: 'sandbox AI coding agents',
+    },
+  },
+
   // Goals: not numbered, shown at the top of the timeline.
   {
     slug: 'publish-bear-bright-on-google-play',
