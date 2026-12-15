@@ -25,7 +25,7 @@ real costs, real mistakes.
 | Build target | The environment variable `DEPLOY_TARGET=production\|ghpages` sets the Astro `site`/`base` (the `/newjourney/` prefix on GitHub Pages) and the SEO mode (Section 4). |
 | DNS | Domain registered at Squarespace, DNS on Cloudflare: a CNAME `newjourney` record pointing to the Pages project |
 | Analytics | Cloudflare Web Analytics: no cookies, no consent banner |
-| Contact | Links only: LinkedIn ("Hire me"), GitHub, the /profile page. No phone number or email anywhere. No backend. |
+| Contact | Links only: LinkedIn ("Hire me"), GitHub, the /profile page, and MyNewWish LLC on LinkedIn (linkedin.com/company/my-new-wish-llc) and X (x.com/mynewwishllc) as icons in the top nav. No phone number or email anywhere. No backend. |
 | Your ideas | Visitor ideas are collected as **GitHub issues on this repo** with the `idea` label and an issue form at `.github/ISSUE_TEMPLATE/idea.yml`. Visitors need a free GitHub account. These links only work once the repo is public. |
 
 ## 3. Stack
