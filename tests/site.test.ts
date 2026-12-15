@@ -89,8 +89,9 @@ describe('built site', () => {
   });
 
   it('shows the current World open and past Worlds collapsed, with their level text still in the HTML', () => {
+    expect(home).toContain('World · Dec 14–20');
     expect(home).toContain('World · Dec 7–13');
-    expect(home.match(/class="world-toggle[^>]*aria-expanded="false"/g)).toHaveLength(3);
+    expect(home.match(/class="world-toggle[^>]*aria-expanded="false"/g)).toHaveLength(4);
     expect(home).toContain('Laid off from Microsoft');
   });
 
@@ -173,9 +174,10 @@ describe('built site', () => {
     expect(readBuiltHtml('lessons/')).not.toMatch(/\p{Extended_Pictographic}/u);
   });
 
-  it('shows repos from the snapshot as coins in the current World', () => {
-    const world = home.slice(home.indexOf('World · Dec 7–13'), home.indexOf('World · Dec 1–6'));
-    expect(world).toContain('New repo · OpenMontage · <time datetime="2026-12-10"');
+  it('shows repos from the snapshot as coins only in the current World', () => {
+    const world = home.slice(home.indexOf('World · Dec 14–20'), home.indexOf('World · Dec 7–13'));
+    expect(world).toContain('Bear Bright is in closed testing on Google Play');
+    expect(world).not.toContain('New repo · OpenMontage'); // Dec 10 is in a past World
     expect(world).not.toContain('hackerrank'); // Nov 16 is in a past World
   });
 
@@ -222,7 +224,7 @@ describe('built site', () => {
       const headings = [...page.slice(0, page.indexOf('YOUR IDEAS')).matchAll(/<h2[^>]*>(.*?)<\/h2>/gs)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
       expect(headings).toEqual([
         'AI tools · 5 lessons',
-        'Starting a business · 5 lessons',
+        'Starting a business · 6 lessons',
         'Content creation · 2 lessons',
         'Job search · 3 lessons',
         'Money · 3 lessons',
@@ -308,8 +310,8 @@ describe('level card and level page', () => {
     expect(first).not.toContain('← Level');
     expect(first).toContain('Level 2 →');
     const last = readBuiltHtml(`levels/${numbered.at(-1)!.slug}/`);
-    expect(last).not.toContain('Level 19 →');
-    expect(last).toContain('← Level 17');
+    expect(last).not.toContain('Level 20 →');
+    expect(last).toContain('← Level 18');
   });
 
   it('loads nothing from YouTube until play is pressed, and starts the boss video at 0:41', () => {

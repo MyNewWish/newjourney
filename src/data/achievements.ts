@@ -31,5 +31,5 @@ export const achievements: Achievement[] = [
     note: 'On one YouTube channel',
     progress: { current: Math.max(...channels.map((c) => c.subscribers)), target: 1000 },
   },
-  { mark: 'P', title: 'On Google Play', note: 'Build ready' },
+  { mark: 'P', title: 'On Google Play', note: 'In closed testing' },
 ];

@@ -787,6 +787,66 @@ When an AI tells me to pay for something, I check that step against the official
     },
   },
 
+  {
+    slug: 'bear-bright-closed-testing-on-google-play',
+    date: '2026-12-15',
+    title: 'Bear Bright is in closed testing on Google Play',
+    type: 'cleared',
+    opens: 'card',
+    summary: 'A new no-ads app. Google needs 12 testers for 14 days. Help wanted.',
+    body: `Bear Bright, a new no-ads app, is now in closed testing on Google Play. Because my Play Console is a personal account, Google wants 12 testers who keep it installed for 14 days before I can publish. I'm asking for help.
+
+## Where it stands
+
+On Day 55, December 15, Bear Bright went into closed testing on Google Play. It is the same cozy circuit puzzle with 5,000 levels that has been live on the web and itch.io since Day 52. The Android app has no ads.
+
+Closed testing is not the same as being on the store. Only people on the tester list can install it, and it does not show up when someone searches Google Play.
+
+## The rule I didn't know about
+
+I created my Google Play Console developer account as a personal account. New personal accounts have an extra step before an app can go to production: a closed test with at least 12 testers, who stay opted in for 14 days in a row. Only after that can I apply for production access.
+
+That means the earliest Bear Bright can be on the public store is about two weeks from today, and only if 12 people join and stay in.
+
+## Asking for help
+
+So this level is also a request. If you have an Android phone and would play a cozy puzzle game with no ads, you can help me clear this goal by joining the closed test and keeping the app installed for 14 days. The Play link is on this level. Reach out to me on LinkedIn and I'll add you to the tester list.
+
+Twelve people is a small number, but for a one-person company on Day 55 it is a real ask.
+
+## The other path: an organization account
+
+At the same time, I started converting the Play Console account to an organization account, under MyNewWish LLC. Organization accounts don't have the 12-tester rule. But they need a D-U-N-S number, a company ID from Dun & Bradstreet, and I don't have one yet.
+
+I applied without paying the expedite fee. I'm expecting it to take about half a month. So both paths, the testers and the D-U-N-S number, land at about the same time, around the end of December.
+
+## What it cost
+
+Nothing new today. The Play Console account was the $25 paid on Day 52. The D-U-N-S number itself is free if you can wait; the fee is only for going faster, and I chose to wait.
+
+## If you're about to publish an app
+
+Plan for about 15 days between "the build is ready" and "the app is on Google Play", unless you are already set up with an organization account. If you have a company, get its D-U-N-S number early, before you need it, and open the Play Console account as an organization from the start. If you open a personal account, line up your 12 testers before you upload the first build.
+
+I learned this the slow way. You don't have to.`,
+    links: [
+      { label: 'Bear Bright on Google Play', href: 'https://play.google.com/store/apps/details?id=com.mynewwish.bearbright' },
+      { label: 'Play on the web today', href: 'https://bearbright.mynewwish.com/' },
+      { label: 'Become a tester (LinkedIn)', href: 'https://www.linkedin.com/in/licanhua' },
+    ],
+    lessons: [
+      {
+        text: 'Publishing on Google Play can take about 15 days: a personal account needs 12 testers for 14 days, and an organization account needs a D-U-N-S number. Set up the organization account before the build is ready.',
+        topic: 'business',
+      },
+    ],
+    seo: {
+      title: 'Google Play Closed Testing: 12 Testers for 14 Days',
+      description: 'A personal Play Console account needs 12 testers for 14 days before publishing. Plan for about 15 days.',
+      keyphrase: 'Google Play closed testing 12 testers',
+    },
+  },
+
   // Goals: not numbered, shown at the top of the timeline.
   {
     slug: 'publish-bear-bright-on-google-play',
@@ -794,7 +854,7 @@ When an AI tells me to pay for something, I check that step against the official
     title: 'Publish Bear Bright on Google Play',
     type: 'goal',
     opens: 'card',
-    summary: 'Web, itch.io and Android build done · Play Console paid ($25)',
+    summary: 'In closed testing · needs 12 testers for 14 days, or a D-U-N-S number',
     body: `The Android build is ready. Next: the Google Play listing and review. Three of the four steps to put Bear Bright everywhere are done.
 
 ## Where it stands
@@ -809,7 +869,7 @@ So the account is in place, and the build is ready.
 
 ## What is left
 
-The Google Play listing, and then Google's review. I have not done either yet, so this page does not say how long they take or what they involve. When the goal is cleared, it will become a level with a real date, and this page will tell that part of the story.
+On Day 55, December 15, Bear Bright went into closed testing on Google Play. Because the Play Console is a personal account, Google needs 12 testers who stay opted in for 14 days before I can apply for production. At the same time, I'm converting the account to an organization account, which skips that rule but needs a D-U-N-S number. I expect that to take about half a month. Either way, the public listing is about two weeks out. When the goal is cleared, it will become a level with a real date.
 
 ## Why it matters
 
