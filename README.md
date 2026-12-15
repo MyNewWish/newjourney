@@ -4,6 +4,10 @@
 
 👉 **[mynewwish.com](https://mynewwish.com)**
 
+> 🙋 **Help wanted: Android testers.** [Bear Bright](https://play.google.com/store/apps/details?id=com.mynewwish.bearbright), my new no-ads puzzle game, is in closed testing on Google Play. My Play Console is a personal account, so Google needs **12 testers who keep it installed for 14 days** before I can publish. If you have an Android phone, [message me on LinkedIn](https://www.linkedin.com/in/licanhua) and I'll add you.
+>
+> I'm also converting to an organization account, which skips that rule, but it needs a D-U-N-S number. I didn't pay the expedite fee, so I expect about half a month. **If you're about to publish an app, plan for about 15 days** unless your organization account is already set up.
+
 [![The New Journey site: spending, days on the journey, goals and a timeline of levels](docs/images/mynewwish-home.jpg)](https://mynewwish.com)
 
 On October 21, 2026 I was laid off from Microsoft. That day is Day 0. Since then I've been doing two things at once: looking for my next AI engineer role, and building a one-person company, **MyNewWish LLC**. This repo is the public journal of that journey, shown as a game map. Wins are *levels*, mistakes are *traps*, hard bugs are *bosses*, and plans are *goals*.
@@ -32,8 +36,9 @@ You don't have to choose between "find a job" and "build something". I did both,
 
 | Day | Date | Level |
 |---|---|---|
-| next | | 🎯 Publish Bear Bright on Google Play |
+| next | | 🎯 Publish Bear Bright on Google Play (closed testing now) |
 | next | | 🎯 1,000 subscribers on Kids' Bedtime Stories (568 now) |
+| 55 | Dec 15 | ✅ **Bear Bright in closed testing on Google Play.** Needs 12 testers for 14 days, or a D-U-N-S number. [Help wanted](https://play.google.com/store/apps/details?id=com.mynewwish.bearbright). |
 | 52 | Dec 12 | 🪤 **An AI chatbot sent me to the wrong Google console.** Paid $25 I didn't need to (disputed). |
 | 52 | Dec 12 | ✅ Shipped Bear Bright on the web and itch.io |
 | 51 | Dec 11 | 👾 **Boss:** an AI music model kept singing Old MacDonald off-key. Two hours later: it was the key setting. |
@@ -80,6 +85,7 @@ Things I already had before Day 0 and didn't count: an RTX 4080 GPU, two kids' Y
 - 🤖 **An AI can be confidently wrong.** Check any step that charges money against the official docs.
 - 📝 **A failed assessment is a spec.** It tells you exactly what to practice.
 - 📄 **Write your impact down once,** then generate every résumé from it.
+- 📱 **Publishing on Google Play takes about 15 days.** A personal account needs 12 testers for 14 days; an organization account needs a D-U-N-S number. Get the D-U-N-S number before the build is ready.
 - 🚀 **Ship to the web first.** People can play today while the app store review catches up.
 - 📊 **Run small experiments, then pick a direction.** Keep the losing side on the record.
 - 📅 **Start a dated record on Day 0.** Real dates and real costs are hard to rebuild later.
