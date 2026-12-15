@@ -124,7 +124,7 @@ const sections = [
       <p class="section-sub">Measured results from the Copilot, Agents &amp; Platform team at Microsoft.</p>
       <div class="metrics">
         {profile.impact.map((m) => (
-          <div class="metric"><div class="num">{m.value}</div><div class="label">{m.label}</div></div>
+          <div class="metric"><div class="num">{m.value}</div><div class="label">{m.label}</div>{m.url && <a href={withBase(m.url, base)} class="inline-flex min-h-11 items-center text-sm font-semibold">See how →</a>}</div>
         ))}
       </div>
     </section>

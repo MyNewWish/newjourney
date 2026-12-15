@@ -164,7 +164,7 @@ export const profile: Profile = {
   awards: [{ title: 'US patent application: context-aware search autocomplete', awarder: 'Yahoo' }],
   headline: 'I build enterprise AI agents, and prove they work.',
   impact: [
-    { value: '80% → 95%', label: 'Workforce Insights agent accuracy and eval pass rate' },
+    { value: '80% → 95%', label: 'Workforce Insights agent accuracy and eval pass rate', url: '/profile/workforce-insights/' },
     { value: '10,000s', label: 'agent requests per day, available to all Microsoft enterprise customers' },
     { value: '1–2d → 1h', label: 'per eval investigation (1–2 days down to about 1 hour), using AI agent skills I built' },
     { value: 'Weekly', label: 'upstream regressions caught by my AI quality dashboard' },

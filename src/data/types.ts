@@ -85,6 +85,6 @@ export interface Profile {
   awards: { title: string; awarder: string; summary?: string }[];
   // Page-only extras (not JSON Resume fields): the hero line, the impact stats and the Selected work cards.
   headline: string;
-  impact: { value: string; label: string }[];
+  impact: { value: string; label: string; url?: string }[];
   highlights: { title: string; context: string; tags: string[]; body: string; result: string; url?: string; urlLabel?: string }[];
 }
