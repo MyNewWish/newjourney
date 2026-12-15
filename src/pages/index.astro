@@ -77,7 +77,22 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
       <div class="size-3.5 flex-none rounded-full bg-accent shadow-[0_0_0_6px_rgba(47,91,211,0.18)]" />
       <div>
         <div class="font-bold">In progress · Day {journey.day}</div>
-        <div class="text-[15px] text-body">{site.inProgress}</div>
+        <div class="text-[15px] text-body">
+          {
+            (() => {
+              const link = site.inProgressLink;
+              const at = link ? site.inProgress.indexOf(link.text) : -1;
+              if (!link || at < 0) return site.inProgress;
+              return (
+                <>
+                  {site.inProgress.slice(0, at)}
+                  <a href={link.href} class="inline-flex min-h-11 items-center font-semibold text-accent">{link.text}</a>
+                  {site.inProgress.slice(at + link.text.length)}
+                </>
+              );
+            })()
+          }
+        </div>
       </div>
     </div>
 
