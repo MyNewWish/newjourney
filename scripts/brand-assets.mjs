@@ -69,6 +69,8 @@ await out('public/favicon.svg', svg(64, 64, markBody()));
 await out('public/favicon.ico', ico(await png(markBody(), 32), 32));
 // iOS rounds the corners itself, so the touch icon is a full square.
 await out('public/apple-touch-icon.png', await png(markBody({ rx: 0 }), 180));
+// LinkedIn company page logo: 300x300, full square (LinkedIn crops the corners itself).
+await out('docs/brand/mynewwish-linkedin-300.png', await png(markBody({ rx: 0 }), 300));
 await out('public/mynewwish-logo-512.png', await png(markBody({ rx: 0 }), 512));
 await out(
   'src/lib/brandMark.ts',
