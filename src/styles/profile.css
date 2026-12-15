@@ -195,3 +195,16 @@
   .pf .level.current .node { animation: none; }
   .pf .tile, .pf .level { transition: none; }
 }
+
+/* The /profile/workforce-insights/ write-up: readable width, scrollable table on small screens. */
+.pf.writeup {
+  max-width: 760px;
+  h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 24px; font-weight: 700; }
+  h2 { font-size: 24px; margin: 36px 0 12px; font-weight: 700; }
+  p, ul { margin: 0 0 14px; }
+  ul { list-style: disc; padding-left: 22px; }
+  li + li { margin-top: 6px; }
+  table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  code { font-size: 0.9em; }
+}

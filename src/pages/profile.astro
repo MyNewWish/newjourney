@@ -140,7 +140,7 @@ const sections = [
             <ul class="tags">{h.tags.map((t) => <li>{t}</li>)}</ul>
             <p>{h.body}</p>
             {h.result && <p class="result">{h.result}</p>}
-            {h.url && <p class="result"><a href={h.url} class="inline-flex min-h-11 items-center">{h.urlLabel} →</a></p>}
+            {h.url && <p class="result"><a href={h.url.startsWith('/') ? withBase(h.url, base) : h.url} class="inline-flex min-h-11 items-center">{h.urlLabel} →</a></p>}
           </article>
         ))}
       </div>
