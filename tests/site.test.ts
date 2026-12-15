@@ -98,6 +98,9 @@ describe('built site', () => {
   it('shows goals, the In progress strip and the Starting inventory', () => {
     expect(home).toContain('Publish Bear Bright on Google Play');
     expect(home).toMatch(/In progress · Day \d+/);
+    expect(home).toMatch(
+      /Looking for 12 Android testers for <a href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.mynewwish\.bearbright"[^>]*>Bear Bright on Google Play<\/a>\./,
+    );
     expect(home).toContain('Starting inventory');
   });
 
