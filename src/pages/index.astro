@@ -177,7 +177,9 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
             </a>
             </div>
             <ol id={`world-${w.id}`} class="m-0 list-none border-t border-line px-2.5 pt-1.5 pb-2.5" hidden>
-              {w.levels.map((level) => {
+              {placeCoins(w, pickups, site.startDate).map((entry) => {
+                if ('coin' in entry) return <Coin coin={entry.coin} list />;
+                const { level } = entry;
                 return (
                   <li>
                     <a

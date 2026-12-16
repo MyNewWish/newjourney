@@ -1,12 +1,13 @@
 ---
 // A pickup on the Timeline rail: small, centered, in coin colors, linking to the repo or video.
+// `list` puts it in a plain level list instead (past Worlds, World pages): left-aligned, no rail.
 import type { Pickup } from '../lib/achievements';
 import { monthDay } from '../lib/format';
 
-const { coin } = Astro.props as { coin: Pickup };
+const { coin, list = false } = Astro.props as { coin: Pickup; list?: boolean };
 ---
 
-<li class="map-coin relative flex justify-center">
+<li class:list={list ? 'flex px-2 py-1' : 'map-coin relative flex justify-center'}>
   <a
     href={coin.url}
     class="inline-flex min-h-11 items-center gap-2 rounded-full border border-coin-line bg-coin-bg px-3 py-1 text-[13px] text-coin no-underline hover:underline"

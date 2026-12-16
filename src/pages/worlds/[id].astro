@@ -5,6 +5,10 @@ import { journey } from '../../data/built';
 import type { World } from '../../lib/journey';
 import { TYPE_STYLE, dateLabel, dayLabel } from '../../lib/format';
 import { levelPath, withBase } from '../../lib/seo';
+import { placeCoins } from '../../lib/achievements';
+import { pickups } from '../../data/automatic';
+import { site } from '../../data/site';
+import Coin from '../../components/Coin.astro';
 
 export const getStaticPaths = (() =>
   journey.worlds.map((world) => ({
@@ -12,7 +16,7 @@ export const getStaticPaths = (() =>
     props: { world },
   }))) satisfies GetStaticPaths;
 
-// Thin hub page: the World's levels, each linking to its level page.
+// Thin hub page: the World's levels, each linking to its level page, with its pickups (videos, repos) between them.
 const { world } = Astro.props as { world: World };
 const base = import.meta.env.BASE_URL;
 const count = world.levels.length === 1 ? '1 level' : `${world.levels.length} levels`;
@@ -27,7 +31,10 @@ const description = `World ${world.label} of Canhua Li's restart after a Microso
   </p>
   <ol class="mt-4 flex list-none flex-col gap-2.5 p-0">
     {
-      world.levels.map((level) => (
+      placeCoins(world, pickups, site.startDate).map((entry) => {
+        if ('coin' in entry) return <Coin coin={entry.coin} list />;
+        const { level } = entry;
+        return (
         <li>
           <a href={withBase(levelPath(level.slug), base)} class="block min-h-11 rounded-card border border-line bg-surface px-4 py-3 text-ink no-underline">
             <span class="text-[13px] text-muted">
@@ -39,7 +46,8 @@ const description = `World ${world.label} of Canhua Li's restart after a Microso
             <span class="text-sm text-muted">{level.summary}</span>
           </a>
         </li>
-      ))
+        );
+      })
     }
   </ol>
 </Layout>
