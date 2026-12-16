@@ -1,7 +1,7 @@
 ---
 // The footer site map on every page: the games, the journey's tabs, the company and me. Plain links, for people and crawlers.
 import { shipped } from '../data/shipped';
-import { COMPANY_EMAIL, COMPANY_LINKEDIN, COMPANY_X, GAMES_HUB, GITHUB, LINKEDIN, PROFILE, REPO } from '../lib/links';
+import { COMPANY_EMAIL, COMPANY_FACEBOOK, COMPANY_LINKEDIN, COMPANY_X, GAMES_HUB, GITHUB, LINKEDIN, PROFILE, REPO } from '../lib/links';
 import { withBase } from '../lib/seo';
 
 const base = import.meta.env.BASE_URL;
@@ -24,6 +24,7 @@ const groups = [
     links: [
       { label: 'X', href: COMPANY_X },
       { label: 'LinkedIn', href: COMPANY_LINKEDIN },
+      { label: 'Facebook', href: COMPANY_FACEBOOK },
       { label: COMPANY_EMAIL, href: `mailto:${COMPANY_EMAIL}` },
     ],
   },
