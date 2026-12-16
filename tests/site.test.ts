@@ -228,7 +228,7 @@ describe('built site', () => {
       const headings = [...page.slice(0, page.indexOf('YOUR IDEAS')).matchAll(/<h2[^>]*>(.*?)<\/h2>/gs)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
       expect(headings).toEqual([
         'AI tools · 6 lessons',
-        'Starting a business · 6 lessons',
+        'Starting a business · 8 lessons',
         'Content creation · 2 lessons',
         'Job search · 3 lessons',
         'Money · 3 lessons',
@@ -314,8 +314,8 @@ describe('level card and level page', () => {
     expect(first).not.toContain('← Level');
     expect(first).toContain('Level 2 →');
     const last = readBuiltHtml(`levels/${numbered.at(-1)!.slug}/`);
-    expect(last).not.toContain('Level 21 →');
-    expect(last).toContain('← Level 19');
+    expect(last).not.toContain('Level 23 →');
+    expect(last).toContain('← Level 21');
   });
 
   it('loads nothing from YouTube until play is pressed, and starts the boss video at 0:41', () => {
@@ -573,7 +573,7 @@ describe.each(['production', 'ghpages'] as const)('profile and demos on %s', (ta
   it('serves the profile as JSON Resume, markdown and llms.txt that point at each other', () => {
     const json = JSON.parse(read(target, 'profile.json'));
     expect(json.basics.name).toBe('Canhua Li');
-    expect(json.projects[0].url).toBe('https://github.com/MyNewWish/newjourney');
+    expect(json.projects[0].url).toBe('https://billionaire-race.mynewwish.com/');
     expect(read(target, 'profile.md')).toMatch(/^# Canhua Li\n/);
     const llms = read(target, 'llms.txt');
     for (const path of ['/profile.md', '/profile.json', '/demos/']) expect(llms).toContain(`${PROD}${path}`);
