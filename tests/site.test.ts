@@ -139,6 +139,15 @@ describe('built site', () => {
     expect(home).toContain('"@type":"VideoGame","name":"Billionaire Race"');
   });
 
+  it('shows video and repo coins in past Worlds too, on the timeline and on World pages', () => {
+    const home = readBuiltHtml('');
+    const past = home.slice(home.indexOf('id="world-2026-w50"'));
+    expect(past).toContain('href="https://www.youtube.com/watch?v=TBDkyA8UYWI"');
+    const world = readBuiltHtml('worlds/2026-w50/');
+    expect(world).toContain('New video');
+    expect(world).toContain('New repo');
+  });
+
   it('has a footer site map with the games, tabs, company and profile on every page', () => {
     for (const path of ['', 'levels/enrolled-in-claude-pro/', 'profile/']) {
       const footer = readBuiltHtml(path).split('<footer')[1];
