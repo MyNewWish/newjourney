@@ -1,18 +1,22 @@
 ---
 import ShareMenu from './ShareMenu.astro';
 import GitHubLink from './GitHubLink.astro';
+import CompanyLinks from './CompanyLinks.astro';
 import { HOME_SHARE_TEXT, IDEAS, LINKEDIN, PRODUCTION, PROFILE } from '../lib/links';
 import { withBase } from '../lib/seo';
+import { BRAND_MARK_SVG } from '../lib/brandMark';
 ---
 
 <header class="mx-auto flex max-w-[1040px] flex-wrap items-center justify-between gap-3 px-6 pt-5 pb-2">
-  <a href={withBase('/', import.meta.env.BASE_URL)} class="inline-block min-h-11 py-2 font-display text-lg font-bold text-ink no-underline">
-    New Journey <span class="font-medium text-muted">· Canhua Li</span>
+  <a href={withBase('/', import.meta.env.BASE_URL)} class="inline-flex min-h-11 items-center gap-2.5 py-2 font-display text-lg font-bold text-ink no-underline">
+    <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" set:html={BRAND_MARK_SVG} />
+    <span>New Journey <span class="font-medium text-muted">· Canhua Li</span></span>
   </a>
   <nav aria-label="Main" class="flex flex-wrap items-center gap-4 text-[15px]">
     <a href={withBase(PROFILE, import.meta.env.BASE_URL)} class="inline-flex min-h-11 items-center text-ink">Profile</a>
     <a href={IDEAS} class="inline-flex min-h-11 items-center text-ink">Your ideas</a>
     <GitHubLink />
+    <CompanyLinks />
     <ShareMenu url={`${PRODUCTION}/`} title="New Journey · Canhua Li" text={HOME_SHARE_TEXT} label="Share" />
     <a href={LINKEDIN} class="inline-flex min-h-11 items-center rounded-[10px] bg-accent px-4 font-semibold text-on-accent no-underline">Hire me</a>
   </nav>

@@ -2,6 +2,7 @@ import { execSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { levels } from '../src/data/levels';
+import { COMPANY_EMAIL } from '../src/lib/links';
 
 const PROD = 'https://newjourney.mynewwish.com';
 const OUT = { production: 'dist', ghpages: 'dist-ghpages' } as const;
@@ -578,12 +579,13 @@ describe.each(['production', 'ghpages'] as const)('profile and demos on %s', (ta
     for (const path of ['/profile.md', '/profile.json', '/demos/']) expect(llms).toContain(`${PROD}${path}`);
   });
 
-  it('never publishes a phone number or an email address', () => {
+  it('never publishes a phone number, or any email address but the company one', () => {
     for (const file of outputs) {
       const body = read(target, file);
       expect(body.match(/\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g), file).toBeNull();
-      expect(body.match(/[\w.+-]+@[\w-]+\.[\w.]+/g), file).toBeNull();
-      expect(body, file).not.toMatch(/mailto:|tel:/);
+      const emails = (body.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) ?? []).filter((e) => e !== COMPANY_EMAIL);
+      expect(emails, file).toEqual([]);
+      expect(body.replaceAll(`mailto:${COMPANY_EMAIL}`, ''), file).not.toMatch(/mailto:|tel:/);
     }
   });
 });

@@ -25,7 +25,7 @@ real costs, real mistakes.
 | Build target | The environment variable `DEPLOY_TARGET=production\|ghpages` sets the Astro `site`/`base` (the `/newjourney/` prefix on GitHub Pages) and the SEO mode (Section 4). |
 | DNS | Domain registered at Squarespace, DNS on Cloudflare: a CNAME `newjourney` record pointing to the Pages project |
 | Analytics | Cloudflare Web Analytics: no cookies, no consent banner |
-| Contact | Links only: LinkedIn ("Hire me"), GitHub, the /profile page. No phone number or email anywhere. No backend. |
+| Contact | Links only: LinkedIn ("Hire me"), GitHub, the /profile page, and MyNewWish LLC on LinkedIn (linkedin.com/company/my-new-wish-llc) and X (x.com/mynewwishllc) as icons in the top nav, with an email icon for the company address social@mynewwish.com (a `mailto:` link, also the `Organization` email in JSON-LD). No phone number anywhere, and no personal email. No backend. |
 | Your ideas | Visitor ideas are collected as **GitHub issues on this repo** with the `idea` label and an issue form at `.github/ISSUE_TEMPLATE/idea.yml`. Visitors need a free GitHub account. These links only work once the repo is public. |
 
 ## 3. Stack
@@ -38,6 +38,7 @@ real costs, real mistakes.
   - Dark theme via `prefers-color-scheme`: bg `#111317`, surface `#181b21`, text `#e9eaee`, accent `#8aa8ff`.
   - System-ui for body text, **Space Grotesk** (Google Fonts, weights 500 and 700) for headings and HUD numbers, 14px corner radius.
   - Colors for the level types (badge text on tint; all pass 4.5:1): cleared = accent on `#e9eefc`, boss `#6b3fc2` on `#f0eafc`, experiment `#0f766e` on `#e2f3f0`, trap `#b54708` on `#fdefe3`, goal `#5d6170` with a dashed border. Coins: `#6b5310` on `#fff7e0`.
+  - Logo: the MyNewWish mark, a dotted journey path rising to a wish star on an accent tile. It is the favicon, sits before "New Journey" in the top nav, and is on every share card. Files and how to regenerate them: `docs/brand/README.md`.
   - No emoji in the UI. Icons are inline stroke SVG. The emoji in this spec are shorthand only.
 - The career profile lives on this site at `/profile/` (ADR 0002, spec #15). It replaces the old "two sites" split; licanhuadev.github.io/profile is left as it is, and this repo does not depend on it.
 
