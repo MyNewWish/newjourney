@@ -30,7 +30,7 @@ export const levelPath = (slug: string) => `/levels/${slug}/`;
 export const worldPath = (id: string) => `/worlds/${id}/`;
 
 export const PERSON_ID = `${PRODUCTION}/#person`;
-const ORG_ID = `${PRODUCTION}/#organization`;
+export const ORG_ID = `${PRODUCTION}/#organization`;
 
 export const siteJsonLd = () => [
   {

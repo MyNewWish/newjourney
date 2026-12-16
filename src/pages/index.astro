@@ -7,6 +7,10 @@ import { journey, money } from '../data/built';
 import { placeCoins } from '../lib/achievements';
 import { pickups } from '../data/automatic';
 import Coin from '../components/Coin.astro';
+import Shipped from '../components/Shipped.astro';
+import { shipped } from '../data/shipped';
+import { gamesJsonLd } from '../lib/shipped';
+import { ORG_ID } from '../lib/seo';
 import Hud from '../components/Hud.astro';
 import LevelNumber from '../components/LevelNumber.astro';
 import TypeBadge from '../components/TypeBadge.astro';
@@ -23,6 +27,7 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
 <Layout
   title="Laid Off from Microsoft → Building MyNewWish: A Real Restart Journey | Canhua Li"
   description="A real restart after a Microsoft layoff: every date, dollar and mistake, one level at a time."
+  jsonLd={shipped.length ? gamesJsonLd(shipped, ORG_ID) : undefined}
 >
   <section class="pb-2">
     <h1 class="m-0 font-display text-[clamp(32px,5vw,52px)] leading-[1.08] font-bold tracking-[-0.02em]">
@@ -95,6 +100,8 @@ const worldMeta = (w: (typeof journey.worlds)[number]) =>
         </div>
       </div>
     </div>
+
+    <Shipped />
 
     {
       current && (

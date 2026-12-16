@@ -126,6 +126,28 @@ describe('built site', () => {
     expect(home).toContain('Canhua Li · MyNewWish LLC · Built in public with Claude Code');
   });
 
+  it('shows the Shipped games under In progress, with play links and VideoGame data', () => {
+    const home = readBuiltHtml('');
+    const shipped = home.indexOf('id="shipped"');
+    expect(shipped).toBeGreaterThan(home.indexOf('In progress · Day'));
+    expect(shipped).toBeLessThan(home.indexOf('id="current-world"'));
+    const strip = home.slice(shipped, home.indexOf('id="current-world"'));
+    expect(strip).toContain('href="https://billionaire-race.mynewwish.com/"');
+    expect(strip).toContain('href="https://bearbright.mynewwish.com/"');
+    expect(strip).toContain('href="https://licanhua.itch.io/bear-bright"');
+    expect(strip).toContain('Play Billionaire Race');
+    expect(home).toContain('"@type":"VideoGame","name":"Billionaire Race"');
+  });
+
+  it('has a footer site map with the games, tabs, company and profile on every page', () => {
+    for (const path of ['', 'levels/enrolled-in-claude-pro/', 'profile/']) {
+      const footer = readBuiltHtml(path).split('<footer')[1];
+      expect(footer, path).toContain('aria-label="Site map"');
+      for (const href of ['https://billionaire-race.mynewwish.com/', 'https://bearbright.mynewwish.com/', 'https://games.mynewwish.com', '/demos/', '/lessons/', 'https://x.com/mynewwishllc', '/profile/'])
+        expect(footer, `${path} ${href}`).toContain(`href="${href}`);
+    }
+  });
+
   it('has the compact bar with HUD numbers and Share level on a level page, sharing its production URL', () => {
     const page = readBuiltHtml('levels/enrolled-in-claude-pro/');
     expect(page).toMatch(/Day \d+/);
