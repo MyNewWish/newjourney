@@ -1,0 +1,60 @@
+---
+// The footer site map on every page: the games, the journey's tabs, the company and me. Plain links, for people and crawlers.
+import { shipped } from '../data/shipped';
+import { COMPANY_EMAIL, COMPANY_LINKEDIN, COMPANY_X, GAMES_HUB, GITHUB, LINKEDIN, PROFILE, REPO } from '../lib/links';
+import { withBase } from '../lib/seo';
+
+const base = import.meta.env.BASE_URL;
+const groups = [
+  {
+    title: 'Games',
+    links: [...shipped.map((g) => ({ label: g.name, href: g.url })), { label: 'games.mynewwish.com', href: GAMES_HUB }],
+  },
+  {
+    title: 'Journey',
+    links: [
+      { label: 'Timeline', href: withBase('/', base) },
+      { label: 'Lessons', href: withBase('/lessons/', base) },
+      { label: 'Achievements', href: withBase('/achievements/', base) },
+      { label: 'Demos', href: withBase('/demos/', base) },
+    ],
+  },
+  {
+    title: 'MyNewWish LLC',
+    links: [
+      { label: 'X', href: COMPANY_X },
+      { label: 'LinkedIn', href: COMPANY_LINKEDIN },
+      { label: COMPANY_EMAIL, href: `mailto:${COMPANY_EMAIL}` },
+    ],
+  },
+  {
+    title: 'Canhua Li',
+    links: [
+      { label: 'Profile', href: withBase(PROFILE, base) },
+      { label: 'LinkedIn', href: LINKEDIN },
+      { label: 'GitHub', href: GITHUB },
+      { label: 'Source of this site', href: REPO },
+    ],
+  },
+];
+---
+
+<footer class="border-t border-line px-6 pt-8 pb-6 text-sm text-muted">
+  <nav aria-label="Site map" class="mx-auto grid max-w-[1040px] grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-6">
+    {
+      groups.map((g) => (
+        <div>
+          <p class="m-0 mb-1 text-[13px] font-bold tracking-wide text-ink uppercase">{g.title}</p>
+          <ul class="m-0 list-none p-0">
+            {g.links.map((k) => (
+              <li>
+                <a href={k.href} class="inline-flex min-h-11 items-center text-muted no-underline hover:text-ink hover:underline">{k.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </nav>
+  <p class="mx-auto mt-6 mb-0 max-w-[1040px] text-center">Canhua Li · MyNewWish LLC · Built in public with Claude Code</p>
+</footer>

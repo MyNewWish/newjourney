@@ -126,6 +126,28 @@ describe('built site', () => {
     expect(home).toContain('Canhua Li · MyNewWish LLC · Built in public with Claude Code');
   });
 
+  it('shows the Shipped games under In progress, with play links and VideoGame data', () => {
+    const home = readBuiltHtml('');
+    const shipped = home.indexOf('id="shipped"');
+    expect(shipped).toBeGreaterThan(home.indexOf('In progress · Day'));
+    expect(shipped).toBeLessThan(home.indexOf('id="current-world"'));
+    const strip = home.slice(shipped, home.indexOf('id="current-world"'));
+    expect(strip).toContain('href="https://billionaire-race.mynewwish.com/"');
+    expect(strip).toContain('href="https://bearbright.mynewwish.com/"');
+    expect(strip).toContain('href="https://licanhua.itch.io/bear-bright"');
+    expect(strip).toContain('Play Billionaire Race');
+    expect(home).toContain('"@type":"VideoGame","name":"Billionaire Race"');
+  });
+
+  it('has a footer site map with the games, tabs, company and profile on every page', () => {
+    for (const path of ['', 'levels/enrolled-in-claude-pro/', 'profile/']) {
+      const footer = readBuiltHtml(path).split('<footer')[1];
+      expect(footer, path).toContain('aria-label="Site map"');
+      for (const href of ['https://billionaire-race.mynewwish.com/', 'https://bearbright.mynewwish.com/', 'https://games.mynewwish.com', '/demos/', '/lessons/', 'https://x.com/mynewwishllc', '/profile/'])
+        expect(footer, `${path} ${href}`).toContain(`href="${href}`);
+    }
+  });
+
   it('has the compact bar with HUD numbers and Share level on a level page, sharing its production URL', () => {
     const page = readBuiltHtml('levels/enrolled-in-claude-pro/');
     expect(page).toMatch(/Day \d+/);
@@ -228,7 +250,7 @@ describe('built site', () => {
       const headings = [...page.slice(0, page.indexOf('YOUR IDEAS')).matchAll(/<h2[^>]*>(.*?)<\/h2>/gs)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
       expect(headings).toEqual([
         'AI tools · 6 lessons',
-        'Starting a business · 6 lessons',
+        'Starting a business · 8 lessons',
         'Content creation · 2 lessons',
         'Job search · 3 lessons',
         'Money · 3 lessons',
@@ -314,8 +336,8 @@ describe('level card and level page', () => {
     expect(first).not.toContain('← Level');
     expect(first).toContain('Level 2 →');
     const last = readBuiltHtml(`levels/${numbered.at(-1)!.slug}/`);
-    expect(last).not.toContain('Level 21 →');
-    expect(last).toContain('← Level 19');
+    expect(last).not.toContain('Level 23 →');
+    expect(last).toContain('← Level 21');
   });
 
   it('loads nothing from YouTube until play is pressed, and starts the boss video at 0:41', () => {
@@ -573,7 +595,7 @@ describe.each(['production', 'ghpages'] as const)('profile and demos on %s', (ta
   it('serves the profile as JSON Resume, markdown and llms.txt that point at each other', () => {
     const json = JSON.parse(read(target, 'profile.json'));
     expect(json.basics.name).toBe('Canhua Li');
-    expect(json.projects[0].url).toBe('https://github.com/MyNewWish/newjourney');
+    expect(json.projects[0].url).toBe('https://billionaire-race.mynewwish.com/');
     expect(read(target, 'profile.md')).toMatch(/^# Canhua Li\n/);
     const llms = read(target, 'llms.txt');
     for (const path of ['/profile.md', '/profile.json', '/demos/']) expect(llms).toContain(`${PROD}${path}`);

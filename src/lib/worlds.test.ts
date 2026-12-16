@@ -86,11 +86,11 @@ describe('Worlds', () => {
 });
 
 describe('seed data (regression)', () => {
-  const journey = buildJourney({ site: seedSite, levels: seedLevels }, new Date('2026-12-15T12:00:00Z'));
+  const journey = buildJourney({ site: seedSite, levels: seedLevels }, new Date('2026-12-16T12:00:00Z'));
 
   it('has the expected Worlds', () => {
     expect(journey.worlds.map((w) => [w.label, w.levels.length, w.days])).toEqual([
-      ['Dec 14–20', 2, { from: 54, to: 55 }],
+      ['Dec 14–20', 4, { from: 54, to: 56 }],
       ['Dec 7–13', 7, { from: 47, to: 53 }],
       ['Dec 1–6', 4, { from: 41, to: 46 }],
       ['November 2026', 4, { from: 11, to: 40 }],
@@ -98,8 +98,8 @@ describe('seed data (regression)', () => {
     ]);
   });
 
-  it('has 20 numbered levels and 2 goals', () => {
-    expect(journey.levels.map((l) => l.number)).toEqual(Array.from({ length: 20 }, (_, i) => 20 - i));
+  it('has 22 numbered levels and 2 goals', () => {
+    expect(journey.levels.map((l) => l.number)).toEqual(Array.from({ length: 22 }, (_, i) => 22 - i));
     expect(journey.goals).toHaveLength(2);
   });
 });

@@ -8,6 +8,8 @@ export const GITHUB = 'https://github.com/licanhua';
 export const COMPANY_X = 'https://x.com/mynewwishllc';
 export const COMPANY_LINKEDIN = 'https://www.linkedin.com/company/my-new-wish-llc';
 export const COMPANY_EMAIL = 'social@mynewwish.com';
+// The browser games hub; its own games are listed one by one in the Shipped strip.
+export const GAMES_HUB = 'https://games.mynewwish.com';
 export const IDEAS = `${REPO}/issues?q=is%3Aissue+label%3Aidea`;
 export const NEW_IDEA = `${REPO}/issues/new?labels=idea&template=idea.yml`;
 export const HOME_SHARE_TEXT = 'Laid off from Microsoft, building MyNewWish: a real restart, one level at a time';

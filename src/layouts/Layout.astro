@@ -5,6 +5,7 @@ import { HOME_IMAGE_PATH } from '../lib/shareImage';
 import { PRODUCTION } from '../lib/links';
 import TopNav from '../components/TopNav.astro';
 import YourIdeas from '../components/YourIdeas.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 
 interface Props {
   title: string;
@@ -58,8 +59,6 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;7
   <body class="bg-paper text-ink leading-normal">
     <slot name="header"><TopNav /></slot>
     <main class="mx-auto max-w-[1040px] px-6 pt-4 pb-20"><slot />{ideas && <YourIdeas />}</main>
-    <footer class="border-t border-line p-6 text-center text-sm text-muted">
-      Canhua Li · MyNewWish LLC · Built in public with Claude Code
-    </footer>
+    <SiteFooter />
   </body>
 </html>

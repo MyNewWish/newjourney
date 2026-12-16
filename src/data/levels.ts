@@ -903,6 +903,110 @@ Letting AI agents install packages saves me hours. That is exactly why I want th
     },
   },
 
+  {
+    slug: 'mynewwish-on-x-and-linkedin',
+    date: '2026-12-16',
+    title: 'MyNewWish is on X and LinkedIn',
+    type: 'cleared',
+    opens: 'card',
+    summary: 'The company got its own X account and LinkedIn page.',
+    body: `MyNewWish LLC now has its own X account, @mynewwishllc, and its own LinkedIn company page. Both are linked from the icons at the top of this site.
+
+## What changed
+
+On Day 56, December 16, I created an X account and a LinkedIn page for MyNewWish LLC. Until now, everything about the company went out from my personal LinkedIn, mixed in with my job search.
+
+The company itself is older than that. I filed the LLC on Day 19 and bought mynewwish.com on Day 21. Since then it has shipped a games site, Bear Bright and, today, Billionaire Race. It had a name, a domain and products, but no voice of its own.
+
+## Why the company needs its own accounts
+
+My personal LinkedIn is where I look for my next AI engineer role. The people who follow it are mostly engineers and recruiters. They want to see what I can build, not every game update.
+
+The company's audience is different: players, parents who watch the kids' videos, and anyone who wants to try the next game. Updates about games, sites and videos belong on the company's own accounts, so each group gets the posts it actually came for.
+
+There is a practical reason too. If MyNewWish ever has more than one person, the company accounts can be shared. My personal account can't.
+
+## Where the links are
+
+The X and LinkedIn icons sit in the top bar of every page on this site, next to the company email. They are also on this level. Today's game launch is the first thing the new accounts have to talk about.
+
+## What it cost
+
+Nothing. Both accounts are free. They use the MyNewWish logo that went up on this site the day before.
+
+## If you are starting a company
+
+Claim the company's name on the social sites early, even before you have much to post. A handle is free today, and it may not be free later. Keep your personal account for your career, and give the company its own place to talk about what it makes.`,
+    links: [
+      { label: 'MyNewWish on X', href: 'https://x.com/mynewwishllc' },
+      { label: 'MyNewWish on LinkedIn', href: 'https://www.linkedin.com/company/my-new-wish-llc' },
+    ],
+    lessons: [
+      {
+        text: 'Give the company its own X and LinkedIn accounts early. A handle is free, and it keeps product news off your personal job-search feed.',
+        topic: 'business',
+      },
+    ],
+    seo: {
+      title: 'MyNewWish LLC Is on X and LinkedIn',
+      description: 'My one-person company got its own X account and LinkedIn page on Day 56.',
+      keyphrase: 'MyNewWish LLC',
+    },
+  },
+
+  {
+    slug: 'shipped-billionaire-race',
+    date: '2026-12-16',
+    title: 'Shipped Billionaire Race',
+    type: 'cleared',
+    opens: 'game',
+    url: 'https://billionaire-race.mynewwish.com/',
+    summary: 'A free stock-market battle game: race a billionaire’s fortune on real market data.',
+    body: `Billionaire Race is a free stock-market battle game. You pick a billionaire rival, equip up to 5 stocks, and race their fortune on real market data. It is live today on billionaire-race.mynewwish.com.
+
+## How it plays
+
+You choose a rival from eight billionaires: Elon Musk, Jeff Bezos, Mark Zuckerberg, Larry Ellison, Larry Page, Jensen Huang, Bill Gates and Warren Buffett. Then you equip a loadout of up to 5 stocks with 100 HP.
+
+Real market days replay on your clock, one day late. Every tick moves both you and your rival. You win when your fortune reaches 150% of theirs, and you lose if it falls to 50%.
+
+It uses real market data and no real money. Nothing to install: it runs in the browser.
+
+## Why a stock game
+
+The market is a race that already happens every day. Each billionaire's fortune mostly rides on a few stocks, so it moves with the market in a way anyone can follow. Billionaire Race turns that into a battle you can pick a side in: your five picks against theirs, scored on the same real days.
+
+No real money changes hands. You can try a bold loadout, lose, and try again, without it costing anything.
+
+## Where it shipped
+
+On Day 56, December 16, it went live on its own subdomain, billionaire-race.mynewwish.com. It shipped four days after Bear Bright, my cozy circuit puzzle game. The same day, MyNewWish got its own X account and LinkedIn page, so this is the first launch the company can announce from its own accounts.
+
+## What it cost
+
+Nothing new in the ledger. Like Bear Bright, it lives on a subdomain of mynewwish.com, which I bought on Day 21. A new game costs a DNS record, not another purchase.
+
+## Play it
+
+The link is on this level. Pick a rival, build a loadout, and see whether your fortune reaches 150% of theirs before it drops to half.
+
+## If you are building a small game
+
+Real data can do a lot of the work. A game that replays real market days doesn't need hand-made levels: every day of data is a new round.`,
+    links: [{ label: 'Play Billionaire Race', href: 'https://billionaire-race.mynewwish.com/' }],
+    lessons: [
+      {
+        text: 'Real public data can stand in for hand-made levels: a game that replays real market days gets a new round every day.',
+        topic: 'business',
+      },
+    ],
+    seo: {
+      title: 'Shipped Billionaire Race: A Stock-Market Battle Game',
+      description: 'A free browser game: pick a billionaire rival, equip 5 stocks and race their fortune on real market data.',
+      keyphrase: 'stock market game',
+    },
+  },
+
   // Goals: not numbered, shown at the top of the timeline.
   {
     slug: 'publish-bear-bright-on-google-play',

@@ -28,7 +28,7 @@ You don't have to choose between "find a job" and "build something". I did both,
 | Rebuilt my résumé | [ai-job-search](https://github.com/ai-job-search-dev/ai-job-search): write impact once, generate every résumé | $0 |
 | Put up a profile page that shows my work in under a minute | [My profile](https://newjourney.mynewwish.com/profile/) | $0 |
 | Used my own GPU as an AI API | [comfy-gateway](https://github.com/MyNewWish/comfy-gateway) (images) and [chorus-tts](https://github.com/MyNewWish/chorus-tts) (voices), with ComfyUI behind an OpenAI-compatible API | $0, on an RTX 4080 I already had |
-| Shipped games | [games.mynewwish.com](https://games.mynewwish.com) and [Bear Bright](https://bearbright.mynewwish.com/), a cozy puzzle with 5,000 levels | $25 Play Console |
+| Shipped games | [games.mynewwish.com](https://games.mynewwish.com), [Bear Bright](https://bearbright.mynewwish.com/), a cozy puzzle with 5,000 levels, and [Billionaire Race](https://billionaire-race.mynewwish.com/), a stock-market battle game | $25 Play Console |
 | Kept making kids' videos | The OpenMontage pipeline and two YouTube channels | $0 |
 | Hosted everything | One domain, Cloudflare, GitHub | $59.56 for 3 years |
 
@@ -38,6 +38,8 @@ You don't have to choose between "find a job" and "build something". I did both,
 |---|---|---|
 | next | | 🎯 Publish Bear Bright on Google Play (closed testing now) |
 | next | | 🎯 1,000 subscribers on Kids' Bedtime Stories (568 now) |
+| 56 | Dec 16 | ✅ **Shipped [Billionaire Race](https://billionaire-race.mynewwish.com/).** A free stock-market battle game: pick a billionaire rival, equip 5 stocks and race their fortune on real market data. |
+| 56 | Dec 16 | ✅ MyNewWish got its own [X account](https://x.com/mynewwishllc) and [LinkedIn page](https://www.linkedin.com/company/my-new-wish-llc) |
 | 55 | Dec 15 | ✅ **Put my AI work in a box.** A scary PyPI report, then half a day moving to WSL with Windows access off, a devcontainer and Claude in the cloud. |
 | 55 | Dec 15 | ✅ **Bear Bright in closed testing on Google Play.** Needs 12 testers for 14 days, or a D-U-N-S number. [Help wanted](https://play.google.com/store/apps/details?id=com.mynewwish.bearbright). |
 | 52 | Dec 12 | 🪤 **An AI chatbot sent me to the wrong Google console.** Paid $25 I didn't need to (disputed). |
