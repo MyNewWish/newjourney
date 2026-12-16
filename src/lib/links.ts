@@ -6,6 +6,7 @@ export const LINKEDIN = 'https://www.linkedin.com/in/licanhua';
 export const GITHUB = 'https://github.com/licanhua';
 // MyNewWish LLC's own accounts, shown as icons in the top nav.
 export const COMPANY_X = 'https://x.com/mynewwishllc';
+export const COMPANY_FACEBOOK = 'https://www.facebook.com/mynewwish/';
 export const COMPANY_LINKEDIN = 'https://www.linkedin.com/company/my-new-wish-llc';
 export const COMPANY_EMAIL = 'social@mynewwish.com';
 // The browser games hub; its own games are listed one by one in the Shipped strip.

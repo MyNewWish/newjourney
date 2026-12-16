@@ -152,7 +152,7 @@ describe('built site', () => {
     for (const path of ['', 'levels/enrolled-in-claude-pro/', 'profile/']) {
       const footer = readBuiltHtml(path).split('<footer')[1];
       expect(footer, path).toContain('aria-label="Site map"');
-      for (const href of ['https://billionaire-race.mynewwish.com/', 'https://bearbright.mynewwish.com/', 'https://games.mynewwish.com', '/demos/', '/lessons/', 'https://x.com/mynewwishllc', '/profile/'])
+      for (const href of ['https://billionaire-race.mynewwish.com/', 'https://bearbright.mynewwish.com/', 'https://games.mynewwish.com', '/demos/', '/lessons/', 'https://x.com/mynewwishllc', 'https://www.facebook.com/mynewwish/', '/profile/'])
         expect(footer, `${path} ${href}`).toContain(`href="${href}`);
     }
   });
