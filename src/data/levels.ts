@@ -962,7 +962,7 @@ Claim the company's name on the social sites early, even before you have much to
     opens: 'game',
     url: 'https://billionaire-race.mynewwish.com/',
     summary: 'A free stock-market battle game: race a billionaire’s fortune on real market data.',
-    body: `Billionaire Race is a free stock-market battle game. You pick a billionaire rival, equip up to 5 stocks, and race their fortune on real market data. It is live today on billionaire-race.mynewwish.com.
+    body: `Billionaire Race is a free stock-market battle game, and a prototype to test an idea. You pick a billionaire rival, equip up to 5 stocks, and race their fortune on real market data. It is live today on billionaire-race.mynewwish.com.
 
 ## How it plays
 
@@ -972,11 +972,19 @@ Real market days replay on your clock, one day late. Every tick moves both you a
 
 It uses real market data and no real money. Nothing to install: it runs in the browser.
 
-## Why a stock game
+## Why I built it
 
-The market is a race that already happens every day. Each billionaire's fortune mostly rides on a few stocks, so it moves with the market in a way anyone can follow. Billionaire Race turns that into a battle you can pick a side in: your five picks against theirs, scored on the same real days.
+Billionaire Race is a game prototype. It exists to test one idea, not to be a finished game.
 
-No real money changes hands. You can try a bold loadout, lose, and try again, without it costing anything.
+In today's card battle games, a card's power comes from one of two places. Either the designer writes the numbers into the rules, or the game rolls dice. Nothing in the real world changes a card. I wanted to try a third way: tie a card's stats to something real. For example, a creature like Pikachu could have its attack tied to Microsoft stock and its defense tied to Meta. When Microsoft has a good day, its attack goes up.
+
+Billionaire Race is the smallest version of that idea I could ship. The rivals are billionaires, because their fortunes already ride on a few stocks. Your loadout of stocks is your deck, and real market days decide the fight. No real money changes hands.
+
+## What doesn't work yet
+
+Connecting a small free game to a live market feed was harder than I expected. So the game replays real market days one day late instead of live. The stock list is also short: 19 stocks and funds. That is enough to test the idea.
+
+It is also buggy. I built it fast to check the concept, not to polish it. If people find the idea fun, and this kind of design draws real interest, I will turn it into proper games and fix it properly.
 
 ## Where it shipped
 
@@ -992,7 +1000,7 @@ The link is on this level. Pick a rival, build a loadout, and see whether your f
 
 ## If you are building a small game
 
-Real data can do a lot of the work. A game that replays real market days doesn't need hand-made levels: every day of data is a new round.`,
+Real data can do a lot of the work. A game that replays real market days doesn't need hand-made levels: every day of data is a new round. And ship the smallest version that tests your idea, bugs and all, before you spend time polishing it.`,
     links: [{ label: 'Play Billionaire Race', href: 'https://billionaire-race.mynewwish.com/' }],
     lessons: [
       {
