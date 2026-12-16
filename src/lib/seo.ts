@@ -1,6 +1,6 @@
 // Pure SEO helpers: build-target settings, URLs, JSON-LD, sitemap and RSS. No I/O, no clock reads.
 import type { NumberedLevel } from './journey';
-import { COMPANY_LINKEDIN, COMPANY_X, GITHUB, HOME_SHARE_TEXT, LINKEDIN, PRODUCTION } from './links';
+import { COMPANY_EMAIL, COMPANY_LINKEDIN, COMPANY_X, GITHUB, HOME_SHARE_TEXT, LINKEDIN, PRODUCTION } from './links';
 
 export interface TargetConfig {
   site: string;
@@ -51,6 +51,7 @@ export const siteJsonLd = () => [
     url: 'https://mynewwish.com',
     logo: `${PRODUCTION}/mynewwish-logo-512.png`,
     sameAs: [COMPANY_LINKEDIN, COMPANY_X],
+    email: COMPANY_EMAIL,
     founder: { '@id': PERSON_ID },
   },
 ];
