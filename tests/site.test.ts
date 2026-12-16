@@ -203,6 +203,16 @@ describe('built site', () => {
     expect(home).toContain('−$25.00 · disputed');
   });
 
+  it('shows the Billionaire Race showcase with emoji pictures, not emoji characters', () => {
+    const page = readBuiltHtml('levels/shipped-billionaire-race/');
+    expect(page).not.toMatch(/\p{Extended_Pictographic}/u);
+    expect(page).toContain('Try a market day');
+    expect(page).toContain('The 19 stocks and funds you can pick');
+    expect(page.match(/<img[^>]*\.svg"[^>]*alt=""/g)?.length).toBeGreaterThan(20);
+    expect(page.match(/alt="[^"]*screen[^"]*"/g)).toHaveLength(3); // the game screenshots
+    expect(readBuiltHtml('levels/mynewwish-on-x-and-linkedin/')).not.toContain('Try a market day'); // other levels stay plain
+  });
+
   it('has no emoji', () => {
     expect(home).not.toMatch(/\p{Extended_Pictographic}/u);
     expect(readBuiltHtml('achievements/')).not.toMatch(/\p{Extended_Pictographic}/u);

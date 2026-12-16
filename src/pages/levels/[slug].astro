@@ -13,7 +13,9 @@ import { TYPE_STYLE, costLabel, dayLabel, formatDate } from '../../lib/format';
 import { TOPIC_LABEL } from '../../lib/lessons';
 import { LINKEDIN, PRODUCTION } from '../../lib/links';
 import { blogPostingJsonLd, levelPath, withBase, worldPath } from '../../lib/seo';
-import { bodyBlocks, levelLinks, readingMinutes, viewsNote } from '../../lib/story';
+import { bodySections, levelLinks, readingMinutes, viewsNote } from '../../lib/story';
+import Emoji from '../../components/Emoji.astro';
+import { showcases } from '../../components/showcase';
 
 // Numbered levels, plus a page per goal: no number, date, World or share image of its own.
 export const getStaticPaths = (() => [
@@ -31,6 +33,8 @@ const progress = level.goal?.target && `${(level.goal.progress ?? 0).toLocaleStr
 const h2 = 'mt-3 mb-0 font-display text-[26px] font-bold';
 const base = import.meta.env.BASE_URL;
 const card = 'min-h-11 rounded-card border border-line bg-surface px-4 py-3 text-ink no-underline';
+const show = showcases[level.slug];
+const Show = show?.Component;
 const crumb = 'inline-flex min-h-11 items-center text-accent';
 ---
 
@@ -71,7 +75,22 @@ const crumb = 'inline-flex min-h-11 items-center text-accent';
 
       {level.video && <Video video={level.video} title={level.title} note={viewsNote(level)} />}
 
-      {bodyBlocks(level.body).map((b) => ('h2' in b ? <h2 class={h2}>{b.h2}</h2> : <p class="m-0">{b.p}</p>))}
+      {Show && show.top && <Show part={show.top} />}
+
+      {
+        bodySections(level.body).map((s) => (
+          <>
+            {s.h2 && (
+              <h2 class={h2}>
+                {show?.icons[s.h2] && <Emoji name={show.icons[s.h2]} size={30} class="mr-2" />}
+                {s.h2}
+              </h2>
+            )}
+            {s.ps.map((p) => <p class="m-0">{p}</p>)}
+            {Show && s.h2 && show.after[s.h2] && <Show part={show.after[s.h2]} />}
+          </>
+        ))
+      }
 
       {
         level.lessons?.map((l) => (

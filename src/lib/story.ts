@@ -17,6 +17,16 @@ export const bodyBlocks = (body: string): Block[] =>
       return p ? [{ h2: first.slice(3) }, { p }] : [{ h2: first.slice(3) }];
     });
 
+// Body blocks grouped under their "## " heading; text before the first heading has none.
+export type Section = { h2?: string; ps: string[] };
+export const bodySections = (body: string): Section[] =>
+  bodyBlocks(body).reduce<Section[]>((out, b) => {
+    if ('h2' in b) out.push({ h2: b.h2, ps: [] });
+    else if (out.length) out[out.length - 1].ps.push(b.p);
+    else out.push({ ps: [b.p] });
+    return out;
+  }, []);
+
 const WORDS_PER_MINUTE = 200;
 export const readingMinutes = (body: string) =>
   Math.max(1, Math.ceil(body.split(/\s+/).filter(Boolean).length / WORDS_PER_MINUTE));

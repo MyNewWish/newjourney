@@ -39,7 +39,8 @@ real costs, real mistakes.
   - System-ui for body text, **Space Grotesk** (Google Fonts, weights 500 and 700) for headings and HUD numbers, 14px corner radius.
   - Colors for the level types (badge text on tint; all pass 4.5:1): cleared = accent on `#e9eefc`, boss `#6b3fc2` on `#f0eafc`, experiment `#0f766e` on `#e2f3f0`, trap `#b54708` on `#fdefe3`, goal `#5d6170` with a dashed border. Coins: `#6b5310` on `#fff7e0`.
   - Logo: the MyNewWish mark, a dotted journey path rising to a wish star on an accent tile. It is the favicon, sits before "New Journey" in the top nav, and is on every share card. Files and how to regenerate them: `docs/brand/README.md`.
-  - No emoji in the UI. Icons are inline stroke SVG. The emoji in this spec are shorthand only.
+  - No emoji characters in the UI. Icons are inline stroke SVG. The emoji in this spec are shorthand only.
+  - **Showcases** (ADR 0003): a level may get game-store panels in its own game's colors, placed between its sections (`src/components/showcase/`). Only showcases use emoji, as Fluent Emoji Flat pictures (MIT, `src/assets/emoji/`), never as characters. The level text stays in `levels.ts`, so SEO, the feed and the card are unchanged. First one: Shipped Billionaire Race.
 - The career profile lives on this site at `/profile/` (ADR 0002, spec #15). It replaces the old "two sites" split; licanhuadev.github.io/profile is left as it is, and this repo does not depend on it.
 
 ## 4. SEO (from day one)

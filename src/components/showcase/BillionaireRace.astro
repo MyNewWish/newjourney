@@ -1,0 +1,293 @@
+---
+// Game-store panels for the "Shipped Billionaire Race" level, in the game's own navy and gold (both themes).
+// The level page drops each part in after the section it belongs to; the level text stays in levels.ts.
+import { Image } from 'astro:assets';
+import Emoji from '../Emoji.astro';
+import type { Part } from './index';
+import rival from '../../assets/levels/billionaire-race/rival.webp';
+import loadout from '../../assets/levels/billionaire-race/loadout.webp';
+import battle from '../../assets/levels/billionaire-race/battle.webp';
+
+interface Props {
+  part: Part;
+}
+const { part } = Astro.props;
+const PLAY = 'https://billionaire-race.mynewwish.com/';
+
+const tags = [
+  ['free_button', 'Free'],
+  ['globe_with_meridians', 'Plays in the browser'],
+  ['chart_increasing', 'Real market data'],
+  ['dollar_banknote', 'No real money'],
+  ['test_tube', 'Concept test'],
+  ['lady_beetle', 'Buggy'],
+];
+const facts = [
+  ['8', 'money_mouth_face', 'billionaire rivals'],
+  ['19', 'chart_increasing', 'stocks and funds'],
+  ['5', 'backpack', 'loadout slots'],
+  ['100', 'red_heart', 'HP to split'],
+];
+const modes = [
+  { e: 'scroll', t: 'Rules', p: 'A designer sets the numbers. Fair and balanced, but the same every time.', ex: 'Attack 55, always.' },
+  { e: 'game_die', t: 'Random', p: 'Dice or shuffles decide. Exciting, but the luck means nothing.', ex: 'Attack 55 plus a dice roll.' },
+  { e: 'globe_showing_americas', t: 'Real world', p: 'A real signal decides. You can study it, bet on it and argue about it with friends.', ex: 'Attack 55 times today’s MSFT move.', on: true },
+];
+const map = [
+  ['joker', 'A battle card', 'Stats set by rules or dice', 'money_mouth_face', 'A billionaire rival', 'Stats are their real holdings, such as Musk: TSLA 40%, Shield 60%'],
+  ['crossed_swords', 'Your deck', 'Cards you collect', 'backpack', 'Your loadout', 'Up to 5 stocks plus a Cash shield, with 100 HP split between them'],
+  ['shield', 'Win condition', 'Knock out the other card', 'chart_increasing', 'Real trading days', 'Reach 150% of their fortune to win. Drop to 50% and you’re knocked out.'],
+];
+const shots = [
+  { img: rival, t: 'Choose your rival', e: 'money_mouth_face', p: 'Eight billionaires, each fighting with the stocks their fortune is really in.', alt: 'Choose your rival screen: eight billionaires, each with their main stock and shield share' },
+  { img: loadout, t: 'Equip your loadout', e: 'backpack', p: 'Up to 5 stocks and a Cash shield, with 100 HP split between them.', alt: 'Equip your loadout screen with MSFT 30, NVDA 25, META 20, GOOGL 15 and Cash 10' },
+  { img: battle, t: 'Fight on market time', e: 'stopwatch', p: 'A real trading day replays on your clock. Every tick moves you and your rival.', alt: 'Live battle screen: your percentage against Musk’s, on a bar from lose at 50% to win at 150%' },
+];
+const tickers = ['AAPL', 'MSFT', 'NVDA', 'GOOGL', 'AMZN', 'META', 'TSLA', 'ORCL', 'AVGO', 'AMD', 'NFLX', 'PLTR', 'COIN', 'JPM', 'LLY', 'SPY', 'QQQ', 'GLD', 'IBIT'];
+const road = [
+  { e: 'test_tube', s: 'Now', t: 'Concept test', p: 'Billionaires as rivals, stocks as gear, one day late, 19 symbols, and some bugs.', on: true },
+  { e: 'eyes', s: 'Next', t: 'See if it clicks', p: 'Do people come back the next trading day to see how their loadout did?' },
+  { e: 'joker', s: 'If it does', t: 'Real games', p: 'Creature cards whose attack and defense ride real stocks, with more symbols and better data.' },
+];
+---
+
+{
+  part === 'top' && (
+    <section class="cab hero" aria-label="Billionaire Race at a glance">
+      <div class="top">
+        <div>
+          <div class="app">
+            <span class="icon"><Emoji name="crossed_swords" size={52} /></span>
+            <div>
+              <div class="name">Billionaire Race</div>
+              <div class="dev">MyNewWish LLC · concept test</div>
+            </div>
+          </div>
+          <p class="lead"><Emoji name="light_bulb" /> What if a battle card’s power came from the real world? Here it moves with the real stock market.</p>
+          <ul class="tags">
+            {tags.map(([e, t]) => <li><Emoji name={e} size={18} /> {t}</li>)}
+          </ul>
+          <a class="play min-h-11" href={PLAY}><Emoji name="video_game" size={22} /> Play free</a>
+          <dl class="facts">
+            {facts.map(([n, e, t]) => (
+              <div>
+                <dt>{n}</dt>
+                <dd><Emoji name={e} size={16} /> {t}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div class="stage">
+          <div class="tcard" role="img" aria-label="Example battle card: attack follows Microsoft stock, defense follows Meta stock">
+            <div class="tin">
+              <div class="thead"><span><Emoji name="high_voltage" size={18} /> Voltbit</span><small>Electric · example</small></div>
+              <svg viewBox="0 0 300 170" class="art" aria-hidden="true">
+                <defs>
+                  <linearGradient id="br-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd3ff" /><stop offset="1" stop-color="#c8f0ff" /></linearGradient>
+                  <linearGradient id="br-bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe7c4" /><stop offset="1" stop-color="#2bb38f" /></linearGradient>
+                  <linearGradient id="br-gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9be07a" /><stop offset="1" stop-color="#5bb04a" /></linearGradient>
+                </defs>
+                <rect width="300" height="170" fill="url(#br-sky)" />
+                <ellipse cx="80" cy="34" rx="34" ry="12" fill="#fff" opacity=".8" />
+                <ellipse cx="230" cy="26" rx="26" ry="9" fill="#fff" opacity=".7" />
+                <path d="M0 132 Q150 112 300 132 V170 H0Z" fill="url(#br-gr)" />
+                <ellipse cx="150" cy="146" rx="62" ry="9" fill="#1d5a2a" opacity=".35" />
+                <path d="M112 46 L96 18 L110 22 L102 0 L126 34 L112 30Z" fill="#ffd400" stroke="#b88a00" stroke-width="2" />
+                <path d="M188 46 L204 18 L190 22 L198 0 L174 34 L188 30Z" fill="#ffd400" stroke="#b88a00" stroke-width="2" />
+                <path d="M150 40 C196 40 214 78 210 106 C206 134 182 146 150 146 C118 146 94 134 90 106 C86 78 104 40 150 40Z" fill="url(#br-bd)" />
+                <path d="M150 40 C196 40 214 78 210 106 C209 116 205 124 199 131 C204 96 186 58 150 52Z" fill="#1c8f71" opacity=".45" />
+                <path d="M112 60 C122 48 136 44 150 44" stroke="#d9fff2" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8" />
+                <ellipse cx="150" cy="112" rx="34" ry="24" fill="#d9fff2" />
+                <circle cx="128" cy="84" r="11" fill="#14213d" /><circle cx="172" cy="84" r="11" fill="#14213d" />
+                <circle cx="132" cy="80" r="4" fill="#fff" /><circle cx="176" cy="80" r="4" fill="#fff" />
+                <circle cx="114" cy="100" r="7" fill="#ff8fa3" opacity=".7" /><circle cx="186" cy="100" r="7" fill="#ff8fa3" opacity=".7" />
+                <path d="M140 100 Q150 108 160 100" stroke="#14213d" stroke-width="3" fill="none" stroke-linecap="round" />
+                <path d="M204 110 L236 92 L230 104 L254 98 L226 124 L232 112Z" fill="#ffd400" stroke="#b88a00" stroke-width="2" />
+              </svg>
+              <div class="stat"><Emoji name="crossed_swords" size={16} /> ATK<span class="bar"><i data-bar="atk" style="width:67%;background:#e8590c"></i></span><b data-val="atk">80</b><span class="bind" style="background:#0067b8">MSFT</span></div>
+              <div class="chg" data-chg="atk"></div>
+              <div class="stat"><Emoji name="shield" size={16} /> DEF<span class="bar"><i data-bar="def" style="width:50%;background:#1971c2"></i></span><b data-val="def">60</b><span class="bind" style="background:#0866ff">META</span></div>
+              <div class="chg" data-chg="def"></div>
+              <div class="tfoot">Attack rides Microsoft stock. Defense rides Meta stock. A green day makes the card stronger.</div>
+            </div>
+          </div>
+          <div class="sim">
+            <button type="button" class="min-h-11" data-sim="roll"><Emoji name="game_die" size={18} /> Try a market day</button>
+            <button type="button" class="min-h-11" data-sim="reset">Reset</button>
+          </div>
+          <p class="note">Simulated moves, not live prices. Voltbit is a made-up example creature.</p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+{
+  part === 'why' && (
+    <ul class="modes">
+      {modes.map((m) => (
+        <li class:list={['mode', { on: m.on }]}>
+          <Emoji name={m.e} size={40} />
+          <h3>{m.t}{m.on && <span class="pill">this game</span>}</h3>
+          <p>{m.p}</p>
+          <div class="ex">{m.ex}</div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+{
+  part === 'shots' && (
+    <section class="cab" aria-label="How the prototype plays">
+      <div class="map">
+        {map.map(([e1, t1, p1, e2, t2, p2]) => (
+          <>
+            <div class="a"><b><Emoji name={e1} size={18} /> {t1}</b><span>{p1}</span></div>
+            <div class="arr" aria-hidden="true">→</div>
+            <div class="a"><b><Emoji name={e2} size={18} /> {t2}</b><span>{p2}</span></div>
+          </>
+        ))}
+      </div>
+      <div class="shots" data-track>
+        {shots.map((s, i) => (
+          <figure class="shot">
+            <div class="phone"><Image src={s.img} alt={s.alt} width={260} densities={[1, 2]} /></div>
+            <figcaption><b>{i + 1} · {s.t} <Emoji name={s.e} size={18} /></b><span>{s.p}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="navs">
+        <button type="button" class="min-h-11" data-step="-1" aria-label="Previous screenshot">←</button>
+        <button type="button" class="min-h-11" data-step="1" aria-label="Next screenshot">→</button>
+      </div>
+    </section>
+  )
+}
+
+{
+  part === 'limits' && (
+    <section class="cab" aria-label="Stocks in the game and where it could go">
+      <h3 class="lbl"><Emoji name="package" size={20} /> The 19 stocks and funds you can pick</h3>
+      <ul class="ticks">{tickers.map((t) => <li>{t}</li>)}</ul>
+      <h3 class="lbl" style="margin-top:26px"><Emoji name="rocket" size={20} /> Where this could go</h3>
+      <ol class="road">
+        {road.map((r) => (
+          <li class:list={{ on: r.on }}>
+            <span class="dot"><Emoji name={r.e} size={26} /></span>
+            <span class="st">{r.s}</span>
+            <b>{r.t}</b>
+            <span>{r.p}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="tell"><Emoji name="speech_balloon" size={18} /> Found a bug, or think it’s fun? Tell me on <a class="inline-flex min-h-11 items-center" href="https://x.com/mynewwishllc">X</a> or <a class="inline-flex min-h-11 items-center" href="https://www.linkedin.com/company/my-new-wish-llc">LinkedIn</a>.</p>
+    </section>
+  )
+}
+
+<script>
+  // Example card: a simulated market day moves ATK with "MSFT" and DEF with "META". Not live prices.
+  const base = { atk: 80, def: 60 };
+  const show = (moves: Record<'atk' | 'def', number | null>) => {
+    for (const k of ['atk', 'def'] as const) {
+      const m = moves[k] ?? 0;
+      const v = Math.round(base[k] * (1 + (m * 5) / 100));
+      document.querySelector(`[data-val="${k}"]`)!.textContent = String(v);
+      (document.querySelector(`[data-bar="${k}"]`) as HTMLElement).style.width = `${Math.min(100, v / 1.2)}%`;
+      const chg = document.querySelector(`[data-chg="${k}"]`) as HTMLElement;
+      chg.textContent = moves[k] === null ? '' : `${k === 'atk' ? 'MSFT' : 'META'} ${m >= 0 ? '+' : '−'}${Math.abs(m).toFixed(1)}% today`;
+      chg.style.color = m >= 0 ? '#1f8a3a' : '#c92a2a';
+    }
+  };
+  const roll = () => Math.round((Math.random() * 6 - 3) * 10) / 10;
+  document.querySelector('[data-sim="roll"]')?.addEventListener('click', () => show({ atk: roll(), def: roll() }));
+  document.querySelector('[data-sim="reset"]')?.addEventListener('click', () => show({ atk: null, def: null }));
+
+  // Screenshot carousel: the buttons scroll one phone at a time.
+  const track = document.querySelector<HTMLElement>('[data-track]');
+  const step = (dir: number) => track?.scrollBy({ left: dir * ((track.querySelector('.shot') as HTMLElement).offsetWidth + 18), behavior: 'smooth' });
+  document.querySelectorAll<HTMLElement>('[data-step]').forEach((b) => b.addEventListener('click', () => step(Number(b.dataset.step))));
+</script>
+
+<style>
+  .cab, .modes { --bg: #0a0f1f; --card: #161f3d; --line: #26315a; --ink: #eef1fa; --mute: #a7b0cc; --gold: #f5c542; }
+  .cab { background: radial-gradient(120% 90% at 85% 0%, #22306a 0%, var(--bg) 60%); color: var(--ink); border-radius: 18px; padding: clamp(18px, 3vw, 30px); container-type: inline-size; font-size: 16px; line-height: 1.5; }
+  .cab a { color: var(--gold); }
+  .cab :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .app { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+  .icon { width: 78px; height: 78px; flex: none; border-radius: 20px; background: linear-gradient(160deg, #ffd75e, #e9a91a); display: grid; place-items: center; box-shadow: 0 10px 30px #f5c54233, inset 0 -6px 0 #0002; }
+  .name { font: 700 30px/1.05 var(--font-display); }
+  .dev { color: var(--gold); font-weight: 600; font-size: 15px; margin-top: 4px; }
+  .lead { margin: 0; font-size: 18px; color: #dde3f5; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; padding: 0; list-style: none; }
+  .tags li { display: inline-flex; gap: 6px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+  .play { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 14px; background: var(--gold); color: #1a1405 !important; font: 700 18px var(--font-display); text-decoration: none; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; margin: 22px 0 0; }
+  .facts div { padding: 8px 6px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; text-align: center; }
+  .facts dt { font: 700 24px var(--font-display); }
+  .facts dd { margin: 0; font-size: 13px; color: var(--mute); }
+  .stage { display: grid; justify-items: center; }
+  .tcard { width: min(320px, 100%); border-radius: 22px; padding: 11px; background: linear-gradient(160deg, #ffe082, #f5b82e); box-shadow: 0 30px 60px #0008; transform: rotate(-2deg); }
+  .tin { background: #fffaf0; border-radius: 14px; padding: 12px; color: #1d1a10; }
+  .thead { display: flex; justify-content: space-between; align-items: baseline; font: 700 19px var(--font-display); }
+  .thead small { font: 600 13px system-ui, sans-serif; color: #7a5b00; }
+  .art { display: block; width: 100%; height: auto; margin: 8px 0 10px; border-radius: 10px; border: 3px solid #e2b23a; }
+  .stat { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; gap: 6px; align-items: center; margin-top: 6px; font-size: 14px; font-weight: 600; }
+  .bar { height: 10px; border-radius: 9px; background: #0001; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 9px; transition: width 0.5s; }
+  .bind { font: 700 12px system-ui, sans-serif; padding: 2px 7px; border-radius: 6px; color: #fff; }
+  .chg { min-height: 18px; text-align: right; font-size: 13px; font-weight: 700; }
+  .tfoot { font-size: 13px; color: #6b5a2a; margin-top: 6px; border-top: 1px dashed #d8c48a; padding-top: 6px; }
+  .sim, .navs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
+  .navs { justify-content: flex-end; margin-top: 4px; }
+  .cab button { display: inline-flex; gap: 6px; align-items: center; font: 600 16px system-ui, sans-serif; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+  .cab button:hover { border-color: var(--gold); }
+  .note { margin: 8px 0 0; font-size: 13px; color: var(--mute); text-align: center; }
+
+  .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .mode { background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .mode h3 { margin: 8px 0 0; font: 700 20px var(--font-display); }
+  .mode p { margin: 6px 0 0; font-size: 15px; color: var(--mute); line-height: 1.45; }
+  .mode.on { border: 2px solid var(--gold); background: linear-gradient(160deg, #2a2a1a, var(--bg) 60%); }
+  .ex { margin-top: 10px; font-size: 14px; background: var(--card); border-radius: 10px; padding: 7px 10px; }
+  .pill { font: 700 12px system-ui, sans-serif; background: var(--gold); color: #1a1405; border-radius: 6px; padding: 2px 8px; margin-left: 8px; vertical-align: middle; }
+
+  .map { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px 14px; align-items: center; }
+  .map .a { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; height: 100%; }
+  .map b { display: flex; gap: 6px; align-items: center; font: 700 16px var(--font-display); }
+  .map span { font-size: 14px; color: var(--mute); }
+  .arr { font-size: 22px; color: var(--gold); }
+  .shots { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 26px 2px 10px; }
+  .shot { flex: none; width: min(240px, 70vw); margin: 0; scroll-snap-align: start; }
+  .phone { border-radius: 28px; padding: 8px; background: linear-gradient(160deg, #3a4470, #1a2040); box-shadow: 0 18px 40px #0007; }
+  .phone :global(img) { display: block; width: 100%; height: auto; border-radius: 21px; }
+  figcaption { margin-top: 12px; }
+  figcaption b { display: flex; gap: 6px; align-items: center; font: 700 17px var(--font-display); }
+  figcaption span { display: block; font-size: 14px; color: var(--mute); margin-top: 2px; }
+
+  .lbl { display: flex; gap: 8px; align-items: center; margin: 0 0 12px; font: 700 20px var(--font-display); }
+  .ticks { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .ticks li { font: 700 13px var(--font-display); background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: 4px 8px; }
+  .road { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .road li { display: flex; flex-direction: column; gap: 3px; }
+  .dot { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 2px solid var(--line); margin-bottom: 6px; }
+  .road .on .dot { border-color: var(--gold); background: #2a2610; }
+  .st { font-size: 13px; font-weight: 700; color: var(--gold); }
+  .road b { font: 700 18px var(--font-display); }
+  .road li > span:last-child { font-size: 15px; color: var(--mute); }
+  .tell { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+
+  @container (width < 600px) {
+    .top { grid-template-columns: minmax(0, 1fr); }
+  }
+  @container (width < 480px) {
+    .map { grid-template-columns: minmax(0, 1fr); }
+    .arr { transform: rotate(90deg); justify-self: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar i { transition: none; }
+    .shots { scroll-behavior: auto; }
+  }
+</style>

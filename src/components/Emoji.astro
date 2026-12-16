@@ -1,0 +1,18 @@
+---
+// One Fluent Emoji Flat picture (MIT, src/assets/emoji/LICENSE). The UI has no emoji characters (spec Section 3); showcases use these images instead.
+import type { ImageMetadata } from 'astro';
+
+const files = import.meta.glob<ImageMetadata>('../assets/emoji/*.svg', { eager: true, import: 'default' });
+const EMOJI = Object.fromEntries(Object.entries(files).map(([path, img]) => [path.split('/').pop()!.replace('.svg', ''), img]));
+
+interface Props {
+  name: string; // file name in src/assets/emoji without .svg, e.g. 'rocket'
+  size?: number;
+  class?: string;
+}
+const { name, size = 20, class: cls } = Astro.props;
+const img = EMOJI[name];
+if (!img) throw new Error(`Unknown emoji "${name}"`);
+---
+
+<img src={img.src} alt="" width={size} height={size} class:list={['inline-block shrink-0 align-[-0.15em]', cls]} loading="lazy" decoding="async" />

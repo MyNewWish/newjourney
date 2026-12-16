@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bodyBlocks, levelLinks, readingMinutes, videoStartLabel } from './story';
+import { bodyBlocks, bodySections, levelLinks, readingMinutes, videoStartLabel } from './story';
 
 describe('levelLinks', () => {
   const base = { opens: 'link' as const, url: 'https://a.example' };
@@ -31,6 +31,16 @@ describe('bodyBlocks', () => {
     },
   ])('$body', ({ body, expected }) => {
     expect(bodyBlocks(body)).toEqual(expected);
+  });
+});
+
+describe('bodySections', () => {
+  it('groups paragraphs under their heading', () => {
+    expect(bodySections('Intro.\n\n## A\n\nOne.\n\nTwo.\n\n## B')).toEqual([
+      { ps: ['Intro.'] },
+      { h2: 'A', ps: ['One.', 'Two.'] },
+      { h2: 'B', ps: [] },
+    ]);
   });
 });
 
