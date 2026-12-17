@@ -21,7 +21,7 @@ real costs, real mistakes.
 | Repo | `MyNewWish/newjourney`, the default branch is **`main`**. **Private for now**, to be made public before launch, after the level text is edited. |
 | Production | **Cloudflare Workers** (static assets only, `wrangler.jsonc` serves `dist/`), using Workers Builds Git integration with **`release`** as the production branch: build `npm run build` with `DEPLOY_TARGET=production`, deploy `npx wrangler deploy`. Builds for other branches are turned off. It is served at `newjourney.mynewwish.com`. |
 | Promote | A manual GitHub Actions workflow, **"Promote to release"** (`workflow_dispatch`), fast-forwards `release` to `main`, and Cloudflare then deploys. No Cloudflare token is stored anywhere. `release` always equals what is live. |
-| Live preview | **GitHub Pages**, built by GitHub Actions from `main` on every push, **every 6 hours** (cron), and on manual dispatch. It is served at `mynewwish.github.io/newjourney/`. GitHub Pages on a private repo needs a paid GitHub plan, so the preview goes live when the repo is made public. Until then, use `astro preview` locally; Cloudflare Pages works with private repos. |
+| Live preview | **None.** GitHub Pages is turned off and not deployed, because a second public copy hurt Google indexing of production. Use `astro preview` locally. The `ghpages` build target is kept and is still built and tested in CI (`npm test` builds both targets). |
 | Build target | The environment variable `DEPLOY_TARGET=production\|ghpages` sets the Astro `site`/`base` (the `/newjourney/` prefix on GitHub Pages) and the SEO mode (Section 4). |
 | DNS | Domain registered at Squarespace, DNS on Cloudflare: a CNAME `newjourney` record pointing to the Pages project |
 | Analytics | Cloudflare Web Analytics: no cookies, no consent banner |
@@ -208,7 +208,7 @@ Built-in mini-games, a Chinese translation, automatic subscriber counts (YouTube
 
 ## 14. Content workflow
 
-Claude drafts each level page and its lessons from these facts. Canhua edits them for voice before launch. Adding a level or charge later means editing one data file and pushing to `main`, which updates GitHub Pages within minutes. When the preview looks right, run "Promote to release" to update production.
+Claude drafts each level page and its lessons from these facts. Canhua edits them for voice before launch. Adding a level or charge later means editing one data file and pushing to `main`. When it looks right, run "Promote to release" to update production.
 
 ## 15. UX (approved design)
 
@@ -235,7 +235,7 @@ On level pages the top bar is compact. It shows the wordmark, the four HUD numbe
 - Home shares `https://newjourney.mynewwish.com/`, with the X text "Laid off from Microsoft, building MyNewWish: a real restart, one level at a time".
 - A level page shares its own `/levels/<slug>` URL, so the preview uses that level's generated share image (Section 4).
 - The menu closes on Escape or an outside click, and keyboard focus returns to the button.
-- Share URLs always use the production domain, also on the GitHub Pages preview.
+- Share URLs always use the production domain, also in the ghpages build.
 
 ### Home (`/`), top to bottom
 
