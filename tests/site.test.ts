@@ -614,7 +614,11 @@ describe.each(['production', 'ghpages'] as const)('profile and demos on %s', (ta
   it('serves the profile as JSON Resume, markdown and llms.txt that point at each other', () => {
     const json = JSON.parse(read(target, 'profile.json'));
     expect(json.basics.name).toBe('Canhua Li');
-    expect(json.projects[0].url).toBe('https://billionaire-race.mynewwish.com/');
+    // Demos lead the projects, newest first. Repos come live from GitHub (or the cached copy), so check the order, not a fixed URL.
+    const demos = json.projects.filter((p: { type?: string }) => p.type);
+    expect(json.projects[0]).toBe(demos[0]);
+    expect(demos.map((p: { startDate: string }) => p.startDate)).toEqual(demos.map((p: { startDate: string }) => p.startDate).sort().reverse());
+    expect(demos.map((p: { url: string }) => p.url)).toContain('https://billionaire-race.mynewwish.com/');
     expect(read(target, 'profile.md')).toMatch(/^# Canhua Li\n/);
     const llms = read(target, 'llms.txt');
     for (const path of ['/profile.md', '/profile.json', '/demos/']) expect(llms).toContain(`${PROD}${path}`);
