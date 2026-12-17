@@ -1,4 +1,4 @@
-// Outbound links (spec Section 15). Share URLs always use production, also on the GitHub Pages preview.
+// Outbound links (spec Section 15). Share URLs always use production, also in the ghpages build.
 export const PRODUCTION = 'https://newjourney.mynewwish.com';
 export const REPO = 'https://github.com/MyNewWish/newjourney';
 export const PROFILE = '/profile/'; // internal: wrap in withBase

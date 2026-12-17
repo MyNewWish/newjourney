@@ -1015,6 +1015,112 @@ Real data can do a lot of the work. A game that replays real market days doesn't
     },
   },
 
+  {
+    slug: 'sketchboard-ideas-anytime',
+    date: '2026-12-16',
+    title: 'Sketchboard: write down ideas with Claude, anytime',
+    type: 'cleared',
+    opens: 'card',
+    summary: 'A repo for rough ideas, with a brainstorming skill I can run while my dev machine is off.',
+    body: `Sketchboard is a new repo for rough ideas. I talk an idea through with Claude, and it ends up as a design doc in the repo, even when my dev machine is turned off.
+
+## The problem
+
+Ideas don't wait for me to be at my desk. Since Day 55, my AI work runs in a box: WSL, a devcontainer and Claude in the cloud. That made my machine safer, but it also meant a good idea that came up away from my desk had nowhere to go.
+
+## What I built
+
+Sketchboard is a GitHub repo with no code in it. It holds ideas and the design docs that come out of them. Each idea that gets built gets its own repo later.
+
+Inside it is a modified copy of the brainstorming skill from obra/superpowers, which is MIT licensed. Claude asks me questions one at a time, compares a few approaches, and writes the approved design to docs/specs/. That doc is the end of the process.
+
+Because the repo lives on GitHub, I can open it from a Claude cloud session on my phone. My dev machine can stay off.
+
+## The first idea it caught
+
+The first design doc, written the same day, is a free tester exchange for Android developers. Google Play makes new personal accounts find 12 testers for 14 days, and I wanted a free way for developers to test each other's apps. The design was approved. Then I checked what already exists, and found that the idea was already covered. That story is the next level.
+
+## What it cost
+
+Nothing. It's a GitHub repo and a skill file, on the Claude plan I already pay for.
+
+## If you have more ideas than time
+
+Give your ideas one place to live that you can reach from anywhere, and end each one with a short written design. A design doc is cheap, and it's the moment you find out whether the idea is worth building.`,
+    links: [{ label: 'Sketchboard on GitHub', href: 'https://github.com/MyNewWish/sketchboard' }],
+    lessons: [
+      {
+        text: 'Keep an idea board you can reach from your phone, and end every idea in a short design doc before writing any code.',
+        topic: 'ai-tools',
+      },
+    ],
+    seo: {
+      title: 'Sketchboard: Brainstorm Ideas with Claude from Anywhere',
+      description: 'A repo for rough ideas and a brainstorming skill that turns them into design docs, even with my dev machine off.',
+      keyphrase: 'brainstorm ideas with Claude',
+    },
+  },
+
+  {
+    slug: 'testers-from-theclosedtest',
+    date: '2026-12-16',
+    title: 'Found Android testers on TheClosedTest',
+    type: 'cleared',
+    opens: 'card',
+    summary: 'I designed my own tester exchange, then found free ones already exist. Picked TheClosedTest.',
+    body: `To get Bear Bright's 12 testers, I'm using TheClosedTest, a free app where Android developers test each other's apps. I chose it after designing my own version and then finding it already existed.
+
+## The problem
+
+Bear Bright has been in closed testing on Google Play since Day 55. My Play Console is a personal account, so Google needs 12 testers who stay opted in for 14 days before I can apply for production. I didn't have 12 Android users to ask.
+
+## I designed one first
+
+My first idea was to build it myself: a free, open-source website where every developer who wants testers also tests other developers' apps. I wrote it up in Sketchboard as a full design: sign-in with Gmail, points for testing, and a browse order that pushes almost-done apps and brand-new apps to the top.
+
+## Then I checked what exists
+
+After the design was approved, I looked for existing services. Several already do this, and some are free peer-to-peer exchanges: TheClosedTest, TestTrack, PeerPlay, TestDuo and the Testers Community group. So I shelved my design. There's no need to build it.
+
+## Why TheClosedTest
+
+TheClosedTest says it's 100% free. Developers test each other's apps, and testing is checked with a daily screenshot. It's an Android app, so the testers are already on Android phones.
+
+## How it went
+
+The process has been very smooth. The 14-day clock is still running, so the Google Play goal stays a goal for now.
+
+## What it cost
+
+Nothing. The design doc wasn't wasted either: it told me exactly what to look for in an existing service.
+
+## If you need 12 testers
+
+Don't pay for testers before you try the free exchanges. And before you build a tool, spend ten minutes searching for one. I wrote the design first and searched second; next time I'll do it the other way round.`,
+    links: [
+      { label: 'TheClosedTest on Product Hunt', href: 'https://www.producthunt.com/products/theclosedtest-get-12-testers-free/launches' },
+      {
+        label: 'My tester exchange design (shelved)',
+        href: 'https://github.com/MyNewWish/sketchboard/blob/main/docs/specs/2026-12-16-android-tester-exchange-design.md',
+      },
+    ],
+    lessons: [
+      {
+        text: 'Search for existing tools before you design your own. A few minutes of searching can save a whole build.',
+        topic: 'business',
+      },
+      {
+        text: "Google Play's 12 testers for 14 days rule has free fixes: developer tester exchanges like TheClosedTest.",
+        topic: 'business',
+      },
+    ],
+    seo: {
+      title: 'Getting 12 Google Play Testers Free with TheClosedTest',
+      description: 'I designed a free Android tester exchange, found that several already exist, and picked TheClosedTest.',
+      keyphrase: '12 testers Google Play',
+    },
+  },
+
   // Goals: not numbered, shown at the top of the timeline.
   {
     slug: 'publish-bear-bright-on-google-play',
@@ -1022,7 +1128,7 @@ Real data can do a lot of the work. A game that replays real market days doesn't
     title: 'Publish Bear Bright on Google Play',
     type: 'goal',
     opens: 'card',
-    summary: 'In closed testing · needs 12 testers for 14 days, or a D-U-N-S number',
+    summary: 'In closed testing · finding 12 testers on TheClosedTest, or a D-U-N-S number',
     body: `The Android build is ready. Next: the Google Play listing and review. Three of the four steps to put Bear Bright everywhere are done.
 
 ## Where it stands
@@ -1037,7 +1143,7 @@ So the account is in place, and the build is ready.
 
 ## What is left
 
-On Day 55, December 15, Bear Bright went into closed testing on Google Play. Because the Play Console is a personal account, Google needs 12 testers who stay opted in for 14 days before I can apply for production. At the same time, I'm converting the account to an organization account, which skips that rule but needs a D-U-N-S number. I expect that to take about half a month. Either way, the public listing is about two weeks out. When the goal is cleared, it will become a level with a real date.
+On Day 55, December 15, Bear Bright went into closed testing on Google Play. Because the Play Console is a personal account, Google needs 12 testers who stay opted in for 14 days before I can apply for production. At the same time, I'm converting the account to an organization account, which skips that rule but needs a D-U-N-S number. I expect that to take about half a month. On Day 56 I started finding testers through TheClosedTest, a free exchange where Android developers test each other's apps. Either way, the public listing is about two weeks out. When the goal is cleared, it will become a level with a real date.
 
 ## Why it matters
 

@@ -100,7 +100,7 @@ describe('built site', () => {
     expect(home).toContain('Publish Bear Bright on Google Play');
     expect(home).toMatch(/In progress · Day \d+/);
     expect(home).toMatch(
-      /Looking for 12 Android testers for <a href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.mynewwish\.bearbright"[^>]*>Bear Bright on Google Play<\/a>\./,
+      /Getting 12 Android testers for <a href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.mynewwish\.bearbright"[^>]*>Bear Bright on Google Play<\/a> through TheClosedTest\./,
     );
     expect(home).toContain('Starting inventory');
   });
@@ -268,8 +268,8 @@ describe('built site', () => {
     it('shows every topic in the fixed order with its count, empty topics included', () => {
       const headings = [...page.slice(0, page.indexOf('YOUR IDEAS')).matchAll(/<h2[^>]*>(.*?)<\/h2>/gs)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
       expect(headings).toEqual([
-        'AI tools · 6 lessons',
-        'Starting a business · 8 lessons',
+        'AI tools · 7 lessons',
+        'Starting a business · 10 lessons',
         'Content creation · 2 lessons',
         'Job search · 3 lessons',
         'Money · 3 lessons',
@@ -355,8 +355,8 @@ describe('level card and level page', () => {
     expect(first).not.toContain('← Level');
     expect(first).toContain('Level 2 →');
     const last = readBuiltHtml(`levels/${numbered.at(-1)!.slug}/`);
-    expect(last).not.toContain('Level 23 →');
-    expect(last).toContain('← Level 21');
+    expect(last).not.toContain('Level 25 →');
+    expect(last).toContain('← Level 23');
   });
 
   it('loads nothing from YouTube until play is pressed, and starts the boss video at 0:41', () => {
@@ -614,7 +614,11 @@ describe.each(['production', 'ghpages'] as const)('profile and demos on %s', (ta
   it('serves the profile as JSON Resume, markdown and llms.txt that point at each other', () => {
     const json = JSON.parse(read(target, 'profile.json'));
     expect(json.basics.name).toBe('Canhua Li');
-    expect(json.projects[0].url).toBe('https://billionaire-race.mynewwish.com/');
+    // Demos lead the projects, newest first. Repos come live from GitHub (or the cached copy), so check the order, not a fixed URL.
+    const demos = json.projects.filter((p: { type?: string }) => p.type);
+    expect(json.projects[0]).toBe(demos[0]);
+    expect(demos.map((p: { startDate: string }) => p.startDate)).toEqual(demos.map((p: { startDate: string }) => p.startDate).sort().reverse());
+    expect(demos.map((p: { url: string }) => p.url)).toContain('https://billionaire-race.mynewwish.com/');
     expect(read(target, 'profile.md')).toMatch(/^# Canhua Li\n/);
     const llms = read(target, 'llms.txt');
     for (const path of ['/profile.md', '/profile.json', '/demos/']) expect(llms).toContain(`${PROD}${path}`);
