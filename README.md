@@ -38,6 +38,8 @@ You don't have to choose between "find a job" and "build something". I did both,
 |---|---|---|
 | next | | 🎯 Publish Bear Bright on Google Play (closed testing now) |
 | next | | 🎯 1,000 subscribers on Kids' Bedtime Stories (568 now) |
+| 56 | Dec 16 | ✅ **Found Android testers on [TheClosedTest](https://www.producthunt.com/products/theclosedtest-get-12-testers-free/launches).** I [designed my own tester exchange](https://github.com/MyNewWish/sketchboard/blob/main/docs/specs/2026-12-16-android-tester-exchange-design.md), then found free ones already exist. The process has been very smooth. |
+| 56 | Dec 16 | ✅ [Sketchboard](https://github.com/MyNewWish/sketchboard): a brainstorming skill that turns ideas into design docs, even with my dev machine off |
 | 56 | Dec 16 | ✅ **Shipped [Billionaire Race](https://billionaire-race.mynewwish.com/).** A free stock-market battle game: pick a billionaire rival, equip 5 stocks and race their fortune on real market data. |
 | 56 | Dec 16 | ✅ MyNewWish got its own [X account](https://x.com/mynewwishllc) and [LinkedIn page](https://www.linkedin.com/company/my-new-wish-llc) |
 | 55 | Dec 15 | ✅ **Put my AI work in a box.** A scary PyPI report, then half a day moving to WSL with Windows access off, a devcontainer and Claude in the cloud. |
