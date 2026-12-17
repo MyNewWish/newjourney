@@ -1,5 +1,6 @@
 // Cloudflare Workers deploy: the site is fully static, so the Worker only serves the built files in dist/.
-// Workers Builds runs `npm run build` (with DEPLOY_TARGET=production), then `npx wrangler deploy`.
+// Workers Builds runs `npm run build` (with DEPLOY_TARGET=production), then `npx wrangler deploy` on release.
+// Other branches run `npx wrangler preview`, which needs the `previews` block (empty is fine).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "newjourney",
@@ -7,4 +8,5 @@
   "assets": {
     "directory": "./dist",
   },
+  "previews": {},
 }
