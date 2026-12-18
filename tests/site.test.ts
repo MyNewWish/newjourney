@@ -137,6 +137,10 @@ describe('built site', () => {
     expect(strip).toContain('href="https://licanhua.itch.io/bear-bright"');
     expect(strip).toContain('Play Billionaire Race');
     expect(home).toContain('"@type":"VideoGame","name":"Billionaire Race"');
+    expect(strip.indexOf('Get Fanout')).toBeLessThan(strip.indexOf('Play Billionaire Race')); // tools lead
+    expect(strip).toContain('href="https://github.com/MyNewWish/fanout"');
+    expect(strip).toMatch(/Fanout highlights[\s\S]*>Free<[\s\S]*>Tested<[\s\S]*>MCP</);
+    expect(home).not.toContain('"@type":"VideoGame","name":"Fanout"');
   });
 
   it('shows video and repo coins in past Worlds too, on the timeline and on World pages', () => {
