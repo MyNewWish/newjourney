@@ -46,7 +46,7 @@ You don't have to choose between "find a job" and "build something". I did both,
 | 56 | Dec 16 | ✅ MyNewWish got its own [X account](https://x.com/mynewwishllc) and [LinkedIn page](https://www.linkedin.com/company/my-new-wish-llc) |
 | 55 | Dec 15 | ✅ **Put my AI work in a box.** A scary PyPI report, then half a day moving to WSL with Windows access off, a devcontainer and Claude in the cloud. |
 | 55 | Dec 15 | ✅ **Bear Bright in closed testing on Google Play.** Needs 12 testers for 14 days, or a D-U-N-S number. [Help wanted](https://play.google.com/store/apps/details?id=com.mynewwish.bearbright). |
-| 52 | Dec 12 | 🪤 **An AI chatbot sent me to the wrong Google console.** Paid $25 I didn't need to (disputed). |
+| 52 | Dec 12 | 🪤 **An AI chatbot sent me to the wrong Google console.** Paid $25 I didn't need to, disputed it, and Google refunded it on Dec 17. |
 | 52 | Dec 12 | ✅ Shipped Bear Bright on the web and itch.io |
 | 51 | Dec 11 | 👾 **Boss:** an AI music model kept singing Old MacDonald off-key. Two hours later: it was the key setting. |
 | 49 | Dec 9 | ✅ chorus-tts: text-to-speech on my own GPU |
@@ -79,8 +79,8 @@ Actual charges, to the cent, not list prices (Washington state, fall 2026):
 | Claude Pro, 2 months | $44.12 |
 | Claude Max upgrade | $94.82 |
 | Google Play Console account | $25.00 |
-| Wrong Google developer account (a trap, disputed) | $25.00 |
-| **Total in the first 54 days** | **$530.87** |
+| Wrong Google developer account (a trap) | ~~$25.00~~ refunded |
+| **Total in the first 57 days** | **$505.87** |
 
 Things I already had before Day 0 and didn't count: an RTX 4080 GPU, two kids' YouTube channels, and a video pipeline. Use what you already own before you buy anything.
 
@@ -90,6 +90,7 @@ Things I already had before Day 0 and didn't count: an RTX 4080 GPU, two kids' Y
 - 🏢 **In Washington, filing the LLC is only step one.** The Department of Revenue step is separate, and it costs another $82.37.
 - 🌐 **Buy one domain, then give each project a subdomain.** A new project then costs a DNS record, not another purchase.
 - 🤖 **An AI can be confidently wrong.** Check any step that charges money against the official docs.
+- 💳 **Paid for something by mistake? Ask for a refund.** My $25 wrong-account charge came back.
 - 📦 **Let AI agents install packages only inside a box:** WSL with Windows access turned off, a devcontainer, or a cloud session. Keep only the secrets that box needs inside it.
 - 📝 **A failed assessment is a spec.** It tells you exactly what to practice.
 - 📄 **Write your impact down once,** then generate every résumé from it.
@@ -107,7 +108,7 @@ Here is what I'd tell you:
 - **Start small, today.** One step, one date, one cost. Fifty small levels add up faster than you'd think.
 - **Your skills didn't leave with your badge.** Build something real, even something tiny. It's proof you can show, and it'll keep your hands warm for interviews.
 - **Write down the failures too.** My traps taught me more than my wins did, and they're probably the parts that will help you most.
-- **You don't need much money.** I've spent about $530 in 54 days, and most of it is optional.
+- **You don't need much money.** I've spent about $505 in 57 days, and most of it is optional.
 - **Do it in public, if you can.** People find you, and some of them are going through the same thing.
 
 If this helped, **⭐ star the repo**, share [mynewwish.com](https://mynewwish.com) with someone who needs it, or [share your idea](https://github.com/MyNewWish/newjourney/issues?q=is%3Aissue+label%3Aidea). And if you're hiring an AI engineer, I'm [open to work](https://www.linkedin.com/in/licanhua).

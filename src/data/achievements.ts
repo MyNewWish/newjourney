@@ -26,6 +26,13 @@ export const achievements: Achievement[] = [
     image: newJourneyShot,
   },
   {
+    mark: 'Post',
+    title: 'Own tool in daily use',
+    note: 'Fanout: deployed, and posts my social updates',
+    date: '2026-12-17',
+    url: 'https://github.com/MyNewWish/fanout',
+  },
+  {
     mark: '1K',
     title: '1,000 subscribers',
     note: 'On one YouTube channel',

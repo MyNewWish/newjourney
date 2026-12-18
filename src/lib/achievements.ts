@@ -68,43 +68,51 @@ export interface Badge {
   image?: ImageMetadata;
 }
 
+type Dated = { badge: Badge; on?: string }; // on: yyyy-mm-dd the badge was earned
+
 const count = (n: number) => n.toLocaleString('en-US');
 
 // Automatic badges come from the pickups and income; hand-entered ones from typed data.
-// Earned badges first, then locked; each group keeps this order.
+// Earned badges first, newest first by the day each was earned (undated ones last); then locked ones in this order.
 export function buildBadges({ pickups, achievements, earned }: { pickups: Pickup[]; achievements: Achievement[]; earned: number }): Badge[] {
-  const counted = (kind: Pickup['kind'], target: number, mark: string, title: string): Badge => {
+  const counted = (kind: Pickup['kind'], target: number, mark: string, title: string): Dated => {
     const items = pickups.filter((p) => p.kind === kind);
     const first = items.at(-1); // pickups are newest first
     const done = items.length >= target;
+    const on = done ? items[items.length - target].date : undefined; // the pickup that reached the target
     const note = !done
       ? `${items.length} / ${target}`
       : target === 1 && first
         ? `${first.title} · ${monthDay(first.date)}`
         : `${items.length} so far`;
-    return { mark, title, note, earned: done };
+    return { on, badge: { mark, title, note, earned: done } };
   };
   const firstDollar = earned >= 1;
-  const badges: Badge[] = [
+  const all: Dated[] = [
     counted('repo', 1, '1', 'First repo'),
     counted('repo', 5, '5', '5 repos'),
     counted('video', 1, 'V', 'First video'),
     counted('video', 10, '10', '10 videos'),
     counted('video', 50, '50', '50 videos'),
     counted('video', 100, '100', '100 videos'),
-    { mark: '$1', title: 'First dollar earned', note: firstDollar ? earnedLabel(earned) : `${usd(earned)} / $1`, earned: firstDollar },
+    { badge: { mark: '$1', title: 'First dollar earned', note: firstDollar ? earnedLabel(earned) : `${usd(earned)} / $1`, earned: firstDollar } },
     ...achievements.map(({ mark, title, note, date, progress, url, image }) => ({
-      mark,
-      url,
-      image,
-      title,
-      note: date
-        ? [note, monthDay(date)].filter(Boolean).join(' · ')
-        : progress
-          ? `${count(progress.current)} / ${count(progress.target)}`
-          : note,
-      earned: !!date || (!!progress && progress.current >= progress.target),
+      on: date,
+      badge: {
+        mark,
+        url,
+        image,
+        title,
+        note: date
+          ? [note, monthDay(date)].filter(Boolean).join(' · ')
+          : progress
+            ? `${count(progress.current)} / ${count(progress.target)}`
+            : note,
+        earned: !!date || (!!progress && progress.current >= progress.target),
+      },
     })),
   ];
-  return [...badges.filter((b) => b.earned), ...badges.filter((b) => !b.earned)];
+  // Array.sort is stable, so badges earned the same day keep their listed order.
+  const earnedNewestFirst = all.filter((d) => d.badge.earned).sort((a, b) => (b.on ?? '').localeCompare(a.on ?? ''));
+  return [...earnedNewestFirst, ...all.filter((d) => !d.badge.earned)].map((d) => d.badge);
 }

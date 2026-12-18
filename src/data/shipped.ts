@@ -5,11 +5,33 @@ import { GAMES_HUB } from '../lib/links';
 import { shippedGames } from '../lib/shipped';
 import bearBrightShot from '../assets/achievements/bearbright.jpg';
 import billionaireRaceShot from '../assets/achievements/billionaire-race.jpg';
+import fanoutShot from '../assets/shipped/fanout.jpg';
 
 export const shipped = shippedGames(demos, GAMES_HUB);
 
-// Optional screenshots by game URL; a game without one gets a plain title card.
+// Tools I built and use myself, shown in the Shipped strip before the games. Hand-entered, newest first.
+// They are not games, so they stay out of the VideoGame JSON-LD and the footer's games list.
+export interface ShippedTool {
+  name: string;
+  description: string;
+  url: string;
+  action: string; // the button text
+  highlights: string[];
+}
+
+export const tools: ShippedTool[] = [
+  {
+    name: 'Fanout',
+    description: 'A free, open-source social media scheduler. Write a post once and send it to Bluesky, X, LinkedIn, Facebook and more. I use it for my own posts.',
+    url: 'https://github.com/MyNewWish/fanout',
+    action: 'Get Fanout',
+    highlights: ['Free', 'Tested', 'MCP'],
+  },
+];
+
+// Optional screenshots by game or tool URL; one without gets a plain title card.
 export const screenshots: Record<string, ImageMetadata> = {
+  'https://github.com/MyNewWish/fanout': fanoutShot,
   'https://billionaire-race.mynewwish.com/': billionaireRaceShot,
   'https://bearbright.mynewwish.com/': bearBrightShot,
 };

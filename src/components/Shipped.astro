@@ -1,23 +1,28 @@
 ---
-// Shipped: the games anyone can play today, under the In progress strip. Plain links, so crawlers follow them.
+// Shipped: the tools and games anyone can use today, under the In progress strip. Plain links, so crawlers follow them.
 import { Image } from 'astro:assets';
-import { screenshots, shipped } from '../data/shipped';
+import { screenshots, shipped, tools } from '../data/shipped';
 import { GAMES_HUB } from '../lib/links';
 import { withBase } from '../lib/seo';
+
+const cards = [
+  ...tools.map((t) => ({ name: t.name, description: t.description, url: t.url, action: t.action, highlights: t.highlights, links: [] as { label: string; href: string }[] })),
+  ...shipped.map((g) => ({ ...g, action: `Play ${g.name}`, highlights: [] as string[] })),
+];
 ---
 
 {
-  shipped.length > 0 && (
+  cards.length > 0 && (
     <section aria-labelledby="shipped">
       <div class="mb-3.5 flex flex-wrap items-baseline justify-between gap-x-4">
-        <h2 id="shipped" class="m-0 font-display text-2xl font-bold">Shipped · play now</h2>
+        <h2 id="shipped" class="m-0 font-display text-2xl font-bold">Shipped · try it now</h2>
         <span class="flex flex-wrap gap-x-4 text-sm">
           <a href={GAMES_HUB} class="inline-flex min-h-11 items-center font-semibold text-accent no-underline hover:underline">games.mynewwish.com →</a>
           <a href={withBase('/demos/', import.meta.env.BASE_URL)} class="inline-flex min-h-11 items-center font-semibold text-accent no-underline hover:underline">All demos →</a>
         </span>
       </div>
       <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-3 p-0">
-        {shipped.map((g) => {
+        {cards.map((g) => {
           const shot = screenshots[g.url];
           return (
             <li class="flex flex-col overflow-hidden rounded-card border border-line bg-surface">
@@ -30,10 +35,17 @@ import { withBase } from '../lib/seo';
               </div>
               <div class="flex flex-1 flex-col gap-1 p-4">
                 <h3 class="m-0 text-[17px] font-semibold">{g.name}</h3>
+                {g.highlights.length > 0 && (
+                  <ul aria-label={`${g.name} highlights`} class="m-0 flex list-none flex-wrap gap-1.5 p-0">
+                    {g.highlights.map((h) => (
+                      <li class="rounded-full bg-accent-soft px-2.5 py-0.5 text-[13px] font-bold text-accent">{h}</li>
+                    ))}
+                  </ul>
+                )}
                 <p class="m-0 flex-1 text-[15px] text-muted">{g.description}</p>
                 <span class="flex flex-wrap items-center gap-x-4">
                   <a href={g.url} class="mt-2 inline-flex min-h-11 items-center rounded-[10px] bg-accent px-4 font-semibold text-on-accent no-underline">
-                    Play {g.name}
+                    {g.action}
                   </a>
                   {g.links.map((k) => (
                     <a href={k.href} class="mt-2 inline-flex min-h-11 items-center text-[13px] font-semibold text-accent no-underline hover:underline">{k.label} →</a>
