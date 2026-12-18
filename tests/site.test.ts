@@ -100,7 +100,7 @@ describe('built site', () => {
     expect(home).toContain('Publish Bear Bright on Google Play');
     expect(home).toMatch(/In progress · Day \d+/);
     expect(home).toMatch(
-      /Getting 12 Android testers for <a href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.mynewwish\.bearbright"[^>]*>Bear Bright on Google Play<\/a> through TheClosedTest\./,
+      /Getting 12 Android testers for <a href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.mynewwish\.bearbright"[^>]*>Bear Bright on Google Play<\/a> through TheClosedTest\. Trying Fanout/,
     );
     expect(home).toContain('Starting inventory');
   });
@@ -268,7 +268,7 @@ describe('built site', () => {
     it('shows every topic in the fixed order with its count, empty topics included', () => {
       const headings = [...page.slice(0, page.indexOf('YOUR IDEAS')).matchAll(/<h2[^>]*>(.*?)<\/h2>/gs)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
       expect(headings).toEqual([
-        'AI tools · 7 lessons',
+        'AI tools · 9 lessons',
         'Starting a business · 10 lessons',
         'Content creation · 2 lessons',
         'Job search · 3 lessons',
@@ -355,8 +355,8 @@ describe('level card and level page', () => {
     expect(first).not.toContain('← Level');
     expect(first).toContain('Level 2 →');
     const last = readBuiltHtml(`levels/${numbered.at(-1)!.slug}/`);
-    expect(last).not.toContain('Level 25 →');
-    expect(last).toContain('← Level 23');
+    expect(last).not.toContain('Level 26 →');
+    expect(last).toContain('← Level 24');
   });
 
   it('loads nothing from YouTube until play is pressed, and starts the boss video at 0:41', () => {
