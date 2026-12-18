@@ -1121,6 +1121,71 @@ Don't pay for testers before you try the free exchanges. And before you build a 
     },
   },
 
+  {
+    slug: 'built-fanout-with-loop-engineering',
+    date: '2026-12-17',
+    title: 'Built Fanout: one post, every social network',
+    type: 'cleared',
+    opens: 'card',
+    summary: 'A lightweight Postiz, built by Claude in 9.5 hours of running time. I sent 77 messages and wrote no code.',
+    body: `Fanout is a free, open-source social media scheduler: write a post once, and it goes to Bluesky, X, LinkedIn, Threads, Instagram, Facebook, TikTok and YouTube. Claude Code built it in a fully automated loop. It ran for about 9.5 hours, and I sent 77 messages.
+
+## The problem
+
+Yesterday I wrote down the next step: learn how to post blogs and videos to many platforms at once. The known tools, like Postiz, are heavy. Running one slowed my dev machine down, and I only want to post, not run a server.
+
+## What Fanout is
+
+Fanout is a lightweight alternative to Postiz and TryPost. There's no server, no Docker and no database to run. One Deploy button puts it on your own Cloudflare account, on the free plan.
+
+- Write a post once and send it to many accounts on each network, now or on a schedule, with images and video.
+- Use it from the dashboard on a desktop or a phone, or from an AI assistant like Claude over MCP.
+- It keeps to each network's limits, retries failed posts and tells you why something didn't go out.
+- Only the email addresses you allow can sign in, and an Activity page records every change.
+
+It has already posted to real accounts on Facebook, LinkedIn and YouTube, including company pages. The other networks pass their automated tests but haven't posted for real yet.
+
+## How it was built
+
+I wrote no code and reviewed no pull requests. My part was 77 messages in total: setting up the repo, defining the specs, and answering questions while we tested and validated it. Everything else ran by itself.
+
+The idea behind it is loop engineering. Instead of writing code, I built the loop the agent runs in:
+
+- a spec it can't misread;
+- tickets small enough to finish;
+- tests that say when a ticket is done;
+- CI that says when to merge.
+
+The tickets form a graph, where each one lists the tickets that block it. The agent always picks up a ticket whose blockers are done, so it never has to ask me what's next. The repo has a write-up for each release, with the time, cost and messages it took.
+
+## What it cost
+
+Claude ran for about 9.5 hours. Claude Code estimates that at $128 of usage, and all of it was covered by the Claude subscription I already pay for. So nothing new goes in the ledger. Fanout itself runs on Cloudflare's free plan.
+
+## If you want to build with AI agents
+
+Put your effort into the loop, not into reviewing what comes out. A clear spec, small tickets and real tests are what let an agent finish a whole product by itself. "Garbage in, garbage out" is fixed before the loop starts.`,
+    links: [
+      { label: 'Fanout on GitHub', href: 'https://github.com/MyNewWish/fanout' },
+      { label: 'How Fanout was built', href: 'https://github.com/MyNewWish/fanout/blob/main/docs/how-it-was-built.md' },
+    ],
+    lessons: [
+      {
+        text: 'With AI agents, build the loop instead of the code: a clear spec, small tickets, tests that say when a ticket is done, and CI that says when to merge.',
+        topic: 'ai-tools',
+      },
+      {
+        text: 'Before you run a heavy open-source tool, check whether a small one built for your exact need would be simpler. An agent can build it.',
+        topic: 'ai-tools',
+      },
+    ],
+    seo: {
+      title: 'Fanout: A Lightweight Postiz Built by Claude Code',
+      description: 'A free social media scheduler for 10 networks, with MCP. Claude Code built it in about 9.5 hours; I sent 77 messages.',
+      keyphrase: 'lightweight Postiz alternative',
+    },
+  },
+
   // Goals: not numbered, shown at the top of the timeline.
   {
     slug: 'publish-bear-bright-on-google-play',

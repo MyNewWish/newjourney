@@ -29,6 +29,7 @@ You don't have to choose between "find a job" and "build something". I did both,
 | Put up a profile page that shows my work in under a minute | [My profile](https://newjourney.mynewwish.com/profile/) | $0 |
 | Used my own GPU as an AI API | [comfy-gateway](https://github.com/MyNewWish/comfy-gateway) (images) and [chorus-tts](https://github.com/MyNewWish/chorus-tts) (voices), with ComfyUI behind an OpenAI-compatible API | $0, on an RTX 4080 I already had |
 | Shipped games | [games.mynewwish.com](https://games.mynewwish.com), [Bear Bright](https://bearbright.mynewwish.com/), a cozy puzzle with 5,000 levels, and [Billionaire Race](https://billionaire-race.mynewwish.com/), a stock-market battle game | $25 Play Console |
+| Built a social media scheduler without writing code | [Fanout](https://github.com/MyNewWish/fanout): a lightweight Postiz for 10 networks, with MCP, built by Claude Code in a loop | $0, covered by my Claude plan |
 | Kept making kids' videos | The OpenMontage pipeline and two YouTube channels | $0 |
 | Hosted everything | One domain, Cloudflare, GitHub | $59.56 for 3 years |
 
@@ -38,6 +39,7 @@ You don't have to choose between "find a job" and "build something". I did both,
 |---|---|---|
 | next | | 🎯 Publish Bear Bright on Google Play (closed testing now) |
 | next | | 🎯 1,000 subscribers on Kids' Bedtime Stories (568 now) |
+| 57 | Dec 17 | ✅ **Built [Fanout](https://github.com/MyNewWish/fanout) without writing code.** A lightweight Postiz: one post to 10 social networks, from desktop, phone or MCP. Claude ran about 9.5 hours ($128 of usage, covered by my subscription); I sent 77 messages. |
 | 56 | Dec 16 | ✅ **Found Android testers on [TheClosedTest](https://www.producthunt.com/products/theclosedtest-get-12-testers-free/launches).** I [designed my own tester exchange](https://github.com/MyNewWish/sketchboard/blob/main/docs/specs/2026-12-16-android-tester-exchange-design.md), then found free ones already exist. The process has been very smooth. |
 | 56 | Dec 16 | ✅ [Sketchboard](https://github.com/MyNewWish/sketchboard): a brainstorming skill that turns ideas into design docs, even with my dev machine off |
 | 56 | Dec 16 | ✅ **Shipped [Billionaire Race](https://billionaire-race.mynewwish.com/).** A free stock-market battle game: pick a billionaire rival, equip 5 stocks and race their fortune on real market data. |
