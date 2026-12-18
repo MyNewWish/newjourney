@@ -170,6 +170,8 @@ interface Charge {
 | 2026-12-12 | 52 | Google developer account (not needed; Gemini's advice) | 25.00 | Traps | disputed |
 | | | **Total** | **530.87** | | incl. $25 pending |
 
+Update 2026-12-17 (Day 57): Google refunded the $25 Traps charge. The ledger marks it `refunded`, so Spent is now $505.87 with nothing disputed.
+
 Starting inventory ($0, owned before Day 0): RTX 4080 GPU (powers video creation and the YouTube channels), the Doodle Family Sing-Along and Kids' Bedtime Picture Book Stories channels, and the OpenMontage pipeline.
 
 ## 12. Initial levels (newest first)

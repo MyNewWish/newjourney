@@ -160,7 +160,7 @@ describe('built site', () => {
   it('has the compact bar with HUD numbers and Share level on a level page, sharing its production URL', () => {
     const page = readBuiltHtml('levels/enrolled-in-claude-pro/');
     expect(page).toMatch(/Day \d+/);
-    expect(page).toContain('$530.87');
+    expect(page).toContain('$505.87');
     expect(page).toContain(IDEAS);
     expect(page).toContain(REPO);
     expect(page).toContain('Share level');
@@ -171,36 +171,38 @@ describe('built site', () => {
     expect(attr(page, /<link rel="canonical" href="([^"]*)"/)).toBe(decodeURIComponent(url));
   });
 
-  it('reads the compact bar like the HUD: live Day N, disputed, Earned and the build date', () => {
+  it('reads the compact bar like the HUD: live Day N, Earned and the build date', () => {
     const bar = readBuiltHtml('levels/enrolled-in-claude-pro/').match(/<header.*?<\/header>/s)?.[0] ?? '';
     expect(bar).toMatch(/<span[^>]*data-day-n[^>]*>\d+<\/span>/);
-    expect(text(bar)).toContain('incl. $25.00 disputed');
+    expect(text(bar)).not.toMatch(/incl\. \$[\d.,]+ disputed/); // the only disputed charge was refunded
     expect(text(bar)).toContain('Earned $0 — so far');
     expect(text(bar)).toMatch(/updated [A-Z][a-z]{2} \d{1,2}, \d{4}/);
   });
 
   it('shows the HUD tiles from the ledger, with Day N and the build date', () => {
     const hud = home.slice(home.indexOf('id="hud"'));
-    expect(hud).toContain('$530.87');
-    expect(hud).toContain('incl. $25.00 disputed');
+    expect(hud).toContain('$505.87');
+    expect(hud).not.toMatch(/incl\. \$[\d.,]+ disputed/);
     expect(hud).toMatch(/<span[^>]*data-day-n[^>]*>\d+<\/span>/);
     expect(text(hud)).toContain('Earned $0 — so far');
     expect(hud).toContain('Achievements');
     expect(hud).toMatch(/updated [A-Z][a-z]{2} \d{1,2}, \d{4}/);
   });
 
-  it('toggles the category breakdown from Spent, with Traps in the trap color', () => {
+  it('toggles the category breakdown from Spent, leaving out the refunded trap', () => {
     expect(home).toMatch(/<button[^>]*aria-expanded="false"[^>]*aria-controls="cost-breakdown"/);
     const breakdown = home.slice(home.indexOf('id="cost-breakdown"'));
     expect(breakdown).toMatch(/Company &amp; legal[\s\S]*\$282\.37/);
-    expect(breakdown).toMatch(/Traps[\s\S]*background: var\(--type-trap\)[\s\S]*\$25\.00/);
+    const bars = breakdown.slice(0, breakdown.indexOf('aria-label="Views"'));
+    expect(bars).toContain('Publishing &amp; stores');
+    expect(bars).not.toContain('Traps'); // the only trap charge was refunded
   });
 
   it('shows what each World and level cost', () => {
-    expect(home).toContain('$50.00 spent');
+    expect(home).toContain('$25.00 spent');
     expect(home).toContain('$363.99 spent');
     expect(home).toContain('−$94.82');
-    expect(home).toContain('−$25.00 · disputed');
+    expect(home).not.toContain('· disputed');
   });
 
   it('shows the Billionaire Race showcase with emoji pictures, not emoji characters', () => {
@@ -313,7 +315,8 @@ describe('level card and level page', () => {
   });
 
   it('shows the cost line on a card for a level that cost money', () => {
-    expect(cardFor(home, 'gemini-sent-me-to-the-wrong-google-console')).toContain('This level cost −$25.00 · disputed');
+    expect(cardFor(home, 'shipped-bear-bright')).toContain('This level cost −$25.00');
+    expect(cardFor(home, 'gemini-sent-me-to-the-wrong-google-console')).not.toContain('This level cost'); // refunded
     expect(cardFor(home, 'the-off-key-old-macdonald')).not.toContain('This level cost');
   });
 

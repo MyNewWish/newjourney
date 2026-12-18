@@ -109,6 +109,15 @@ describe('buildBadges', () => {
     expect(badge('First dollar earned', [], earned)).toMatchObject(expected);
   });
 
+  it('dates a counted badge by the pickup that reached its target', () => {
+    const badges = buildBadges({
+      pickups: repos(6), // Nov 20 down to Nov 15; the 5th repo came on Nov 19
+      earned: 0,
+      achievements: [{ mark: 'X', title: 'Between', note: '', date: '2026-11-17' }],
+    });
+    expect(badges.filter((b) => b.earned).map((b) => b.title)).toEqual(['5 repos', 'Between', 'First repo']);
+  });
+
   it('turns hand-entered achievements into badges: dated is earned, progress shows on locked ones', () => {
     const badges = buildBadges({
       pickups: [],
@@ -128,14 +137,17 @@ describe('buildBadges', () => {
     ]);
   });
 
-  it('lists earned badges before locked ones, automatic ones first', () => {
+  it('lists earned badges newest first by the day earned, then locked ones', () => {
     const badges = buildBadges({
-      pickups: [...repos(1), ...videos(1)],
+      pickups: [...repos(1), ...videos(1)], // repo on Nov 20, video on Dec 1
       earned: 0,
-      achievements: [{ mark: 'LLC', title: 'Company founded', note: 'MyNewWish LLC', date: '2026-11-09' }],
+      achievements: [
+        { mark: 'LLC', title: 'Company founded', note: 'MyNewWish LLC', date: '2026-11-09' },
+        { mark: 'F', title: 'Tool in use', note: 'Fanout', date: '2026-12-17' },
+      ],
     });
     expect(badges.map((b) => b.title)).toEqual([
-      'First repo', 'First video', 'Company founded',
+      'Tool in use', 'First video', 'First repo', 'Company founded',
       '5 repos', '10 videos', '50 videos', '100 videos', 'First dollar earned',
     ]);
   });

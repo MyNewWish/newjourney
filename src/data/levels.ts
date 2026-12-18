@@ -751,8 +751,8 @@ Ship where you can first. The web and itch.io let people play right away. App st
     title: 'Gemini sent me to the wrong Google console',
     type: 'trap',
     opens: 'card',
-    summary: 'Paid for a developer account I didn’t need.',
-    body: `Publishing to Google Play needs a Google Play Console account. Gemini first walked me into a different Google developer account, which also cost $25 and wasn't needed. I'm disputing the charge.
+    summary: 'Paid for a developer account I didn’t need. Google refunded it.',
+    body: `Publishing to Google Play needs a Google Play Console account. Gemini first walked me into a different Google developer account, which also cost $25 and wasn't needed. I disputed the charge, and on December 17 Google refunded the $25.
 
 ## The trap
 
@@ -768,7 +768,7 @@ When it became clear the account I had paid for was not the one Google Play need
 
 I then paid for the right account, the Google Play Console, which also cost $25. So the day had two $25 charges where one was needed.
 
-The wrong one is in the ledger under Traps, marked disputed. The Spent total at the top of this site includes it, with a note saying the charge is disputed. If the dispute is won, the ledger will say so. If it is not, that will be on the record too.
+The wrong one is in the ledger under Traps. I disputed it, and on Day 57, December 17, Google refunded the $25. The ledger now marks it refunded, and the Spent total at the top of this site no longer counts it. So in the end the trap cost time, not money.
 
 ## Why it is on the map
 
@@ -776,7 +776,9 @@ This is a small mistake in dollars. I am keeping it on the map because it is a u
 
 ## What I do now
 
-When an AI tells me to pay for something, I check that step against the official docs before I pay. It takes a few minutes, and it would have saved $25 here.`,
+When an AI tells me to pay for something, I check that step against the official docs before I pay. It takes a few minutes, and it would have saved me the dispute here.
+
+If you pay for something by mistake, ask for a refund. It costs one form, and here it got all $25 back.`,
     lessons: [
       { text: 'Check any step that charges money against the official docs. An AI can be confidently wrong.', topic: 'ai-tools' },
     ],
