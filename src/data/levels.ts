@@ -795,8 +795,8 @@ If you pay for something by mistake, ask for a refund. It costs one form, and he
     title: 'Bear Bright is in closed testing on Google Play',
     type: 'cleared',
     opens: 'card',
-    summary: 'A new no-ads app. Google needs 12 testers for 14 days. Help wanted.',
-    body: `Bear Bright, a new no-ads app, is now in closed testing on Google Play. Because my Play Console is a personal account, Google wants 12 testers who keep it installed for 14 days before I can publish. I'm asking for help.
+    summary: 'A new no-ads app. Google needs 12 testers for 14 days, or a D-U-N-S number.',
+    body: `Bear Bright, a new no-ads app, is now in closed testing on Google Play. Because my Play Console is a personal account, Google wants 12 testers who keep it installed for 14 days before I can publish.
 
 ## Where it stands
 
@@ -809,12 +809,6 @@ Closed testing is not the same as being on the store. Only people on the tester 
 I created my Google Play Console developer account as a personal account. New personal accounts have an extra step before an app can go to production: a closed test with at least 12 testers, who stay opted in for 14 days in a row. Only after that can I apply for production access.
 
 That means the earliest Bear Bright can be on the public store is about two weeks from today, and only if 12 people join and stay in.
-
-## Asking for help
-
-So this level is also a request. If you have an Android phone and would play a cozy puzzle game with no ads, you can help me clear this goal by joining the closed test and keeping the app installed for 14 days. The Play link is on this level. Reach out to me on LinkedIn and I'll add you to the tester list.
-
-Twelve people is a small number, but for a one-person company on Day 55 it is a real ask.
 
 ## The other path: an organization account
 
@@ -834,7 +828,6 @@ I learned this the slow way. You don't have to.`,
     links: [
       { label: 'Bear Bright on Google Play', href: 'https://play.google.com/store/apps/details?id=com.mynewwish.bearbright' },
       { label: 'Play on the web today', href: 'https://bearbright.mynewwish.com/' },
-      { label: 'Become a tester (LinkedIn)', href: 'https://www.linkedin.com/in/licanhua' },
     ],
     lessons: [
       {
@@ -1251,6 +1244,51 @@ Keep the keys in a box the AI can't open. Give the AI a narrow tool that can do 
     },
   },
 
+  {
+    slug: 'stopped-the-google-play-closed-test',
+    date: '2026-12-19',
+    title: 'Stopped the closed test for Bear Bright',
+    type: 'trap',
+    opens: 'card',
+    summary: 'A free tester exchange showed 10 testers; Google counted 4. I stopped asking for help and will wait for the D-U-N-S number.',
+    body: `I stopped the Google Play closed test for Bear Bright, and I'm no longer asking for testers. I'll wait for the D-U-N-S number instead.
+
+## What happened
+
+On Day 56 I joined TheClosedTest, a free exchange where Android developers test each other's apps. In its app, Bear Bright showed 10 testers in pairs. In the Play Console, Google showed 4.
+
+Google only counts testers who opted in and stay opted in, and it needs 12 of them for 14 days in a row. The exchange's own count and Google's count are not the same thing. Some people pair with you, but never finish opting in, or leave after a day or two. Only Google's number decides whether you can apply for production.
+
+With a free exchange, the other side is a stranger with their own app and their own reasons to drop out. They are busy with their own 14-day clock, not yours. Getting 12 of them to stay with you for two whole weeks is a real challenge.
+
+## Why I stopped
+
+I'm not in a hurry. The point of this goal was to learn how publishing on Google Play works, not to beat a date. The D-U-N-S number for MyNewWish LLC is already on its way, and an organization account doesn't need the 12-tester closed test at all. So I'd rather wait than keep chasing testers.
+
+That also means I took down the "help wanted" request on this site and in the README. It's not needed now.
+
+## What it cost
+
+Nothing in money. Some time, and a few days of the 14-day clock.
+
+## If you're on a personal account
+
+Don't count on one free exchange. If you want to pass the 12 testers for 14 days rule, line up several sources of testers at once, or use a paid service. If you have a company, get the D-U-N-S number and skip the rule.
+
+And check the count in the Play Console, not in the exchange's app. That is the only number Google uses.`,
+    lessons: [
+      {
+        text: 'A free tester exchange may count more testers than Google does. On a personal Play Console account, use several sources of testers or a paid service.',
+        topic: 'business',
+      },
+    ],
+    seo: {
+      title: 'Why I Stopped My Google Play Closed Test',
+      description: 'A free tester exchange showed 10 testers, but Google counted 4. I stopped the closed test and will wait for a D-U-N-S number.',
+      keyphrase: 'Google Play closed test testers',
+    },
+  },
+
   // Goals: not numbered, shown at the top of the timeline.
   {
     slug: 'publish-bear-bright-on-google-play',
@@ -1258,7 +1296,7 @@ Keep the keys in a box the AI can't open. Give the AI a narrow tool that can do 
     title: 'Publish Bear Bright on Google Play',
     type: 'goal',
     opens: 'card',
-    summary: 'In closed testing · finding 12 testers on TheClosedTest, or a D-U-N-S number',
+    summary: 'Closed test stopped · waiting for a D-U-N-S number',
     body: `The Android build is ready. Next: the Google Play listing and review. Three of the four steps to put Bear Bright everywhere are done.
 
 ## Where it stands
@@ -1273,7 +1311,7 @@ So the account is in place, and the build is ready.
 
 ## What is left
 
-On Day 55, December 15, Bear Bright went into closed testing on Google Play. Because the Play Console is a personal account, Google needs 12 testers who stay opted in for 14 days before I can apply for production. At the same time, I'm converting the account to an organization account, which skips that rule but needs a D-U-N-S number. I expect that to take about half a month. On Day 56 I started finding testers through TheClosedTest, a free exchange where Android developers test each other's apps. Either way, the public listing is about two weeks out. When the goal is cleared, it will become a level with a real date.
+On Day 55, December 15, Bear Bright went into closed testing on Google Play. Because the Play Console is a personal account, Google needs 12 testers who stay opted in for 14 days before I can apply for production. At the same time, I'm converting the account to an organization account, which skips that rule but needs a D-U-N-S number. I expect that to take about half a month. On Day 56 I started finding testers through TheClosedTest, a free exchange where Android developers test each other's apps. On Day 59 I stopped the closed test: the app showed 10 testers, but Google counted only 4. Now I'm waiting for the D-U-N-S number, and I'm in no hurry. When the goal is cleared, it will become a level with a real date.
 
 ## Why it matters
 

@@ -5,7 +5,7 @@ export const site: SiteSettings = {
   worldBosses: {
     '2026-w50': 'the off-key Old MacDonald',
   },
-  inProgress: 'Job hunting for AI engineer roles. Getting 12 Android testers for Bear Bright on Google Play through TheClosedTest. Trying Fanout, my new scheduler, on more social networks.',
+  inProgress: 'Job hunting for AI engineer roles. Waiting for a D-U-N-S number to publish Bear Bright on Google Play. Trying Fanout, my new scheduler, on more social networks.',
   inProgressLink: {
     text: 'Bear Bright on Google Play',
     href: 'https://play.google.com/store/apps/details?id=com.mynewwish.bearbright',
