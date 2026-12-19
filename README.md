@@ -4,10 +4,6 @@
 
 👉 **[mynewwish.com](https://mynewwish.com)**
 
-> 🙋 **Help wanted: Android testers.** [Bear Bright](https://play.google.com/store/apps/details?id=com.mynewwish.bearbright), my new no-ads puzzle game, is in closed testing on Google Play. My Play Console is a personal account, so Google needs **12 testers who keep it installed for 14 days** before I can publish. If you have an Android phone, [message me on LinkedIn](https://www.linkedin.com/in/licanhua) and I'll add you.
->
-> I'm also converting to an organization account, which skips that rule, but it needs a D-U-N-S number. I didn't pay the expedite fee, so I expect about half a month. **If you're about to publish an app, plan for about 15 days** unless your organization account is already set up.
-
 [![The New Journey site: spending, days on the journey, goals and a timeline of levels](docs/images/mynewwish-home.jpg)](https://mynewwish.com)
 
 On October 21, 2026 I was laid off from Microsoft. That day is Day 0. Since then I've been doing two things at once: looking for my next AI engineer role, and building a one-person company, **MyNewWish LLC**. This repo is the public journal of that journey, shown as a game map. Wins are *levels*, mistakes are *traps*, hard bugs are *bosses*, and plans are *goals*.
@@ -37,8 +33,9 @@ You don't have to choose between "find a job" and "build something". I did both,
 
 | Day | Date | Level |
 |---|---|---|
-| next | | 🎯 Publish Bear Bright on Google Play (closed testing now) |
+| next | | 🎯 Publish Bear Bright on Google Play (waiting for a D-U-N-S number) |
 | next | | 🎯 1,000 subscribers on Kids' Bedtime Stories (568 now) |
+| 59 | Dec 19 | 🪤 **Stopped the closed test for Bear Bright.** A free tester exchange showed 10 testers in its app; Google counted 4. Keeping strangers opted in for 14 days is hard, so I'm waiting for the D-U-N-S number instead. |
 | 59 | Dec 19 | ✅ **Released [yt-mcp](https://github.com/MyNewWish/yt-mcp).** A free MCP server so Claude can upload to YouTube, in one 55 MB Docker container that keeps the Google logins inside. [Its demo video](https://www.youtube.com/watch?v=rVcf_DGHLw4) was uploaded through it. |
 | 57 | Dec 17 | ✅ **Built [Fanout](https://github.com/MyNewWish/fanout) without writing code.** A lightweight Postiz: one post to 10 social networks, from desktop, phone or MCP. Claude ran about 9.5 hours ($128 of usage, covered by my subscription); I sent 77 messages. |
 | 56 | Dec 16 | ✅ **Found Android testers on [TheClosedTest](https://www.producthunt.com/products/theclosedtest-get-12-testers-free/launches).** I [designed my own tester exchange](https://github.com/MyNewWish/sketchboard/blob/main/docs/specs/2026-12-16-android-tester-exchange-design.md), then found free ones already exist. The process has been very smooth. |
@@ -46,7 +43,7 @@ You don't have to choose between "find a job" and "build something". I did both,
 | 56 | Dec 16 | ✅ **Shipped [Billionaire Race](https://billionaire-race.mynewwish.com/).** A free stock-market battle game: pick a billionaire rival, equip 5 stocks and race their fortune on real market data. |
 | 56 | Dec 16 | ✅ MyNewWish got its own [X account](https://x.com/mynewwishllc) and [LinkedIn page](https://www.linkedin.com/company/my-new-wish-llc) |
 | 55 | Dec 15 | ✅ **Put my AI work in a box.** A scary PyPI report, then half a day moving to WSL with Windows access off, a devcontainer and Claude in the cloud. |
-| 55 | Dec 15 | ✅ **Bear Bright in closed testing on Google Play.** Needs 12 testers for 14 days, or a D-U-N-S number. [Help wanted](https://play.google.com/store/apps/details?id=com.mynewwish.bearbright). |
+| 55 | Dec 15 | ✅ **Bear Bright in closed testing on Google Play.** Needs 12 testers for 14 days, or a D-U-N-S number. |
 | 52 | Dec 12 | 🪤 **An AI chatbot sent me to the wrong Google console.** Paid $25 I didn't need to, disputed it, and Google refunded it on Dec 17. |
 | 52 | Dec 12 | ✅ Shipped Bear Bright on the web and itch.io |
 | 51 | Dec 11 | 👾 **Boss:** an AI music model kept singing Old MacDonald off-key. Two hours later: it was the key setting. |
@@ -96,6 +93,7 @@ Things I already had before Day 0 and didn't count: an RTX 4080 GPU, two kids' Y
 - 📝 **A failed assessment is a spec.** It tells you exactly what to practice.
 - 📄 **Write your impact down once,** then generate every résumé from it.
 - 📱 **Publishing on Google Play takes about 15 days.** A personal account needs 12 testers for 14 days; an organization account needs a D-U-N-S number. Get the D-U-N-S number before the build is ready.
+- 🧑‍🤝‍🧑 **Free tester exchanges are a gamble.** Mine showed 10 testers; Google counted 4. On a personal account, line up several sources of testers or use a paid service.
 - 🚀 **Ship to the web first.** People can play today while the app store review catches up.
 - 📊 **Run small experiments, then pick a direction.** Keep the losing side on the record.
 - 📅 **Start a dated record on Day 0.** Real dates and real costs are hard to rebuild later.
