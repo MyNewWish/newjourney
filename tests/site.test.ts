@@ -137,6 +137,7 @@ describe('built site', () => {
     expect(strip).toContain('href="https://licanhua.itch.io/bear-bright"');
     expect(strip).toContain('Play Billionaire Race');
     expect(home).toContain('"@type":"VideoGame","name":"Billionaire Race"');
+    expect(strip.indexOf('Get yt-mcp')).toBeLessThan(strip.indexOf('Get Fanout')); // newest tool first
     expect(strip.indexOf('Get Fanout')).toBeLessThan(strip.indexOf('Play Billionaire Race')); // tools lead
     expect(strip).toContain('href="https://github.com/MyNewWish/fanout"');
     expect(strip).toMatch(/Fanout highlights[\s\S]*>Free<[\s\S]*>Tested<[\s\S]*>MCP</);
@@ -274,7 +275,7 @@ describe('built site', () => {
     it('shows every topic in the fixed order with its count, empty topics included', () => {
       const headings = [...page.slice(0, page.indexOf('YOUR IDEAS')).matchAll(/<h2[^>]*>(.*?)<\/h2>/gs)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
       expect(headings).toEqual([
-        'AI tools · 9 lessons',
+        'AI tools · 11 lessons',
         'Starting a business · 10 lessons',
         'Content creation · 2 lessons',
         'Job search · 3 lessons',
@@ -363,7 +364,7 @@ describe('level card and level page', () => {
     expect(first).toContain('Level 2 →');
     const last = readBuiltHtml(`levels/${numbered.at(-1)!.slug}/`);
     expect(last).not.toContain('Level 26 →');
-    expect(last).toContain('← Level 24');
+    expect(last).toContain('← Level 25');
   });
 
   it('loads nothing from YouTube until play is pressed, and starts the boss video at 0:41', () => {
