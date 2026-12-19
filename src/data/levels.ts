@@ -1188,6 +1188,69 @@ Put your effort into the loop, not into reviewing what comes out. A clear spec, 
     },
   },
 
+  {
+    slug: 'released-yt-mcp',
+    date: '2026-12-19',
+    title: 'Released yt-mcp: Claude uploads to YouTube',
+    type: 'cleared',
+    opens: 'card',
+    summary: 'A free MCP server that lets an AI assistant upload videos to YouTube, in one small Docker container. Its own demo video was uploaded through it.',
+    body: `I wanted my AI assistant to upload videos to YouTube. Google has no official MCP server for that, so I built one: yt-mcp. It's free and open source, and it runs on your own machine in one Docker container.
+
+## The problem
+
+I make videos for three YouTube channels, and more and more of each video is made by an AI pipeline. The last step, the upload, was still by hand. Automating it the usual way is hard on two fronts:
+
+- **It's complex.** A Google Cloud project, an OAuth client, a consent screen and tokens are a lot to ask of anyone who isn't a developer.
+- **It's risky.** Paste your Google credentials into an AI tool or a script, and they can leak.
+
+## What yt-mcp is
+
+yt-mcp keeps all of that in one place:
+
+- It runs on your own machine in one Docker container, about a 55 MB download. Nothing is deployed and nothing is billed.
+- Your Google logins stay inside the container. An approved AI client can post videos, and nothing more.
+- A setup page and a step-by-step guide in the dashboard walk you through the Google side.
+- You can connect several channels across several Google accounts, and choose per channel what the AI must fill in.
+- It's free and open source, under AGPL-3.0.
+
+The demo video on this page was generated automatically from real terminal logs and screen recordings. Claude Code then posted it to YouTube through yt-mcp itself.
+
+## How it was built
+
+yt-mcp started as a stripped copy of Fanout, the social media scheduler I built the day before, and kept its loop: a spec, small tickets and tests. The first commit was on December 18, and version 2.1 was out the next day, after three specs and 27 tickets.
+
+Version 1 still ran Fanout's Cloudflare runtime inside Docker. That worked, but the image was about 165 MB to download, and the data sat in emulated Cloudflare storage that I couldn't open with normal tools. Version 2 is a plain Node server with one SQLite file and Google's own libraries, and the download dropped to about 55 MB.
+
+## What it cost
+
+Nothing new. Claude Code ran on the subscription I already pay for, and yt-mcp runs on my own machine, so nothing goes in the ledger.
+
+## If you want to automate your own channel
+
+Keep the keys in a box the AI can't open. Give the AI a narrow tool that can do the one job, posting a video, and keep the Google logins where only that tool can reach them.`,
+    video: { id: 'rVcf_DGHLw4' },
+    links: [
+      { label: 'yt-mcp on GitHub', href: 'https://github.com/MyNewWish/yt-mcp' },
+      { label: 'Install and upload demo', href: 'https://www.youtube.com/watch?v=rVcf_DGHLw4' },
+    ],
+    lessons: [
+      {
+        text: 'Give an AI a narrow tool for one job, and keep the credentials inside the tool where the AI can’t read them.',
+        topic: 'ai-tools',
+      },
+      {
+        text: 'When a copied stack costs more than it buys, rewrite it plainly. Moving yt-mcp off an emulated cloud runtime cut its download from 165 MB to 55 MB.',
+        topic: 'ai-tools',
+      },
+    ],
+    seo: {
+      title: 'yt-mcp: Upload to YouTube from Claude Code, Free and Open Source',
+      description: 'A free MCP server for YouTube uploads that runs in one 55 MB Docker container and keeps your Google logins inside it.',
+      keyphrase: 'YouTube upload MCP server',
+    },
+  },
+
   // Goals: not numbered, shown at the top of the timeline.
   {
     slug: 'publish-bear-bright-on-google-play',

@@ -6,6 +6,7 @@ import { shippedGames } from '../lib/shipped';
 import bearBrightShot from '../assets/achievements/bearbright.jpg';
 import billionaireRaceShot from '../assets/achievements/billionaire-race.jpg';
 import fanoutShot from '../assets/shipped/fanout.jpg';
+import ytMcpShot from '../assets/shipped/yt-mcp.jpg';
 
 export const shipped = shippedGames(demos, GAMES_HUB);
 
@@ -21,6 +22,13 @@ export interface ShippedTool {
 
 export const tools: ShippedTool[] = [
   {
+    name: 'yt-mcp',
+    description: 'Upload videos to your YouTube channels from Claude Code or any MCP client. Runs on your machine in Docker, and your Google logins stay inside it.',
+    url: 'https://github.com/MyNewWish/yt-mcp',
+    action: 'Get yt-mcp',
+    highlights: ['Free', 'Docker · 55 MB', 'MCP'],
+  },
+  {
     name: 'Fanout',
     description: 'A free, open-source social media scheduler. Write a post once and send it to Bluesky, X, LinkedIn, Facebook and more. I use it for my own posts.',
     url: 'https://github.com/MyNewWish/fanout',
@@ -31,6 +39,7 @@ export const tools: ShippedTool[] = [
 
 // Optional screenshots by game or tool URL; one without gets a plain title card.
 export const screenshots: Record<string, ImageMetadata> = {
+  'https://github.com/MyNewWish/yt-mcp': ytMcpShot,
   'https://github.com/MyNewWish/fanout': fanoutShot,
   'https://billionaire-race.mynewwish.com/': billionaireRaceShot,
   'https://bearbright.mynewwish.com/': bearBrightShot,

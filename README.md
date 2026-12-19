@@ -39,6 +39,7 @@ You don't have to choose between "find a job" and "build something". I did both,
 |---|---|---|
 | next | | 🎯 Publish Bear Bright on Google Play (closed testing now) |
 | next | | 🎯 1,000 subscribers on Kids' Bedtime Stories (568 now) |
+| 59 | Dec 19 | ✅ **Released [yt-mcp](https://github.com/MyNewWish/yt-mcp).** A free MCP server so Claude can upload to YouTube, in one 55 MB Docker container that keeps the Google logins inside. [Its demo video](https://www.youtube.com/watch?v=rVcf_DGHLw4) was uploaded through it. |
 | 57 | Dec 17 | ✅ **Built [Fanout](https://github.com/MyNewWish/fanout) without writing code.** A lightweight Postiz: one post to 10 social networks, from desktop, phone or MCP. Claude ran about 9.5 hours ($128 of usage, covered by my subscription); I sent 77 messages. |
 | 56 | Dec 16 | ✅ **Found Android testers on [TheClosedTest](https://www.producthunt.com/products/theclosedtest-get-12-testers-free/launches).** I [designed my own tester exchange](https://github.com/MyNewWish/sketchboard/blob/main/docs/specs/2026-12-16-android-tester-exchange-design.md), then found free ones already exist. The process has been very smooth. |
 | 56 | Dec 16 | ✅ [Sketchboard](https://github.com/MyNewWish/sketchboard): a brainstorming skill that turns ideas into design docs, even with my dev machine off |

@@ -33,6 +33,13 @@ export const achievements: Achievement[] = [
     url: 'https://github.com/MyNewWish/fanout',
   },
   {
+    mark: 'MCP',
+    title: 'MCP server released',
+    note: 'yt-mcp: Claude uploads to YouTube',
+    date: '2026-12-19',
+    url: 'https://github.com/MyNewWish/yt-mcp',
+  },
+  {
     mark: '1K',
     title: '1,000 subscribers',
     note: 'On one YouTube channel',
