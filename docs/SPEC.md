@@ -61,6 +61,7 @@ real costs, real mistakes.
 | `/` | 🗺️ Timeline (home) |
 | `/lessons` | 📖 Lessons, grouped by topic |
 | `/achievements` | 🏆 Achievements: badges and the full list of automatic items |
+| `/workbench` | Workbench: a map of the AI dev setup (what runs where and who can reach it), how each task gets done, why it is secure, why Cloudflare and why MCP. Data in `src/data/workbench.ts`; never ports, private URLs or auth settings |
 | `/demos` | Demos: every public game, site, YouTube channel and GitHub repo since Day 0, newest first |
 | `/profile` | The career profile (standalone: top nav and footer, no HUD or tabs) |
 | `/profile.json`, `/profile.md`, `/llms.txt` | The same profile for AI agents: JSON Resume, markdown, and an llms.txt index |
@@ -80,7 +81,7 @@ On the timeline, clicking a level opens its card in place and updates the URL to
 
 Freshness: 📅 Day N always counts up live in the browser. 💸, 🪙, 🏆 and the automatic data are frozen at build time and show a small "updated <build date>" note. On production that date is the last promote.
 
-Tabs below the HUD: **🗺️ Timeline | 📖 Lessons | 🏆 Achievements | Demos**.
+Tabs below the HUD: **🗺️ Timeline | 📖 Lessons | 🏆 Achievements | Workbench | Demos**.
 
 ## 7. Timeline (level map)
 
@@ -244,7 +245,7 @@ On level pages the top bar is compact. It shows the wordmark, the four HUD numbe
 1. **Hero:** the H1 "Laid off from Microsoft. / Building MyNewWish." and a one-paragraph intro: real restart, every date, dollar and mistake is real, open to AI engineer roles.
 2. **Sticky HUD:** four tiles (Spent, Day N, Earned, Achievements), as in Section 6.
    - Tapping Spent opens bars by category, with Traps in the trap color.
-   - Under the tiles are the tabs Timeline | Lessons | Achievements | Demos. The current tab is shown by an underline and `aria-current="page"`, and each tab is its own URL (Section 5).
+   - Under the tiles are the tabs Timeline | Lessons | Achievements | Workbench | Demos (the row scrolls sideways on phones). The current tab is shown by an underline and `aria-current="page"`, and each tab is its own URL (Section 5).
 3. **Timeline:**
    - Goal cards with a lock icon, a progress bar and a note.
    - A blue "In progress · Day N" strip.
@@ -260,7 +261,7 @@ On level pages the top bar is compact. It shows the wordmark, the four HUD numbe
    - Then, where the level has them: a lightweight video, the cost line ("This level cost …"), the lesson, and link buttons.
    - It ends with **"Read the full story →"**, linking to the level page.
    - The close button is 44px. Closing returns focus to the card that opened it.
-5. **Your ideas section:** sits above the footer on all four tabs. It has the label "YOUR IDEAS", the heading "What should MyNewWish build next?" and a short invitation that says a free GitHub account is needed, with two buttons:
+5. **Your ideas section:** sits above the footer on all five tabs. It has the label "YOUR IDEAS", the heading "What should MyNewWish build next?" and a short invitation that says a free GitHub account is needed, with two buttons:
    - **Share an idea:** `issues/new?labels=idea&template=idea.yml`
    - **See all ideas:** `issues?q=is:issue+label:idea`
 6. **Footer:** "Canhua Li · MyNewWish LLC · Built in public with Claude Code".

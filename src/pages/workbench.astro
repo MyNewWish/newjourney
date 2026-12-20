@@ -1,0 +1,109 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hud from '../components/Hud.astro';
+import Tabs from '../components/Tabs.astro';
+import WorkbenchMap from '../components/WorkbenchMap.astro';
+import { tasks } from '../data/workbench';
+import { levelPath, withBase } from '../lib/seo';
+
+const level = (slug: string) => withBase(levelPath(slug), import.meta.env.BASE_URL);
+const h2 = 'm-0 mb-3 font-display text-2xl font-bold';
+const card = 'rounded-card border border-line bg-surface p-5';
+const h3 = 'm-0 mb-1.5 font-display text-lg font-bold';
+const p = 'm-0 text-body';
+
+const secure = [
+  { title: 'Agents run in boxes', text: 'The projects that install other people’s packages run in restricted devcontainers, and cloud sessions run on a machine that is thrown away. A bad package there can’t read the rest of my files or logins.' },
+  { title: 'Logins stay inside the servers', text: 'Fanout holds the social logins and yt-mcp holds the Google ones. An agent can ask for a post or an upload, but it never gets the password or token behind it.' },
+  { title: 'Claude connectors secure the MCP connections', text: 'I sign in to Fanout and wishbox-mcp once, as Claude connectors. The connector keeps that connection’s secret, so it is never in a prompt, a repo or a container. Local MCP servers are added on my own machine instead, and any sign-in they need stays there.' },
+  { title: 'Local stays local', text: 'yt-mcp, chorus-tts and comfy-gateway serve my own machine and its containers. A cloud session can’t reach them.' },
+];
+const limits = [
+  'A devcontainer can write to its shared project folder, and some files there, such as git hooks, can later run on my machine.',
+  'comfy-gateway and ComfyUI run directly on the host for speed, so ComfyUI and any add-on I install in it are outside the boxes.',
+  'An agent can still misuse a tool it is allowed to call, such as publishing a bad post. That is why the log matters.',
+];
+const mcp = [
+  { title: 'One tool, every session', text: 'I build a tool once, and OpenGame, OpenMontage or a plain Claude session can all use it. No project needs its own upload script or its own copy of ComfyUI.' },
+  { title: 'Secrets in one place', text: 'The keys live in the MCP server, not in every project that needs them. There is one place to protect and one place to revoke.' },
+  { title: 'A record of what was done', text: 'The two servers that publish for me, Fanout and yt-mcp, log what each AI client did, so I can check it later.' },
+];
+---
+
+<Layout
+  title="My Secure AI Workbench: Claude, MCP, Devcontainers and a Local GPU | Canhua Li"
+  description="A map of my AI dev setup: agents in isolated containers and the cloud, connected through MCP servers that keep the logins and my RTX 4080 behind them."
+>
+  <Hud><Tabs current="workbench" /></Hud>
+
+  <div class="mt-7 flex flex-col gap-12">
+    <section>
+      <h1 class="m-0 mb-3 font-display text-[clamp(28px,5vw,40px)] leading-tight font-bold">My secure AI workbench</h1>
+      <p class="m-0 mb-6 max-w-[680px] text-[17px] text-body">
+        I catch ideas on my phone, build games and videos in containers, and generate pictures and voices on my own RTX 4080. Each part is isolated, and they work together through MCP. This is the map. Every project on it links to its open-source repo.
+      </p>
+      <h2 class="sr-only">The map</h2>
+      <WorkbenchMap />
+    </section>
+
+    <section>
+      <h2 class={h2}>How each task gets done</h2>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,290px),1fr))] gap-4">
+        {
+          tasks.map((t) => (
+            <div class={card}>
+              <h3 class={h3}>{t.name}</h3>
+              <ol class="m-0 flex list-decimal flex-col gap-1.5 pl-5 text-body">
+                {t.steps.map((s) => <li>{s.text}</li>)}
+              </ol>
+            </div>
+          ))
+        }
+      </div>
+      <p class="mt-4 mb-0 max-w-[680px] text-muted">
+        When work moves from one session to another, wishbox-mcp carries the notes, so I don’t have to explain everything again.
+      </p>
+    </section>
+
+    <section>
+      <h2 class={h2}>Why it is secure</h2>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] gap-4">
+        {secure.map((s) => <div class={card}><h3 class={h3}>{s.title}</h3><p class={p}>{s.text}</p></div>)}
+      </div>
+      <div class="mt-4 rounded-card border border-dashed border-edge p-5">
+        <h3 class={h3}>What this doesn’t protect</h3>
+        <ul class="m-0 flex list-disc flex-col gap-1.5 pl-5 text-body">
+          {limits.map((l) => <li>{l}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2 class={h2}>Why some of it runs on Cloudflare</h2>
+      <div class="flex max-w-[680px] flex-col gap-3">
+        <p class={p}>
+          Fanout and wishbox-mcp have to work from any session, including one I start on my phone while my dev machine is off. They are small, they don’t need a GPU, and Cloudflare’s free plan covers them.
+        </p>
+        <p class={p}>
+          The rest stays home. ComfyUI runs directly on the host to get the full speed of the GPU. chorus-tts uses the GPU from inside Docker, where a little lost speed is fine. yt-mcp is a small Docker container of its own, apart from everything else.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class={h2}>Why MCP</h2>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,290px),1fr))] gap-4">
+        {mcp.map((m) => <div class={card}><h3 class={h3}>{m.title}</h3><p class={p}>{m.text}</p></div>)}
+      </div>
+    </section>
+
+    <section>
+      <h2 class={h2}>How it got here</h2>
+      <div class="flex flex-col items-start">
+        <a href={level('put-my-ai-work-in-a-box')} class="inline-flex min-h-11 items-center text-accent">Put my AI work in a box</a>
+        <a href={level('comfy-gateway')} class="inline-flex min-h-11 items-center text-accent">comfy-gateway: my GPU as an AI API</a>
+        <a href={level('my-secure-ai-workbench')} class="inline-flex min-h-11 items-center text-accent">My AI workbench came together</a>
+      </div>
+    </section>
+  </div>
+</Layout>

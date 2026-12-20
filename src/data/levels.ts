@@ -1289,6 +1289,54 @@ And check the count in the Play Console, not in the exchange's app. That is the 
     },
   },
 
+  {
+    slug: 'my-secure-ai-workbench',
+    date: '2026-12-19',
+    title: 'My AI workbench came together',
+    type: 'cleared',
+    opens: 'card',
+    summary: 'Cloud sessions, devcontainers, Docker and my GPU, each in its own place and connected through MCP.',
+    body: `I finally have a dev setup that is both secure and easy to work in. Every part runs in its own place, and the parts work together through MCP. I drew the whole thing as a map on the new Workbench page.
+
+## What was missing
+
+On Day 55 I put my AI work in a box. That keeps a bad package away from my files and logins, but a box is only useful if the work can still get done. A game project in a container still needs pictures from my GPU. A finished video still needs to reach YouTube.
+
+## How it fits together
+
+Ideas and notes live in the cloud. I can open sketchboard or ai-creation-wiki in a Claude cloud session from my phone, even with my dev machine off.
+
+Projects run in devcontainers: OpenGame, ohmygame, OpenMontage and ai-job-search. They are restricted, and they can't reach the rest of my machine.
+
+What they need from outside comes from MCP servers. comfy-gateway gives them images and video from ComfyUI on my RTX 4080. chorus-tts gives them voices. yt-mcp uploads to YouTube.
+
+Fanout, which posts to LinkedIn and Facebook, and wishbox-mcp, which carries notes between sessions, run on Cloudflare, so any session can use them. Claude connectors keep the secrets for those two connections.
+
+## What it doesn't fix
+
+A devcontainer can still write to its shared project folder, and ComfyUI runs directly on my machine because it needs the full speed of the GPU. The Workbench page lists these limits too.
+
+## What it cost
+
+Nothing new. The GPU was mine before Day 0, Cloudflare's free plan covers the two cloud servers, and Claude is the subscription I already pay for.
+
+## If you want to build one
+
+Start with the box, then add one tool at a time. When a project needs something from outside, don't hand it a password. Put the password in a small MCP server, and let the project ask that server to do the one job.`,
+    links: [{ label: 'See the Workbench map', href: 'https://newjourney.mynewwish.com/workbench/' }],
+    lessons: [
+      {
+        text: 'Isolate every AI project, then connect them through small MCP servers that hold the logins, so each tool is built once and no agent sees a password.',
+        topic: 'ai-tools',
+      },
+    ],
+    seo: {
+      title: 'A Secure AI Dev Setup with MCP, Devcontainers and a Local GPU',
+      description: 'How I connected Claude cloud sessions, devcontainers, Docker and my RTX 4080 through MCP without giving agents my logins.',
+      keyphrase: 'secure AI dev environment',
+    },
+  },
+
   // Goals: not numbered, shown at the top of the timeline.
   {
     slug: 'publish-bear-bright-on-google-play',

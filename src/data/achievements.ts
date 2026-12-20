@@ -40,6 +40,13 @@ export const achievements: Achievement[] = [
     url: 'https://github.com/MyNewWish/yt-mcp',
   },
   {
+    mark: 'AI',
+    title: 'Secure AI workbench',
+    note: 'Isolated agents, connected through MCP',
+    date: '2026-12-19',
+    url: 'https://newjourney.mynewwish.com/workbench/',
+  },
+  {
     mark: '1K',
     title: '1,000 subscribers',
     note: 'On one YouTube channel',

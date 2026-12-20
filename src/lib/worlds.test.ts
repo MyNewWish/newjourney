@@ -90,7 +90,7 @@ describe('seed data (regression)', () => {
 
   it('has the expected Worlds', () => {
     expect(journey.worlds.map((w) => [w.label, w.levels.length, w.days])).toEqual([
-      ['Dec 14–20', 9, { from: 54, to: 57 }],
+      ['Dec 14–20', 10, { from: 54, to: 57 }],
       ['Dec 7–13', 7, { from: 47, to: 53 }],
       ['Dec 1–6', 4, { from: 41, to: 46 }],
       ['November 2026', 4, { from: 11, to: 40 }],
@@ -98,8 +98,8 @@ describe('seed data (regression)', () => {
     ]);
   });
 
-  it('has 27 numbered levels and 2 goals', () => {
-    expect(journey.levels.map((l) => l.number)).toEqual(Array.from({ length: 27 }, (_, i) => 27 - i));
+  it('has 28 numbered levels and 2 goals', () => {
+    expect(journey.levels.map((l) => l.number)).toEqual(Array.from({ length: 28 }, (_, i) => 28 - i));
     expect(journey.goals).toHaveLength(2);
   });
 });

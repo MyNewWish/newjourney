@@ -95,6 +95,7 @@ export const llmsTxt = (doc: ProfileDocument) =>
 ## Journey
 
 - [Timeline](${PRODUCTION}/): every level since the layoff, newest first
+- [Workbench](${PRODUCTION}/workbench/): a map of the AI dev setup, what runs where, and how MCP connects it
 - [Demos](${PRODUCTION}/demos/): games, sites, YouTube channels and GitHub repos, newest first
 - [Lessons](${PRODUCTION}/lessons/): lessons grouped by topic
 - [Achievements](${PRODUCTION}/achievements/): badges, repos and videos

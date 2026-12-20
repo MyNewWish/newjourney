@@ -1,0 +1,123 @@
+---
+// The deployment map: zones in three columns, with plain SVG lines in the rows between tiers.
+// The columns have no gap, so their centers are always 1/6, 1/2 and 5/6 of the width and the lines need no script.
+// The script only adds the task buttons that highlight a path.
+import { edges, tasks, tiers, type WorkbenchZone } from '../data/workbench';
+
+const center = (z: WorkbenchZone) => (z.wide ? 400 : z.column * 200 - 100); // viewBox 0–600
+const zone = (id: string) => tiers.flatMap((t) => t.zones).find((z) => z.id === id)!;
+const targets = (group: string[]) => [...new Set(group.map((e) => center(zone(e.split('--')[1]))))];
+// Rows: tier, lines, tier, lines, tier, lines, tier. The dev machine frame covers rows 3 to 5.
+const row = (tier: number) => tier * 2 + 1;
+const via = ['', 'through MCP', ''];
+---
+
+<div id="workbench-map">
+  <div id="map-tasks" class="mb-4" hidden>
+    <p class="m-0 mb-2 text-sm font-semibold" id="map-tasks-label">Show the path for a task</p>
+    <div class="flex flex-wrap gap-2" role="group" aria-labelledby="map-tasks-label">
+      {
+        tasks.map((t) => (
+          <button
+            type="button"
+            aria-pressed="false"
+            data-nodes={t.steps.flatMap((s) => s.nodes).join(' ')}
+            data-edges={t.edges.join(' ')}
+            class="task-button min-h-11 cursor-pointer rounded-full border border-edge bg-surface px-4 text-sm font-semibold text-ink"
+          >
+            {t.name}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="map">
+    <div class="machine" aria-hidden="true"><span class="font-display text-sm font-bold text-muted">Dev machine</span></div>
+    {
+      tiers.map((tier, i) => (
+        <>
+          <h3 class="tier-label m-0 font-display text-base font-bold">{tier.label}</h3>
+          {tier.zones.map((z) => (
+            <section class="zone" aria-label={z.name} style={`--row: ${row(i)}; --col: ${z.column} / span ${z.wide ? 2 : 1}`}>
+              <div class="h-full rounded-card border border-line bg-surface p-3.5">
+                <p class="m-0 font-display text-[17px] font-bold">{z.name}</p>
+                <p class="m-0 mb-2.5 text-[13px] text-muted">{z.access}</p>
+                <ul class="m-0 flex list-none flex-col gap-2 p-0">
+                  {z.nodes.map((n) => (
+                    <li data-node={n.id} class="rounded-[10px] border border-line bg-paper px-3 py-1.5">
+                      <span class="flex flex-wrap items-center justify-between gap-x-2">
+                        {n.repo ? (
+                          <a href={n.repo} class="inline-flex min-h-11 items-center font-semibold text-accent">{n.name}</a>
+                        ) : (
+                          <span class="inline-flex min-h-11 items-center font-semibold">{n.name}</span>
+                        )}
+                        {n.repo && (
+                          <span class:list={['rounded-full px-2 py-0.5 text-xs font-semibold', n.mine ? 'bg-accent-soft text-accent' : 'bg-soft text-muted']}>
+                            {n.mine ? 'Built by me' : 'Open source I use'}
+                          </span>
+                        )}
+                      </span>
+                      <span class="block pb-1 text-[13px] text-muted">{n.note}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          ))}
+          {edges[i] && (
+            <div class="lines" style={`--row: ${row(i) + 1}`} aria-hidden="true">
+              <svg viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true">
+                {edges[i].map((e) => {
+                  const [from, to] = e.split('--').map((id) => center(zone(id)));
+                  return <path data-edge={e} d={`M${from} 0 C${from} 55 ${to} 45 ${to} 100`} vector-effect="non-scaling-stroke" />;
+                })}
+              </svg>
+              {targets(edges[i]).map((x) => <span class="tip" style={`left: ${x / 6}%`} />)}
+              {via[i] && <span class="via rounded-full border border-edge bg-surface px-2.5 py-0.5 text-xs font-semibold text-muted">{via[i]}</span>}
+            </div>
+          )}
+        </>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .zone { grid-row: var(--row); grid-column: var(--col); position: relative; padding: 0 8px; }
+  .tier-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .machine { grid-row: 3 / 6; grid-column: 2 / 4; margin: -34px 0 -12px; padding: 6px 12px; border: 2px dashed var(--color-edge); border-radius: 18px; background: var(--color-soft); }
+  .lines { grid-row: var(--row); grid-column: 1 / -1; position: relative; height: 92px; }
+  .lines svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .lines path { fill: none; stroke: var(--color-muted); stroke-width: 1.5; opacity: 0.55; }
+  .tip { position: absolute; bottom: 0; border: 6px solid transparent; border-top-color: var(--color-muted); border-bottom: 0; transform: translateX(-50%); }
+  .via { position: absolute; top: 50%; left: 33.33%; transform: translate(-50%, -50%); white-space: nowrap; }
+
+  li:global(.on) { border-color: var(--color-accent); box-shadow: 0 0 0 2px var(--color-accent); }
+  .lines path:global(.on) { stroke: var(--color-accent); stroke-width: 4; opacity: 1; }
+  .task-button[aria-pressed='true'] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
+
+  /* Phones: one column, tier by tier. */
+  @media (width < 700px) {
+    .map { display: flex; flex-direction: column; gap: 10px; }
+    .zone { padding: 0; }
+    .machine, .lines { display: none; }
+    .tier-label { position: static; width: auto; height: auto; clip-path: none; margin-top: 12px; }
+  }
+</style>
+
+<script>
+  const map = document.getElementById('workbench-map')!;
+  const buttons = [...map.querySelectorAll<HTMLButtonElement>('.task-button')];
+  document.getElementById('map-tasks')!.hidden = false;
+  const mark = (key: 'node' | 'edge', ids: string[]) =>
+    map.querySelectorAll<HTMLElement | SVGElement>(`[data-${key}]`).forEach((el) => el.classList.toggle('on', ids.includes(el.dataset[key]!)));
+  for (const button of buttons)
+    button.addEventListener('click', () => {
+      const on = button.getAttribute('aria-pressed') !== 'true'; // pressing it again clears the path
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(on && b === button)));
+      mark('node', on ? button.dataset.nodes!.split(' ') : []);
+      mark('edge', on ? button.dataset.edges!.split(' ') : []);
+    });
+</script>
