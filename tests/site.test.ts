@@ -220,6 +220,13 @@ describe('built site', () => {
     expect(readBuiltHtml('levels/mynewwish-on-x-and-linkedin/')).not.toContain('Try a market day'); // other levels stay plain
   });
 
+  it('has a privacy page, linked from the footer of every page', () => {
+    const page = readBuiltHtml('privacy/');
+    expect(page).toContain('No cookies.');
+    expect(page).toContain('href="mailto:social@mynewwish.com"');
+    expect(home).toMatch(/<footer[\s\S]*href="\/privacy\/"[^>]*>Privacy<\/a>/);
+  });
+
   it('has no emoji', () => {
     expect(home).not.toMatch(/\p{Extended_Pictographic}/u);
     expect(readBuiltHtml('achievements/')).not.toMatch(/\p{Extended_Pictographic}/u);

@@ -7,7 +7,7 @@ import { levelPath, rssXml, sitemapXml, targetConfig, worldPath } from '../lib/s
 export const getStaticPaths = (() => {
   if (!targetConfig(process.env.DEPLOY_TARGET).indexed) return [];
   // shortcut: page list is hand-kept, add each new page route here
-  const paths = ['/', '/lessons/', '/achievements/', '/demos/', '/profile/', '/profile/workforce-insights/', ...[...journey.levels, ...journey.goals].map((l) => levelPath(l.slug)), ...journey.worlds.map((w) => worldPath(w.id))];
+  const paths = ['/', '/lessons/', '/achievements/', '/demos/', '/privacy/', '/profile/', '/profile/workforce-insights/', ...[...journey.levels, ...journey.goals].map((l) => levelPath(l.slug)), ...journey.worlds.map((w) => worldPath(w.id))];
   return [
     { params: { feed: 'sitemap.xml' }, props: { type: 'application/xml', body: sitemapXml(paths) } },
     { params: { feed: 'rss.xml' }, props: { type: 'application/rss+xml', body: rssXml(journey.levels) } },

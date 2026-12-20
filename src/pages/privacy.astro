@@ -1,0 +1,86 @@
+---
+// The privacy page: what this static site does and doesn't do with visitors' data. Keep it true to the code:
+// no cookies, no analytics, no forms; Google Fonts after load; YouTube only after play is pressed.
+import Layout from '../layouts/Layout.astro';
+import { COMPANY_EMAIL, REPO } from '../lib/links';
+import { withBase } from '../lib/seo';
+
+const UPDATED = 'December 20, 2026';
+const base = import.meta.env.BASE_URL;
+const h2 = 'mt-8 mb-2 font-display text-[22px] font-bold';
+const p = 'm-0 mt-2';
+const a = 'inline-flex min-h-11 items-center font-semibold text-accent no-underline hover:underline';
+---
+
+<Layout
+  title="Privacy | New Journey · Canhua Li"
+  description="What newjourney.mynewwish.com does with your data: no cookies, no analytics, no accounts or forms. Fonts and videos come from Google and YouTube."
+  ideas={false}
+>
+  <article class="mx-auto mt-8 max-w-[680px] leading-relaxed">
+    <h1 class="m-0 font-display text-[34px] font-bold">Privacy</h1>
+    <p class="m-0 mt-1 text-muted">Last updated {UPDATED}</p>
+
+    <p class="mt-4 mb-0">
+      This site, newjourney.mynewwish.com, is the public journal of Canhua Li and MyNewWish LLC. It's a set of plain web pages: you can read it without an account, and
+      it doesn't ask you for anything.
+    </p>
+
+    <h2 class={h2}>The short version</h2>
+    <ul class="m-0 mt-2 list-disc pl-5">
+      <li>No cookies.</li>
+      <li>No analytics, ads or tracking scripts.</li>
+      <li>No sign-in, no forms and no newsletter, so nothing you type is sent to us.</li>
+      <li>Nothing about you is sold or shared for advertising.</li>
+    </ul>
+
+    <h2 class={h2}>Hosting</h2>
+    <p class={p}>
+      The site is served by Cloudflare. Like any web host, Cloudflare handles the technical details of each request, such as your IP address, browser and the page
+      you asked for, to deliver the page and protect it from abuse. We don't add any tracking on top of that.
+    </p>
+    <a class={a} href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>
+
+    <h2 class={h2}>Fonts</h2>
+    <p class={p}>
+      After a page loads, your browser downloads one font, Space Grotesk, from Google Fonts. Google receives your IP address and browser details when it serves the
+      font.
+    </p>
+    <a class={a} href="https://developers.google.com/fonts/faq/privacy">Google Fonts' privacy FAQ</a>
+
+    <h2 class={h2}>Videos</h2>
+    <p class={p}>
+      Some pages have a YouTube video. Nothing is loaded from YouTube until you press play. Then the video is played from youtube-nocookie.com, YouTube's
+      privacy-enhanced mode, and Google's own privacy policy applies.
+    </p>
+    <a class={a} href="https://policies.google.com/privacy">Google's privacy policy</a>
+
+    <h2 class={h2}>Sharing and links</h2>
+    <p class={p}>
+      The Share button uses your device's own share sheet or copies the link. The share links for LinkedIn, X and Facebook, the "share your idea" link to GitHub, and
+      every other outside link take you to that site, and its own privacy policy applies there.
+    </p>
+
+    <h2 class={h2}>Children</h2>
+    <p class={p}>This site doesn't collect personal information from anyone, children included.</p>
+
+    <h2 class={h2}>Other MyNewWish sites</h2>
+    <p class={p}>
+      This page covers newjourney.mynewwish.com only, not our games or other sites, such as Bear Bright and Billionaire Race.
+    </p>
+
+    <h2 class={h2}>Changes</h2>
+    <p class={p}>
+      If the site starts collecting anything, this page will say so first, with a new date at the top. The site is open source, so every change is public in its GitHub repo.
+    </p>
+    <a class={a} href={REPO}>The site's source on GitHub</a>
+
+    <h2 class={h2}>Contact</h2>
+    <p class={p}>
+      Questions? Email us. MyNewWish LLC, Washington, USA.
+    </p>
+    <a class={a} href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a>
+
+    <p class="mt-8 mb-0"><a class={a} href={withBase('/', base)}>Back to the timeline</a></p>
+  </article>
+</Layout>
