@@ -10,14 +10,14 @@ import { channels } from './channels';
 import { site } from './site';
 
 const OWNERS = ['MyNewWish', 'licanhuadev'];
+// Repos never shown as pickups. "wishbox" is a stale name: the repo is wishbox-mcp.
+const HIDDEN_REPOS = new Set(['MyNewWish/wishbox']);
 const offline = !!process.env.NEWJOURNEY_OFFLINE;
 const cache = (file: string) => `${process.cwd()}/src/data/cache/${file}`;
 
-export const repos: Repo[] = await withSnapshot<Repo>(
-  cache('github.json'),
-  async () => (await Promise.all(OWNERS.map(fetchRepos))).flat(),
-  offline,
-);
+export const repos: Repo[] = (
+  await withSnapshot<Repo>(cache('github.json'), async () => (await Promise.all(OWNERS.map(fetchRepos))).flat(), offline)
+).filter((r) => !HIDDEN_REPOS.has(`${r.owner}/${r.name}`));
 
 // The feed only has the latest ~15 videos per channel, so keep older ones from the snapshot to keep counting.
 export const videos: Video[] = await withSnapshot<Video>(
