@@ -2,7 +2,10 @@
 // The deployment map: zones in three columns, with plain SVG lines in the rows between tiers.
 // The columns have no gap, so their centers are always 1/6, 1/2 and 5/6 of the width and the lines need no script.
 // The script only adds the task buttons that highlight a path.
+import { getImage } from 'astro:assets';
 import { edges, tasks, tiers, type WorkbenchZone } from '../data/workbench';
+import overviewLight from '../assets/workbench/overview-light.png';
+import overviewDark from '../assets/workbench/overview-dark.png';
 
 const center = (z: WorkbenchZone) => (z.wide ? 400 : z.column * 200 - 100); // viewBox 0–600
 const zone = (id: string) => tiers.flatMap((t) => t.zones).find((z) => z.id === id)!;
@@ -10,9 +13,31 @@ const targets = (group: string[]) => [...new Set(group.map((e) => center(zone(e.
 // Rows: tier, lines, tier, lines, tier, lines, tier. The dev machine frame covers rows 3 to 5.
 const row = (tier: number) => tier * 2 + 1;
 const via = ['', 'through MCP', ''];
+// Phones get the desktop map as a picture on top, for the overview the one-column list can't give.
+// The PNGs are screenshots of the desktop map: retake them when the map changes.
+const [light, dark, lightFull, darkFull] = await Promise.all([
+  getImage({ src: overviewLight, width: 800, format: 'webp' }),
+  getImage({ src: overviewDark, width: 800, format: 'webp' }),
+  getImage({ src: overviewLight, format: 'webp' }),
+  getImage({ src: overviewDark, format: 'webp' }),
+]);
 ---
 
 <div id="workbench-map">
+  <figure class="overview m-0 mb-6">
+    {
+      [
+        { scheme: 'light', small: light, full: lightFull },
+        { scheme: 'dark', small: dark, full: darkFull },
+      ].map(({ scheme, small, full }) => (
+        <a href={full.src} class:list={['block min-h-11 overflow-hidden rounded-card border border-line', `only-${scheme}`]}>
+          <img src={small.src} width={small.attributes.width} height={small.attributes.height} loading="lazy" alt="The whole workbench map: cloud and local access at the top, then Claude cloud, local sessions and devcontainers, connected through MCP to Cloudflare, Docker and the host machine, which reach social networks and YouTube." class="block h-auto w-full" />
+        </a>
+      ))
+    }
+    <figcaption class="mt-2 text-sm text-muted">The whole map at a glance. Tap it to zoom in. Each part is listed below.</figcaption>
+  </figure>
+
   <div id="map-tasks" class="mb-4" hidden>
     <p class="m-0 mb-2 text-sm font-semibold" id="map-tasks-label">Show the path for a task</p>
     <div class="flex flex-wrap gap-2" role="group" aria-labelledby="map-tasks-label">
@@ -98,12 +123,20 @@ const via = ['', 'through MCP', ''];
   .lines path:global(.on) { stroke: var(--color-accent); stroke-width: 4; opacity: 1; }
   .task-button[aria-pressed='true'] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
 
-  /* Phones: one column, tier by tier. */
+  .overview { display: none; }
+
+  /* Phones: an overview picture, then one column, tier by tier. */
   @media (width < 700px) {
+    .overview { display: block; }
+    .only-dark { display: none; }
     .map { display: flex; flex-direction: column; gap: 10px; }
     .zone { padding: 0; }
     .machine, .lines { display: none; }
     .tier-label { position: static; width: auto; height: auto; clip-path: none; margin-top: 12px; }
+  }
+  @media (width < 700px) and (prefers-color-scheme: dark) {
+    .only-light { display: none; }
+    .only-dark { display: block; }
   }
 </style>
 
