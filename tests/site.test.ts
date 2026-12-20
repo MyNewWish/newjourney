@@ -54,7 +54,7 @@ describe('built site', () => {
 
   it('links every internal page with the trailing slash its canonical URL has', () => {
     for (const path of pagePaths('production')) {
-      const links = readBuiltHtml(path.slice(1)).match(/href="\/(levels|worlds|lessons|achievements|demos)[^"#]*/g) ?? [];
+      const links = readBuiltHtml(path.slice(1)).match(/href="\/(levels|worlds|lessons|achievements|workbench|demos)[^"#]*/g) ?? [];
       expect(links.filter((l) => !l.endsWith('/')), path).toEqual([]);
     }
   });
@@ -227,6 +227,18 @@ describe('built site', () => {
     expect(home).toMatch(/<footer[\s\S]*href="\/privacy\/"[^>]*>Privacy<\/a>/);
   });
 
+  it('has a Workbench page with the map linked to the repos, the tasks and the limits', () => {
+    const page = readBuiltHtml('workbench/');
+    const map = page.slice(page.indexOf('id="workbench-map"'), page.indexOf('>How each task gets done<'));
+    for (const repo of ['MyNewWish/fanout', 'MyNewWish/yt-mcp', 'MyNewWish/comfy-gateway', 'nexu-io/opengame', 'Comfy-Org/ComfyUI'])
+      expect(map).toContain(`href="https://github.com/${repo}"`);
+    expect(map.match(/<button[^>]*aria-pressed="false"/g)).toHaveLength(6);
+    expect(page).toContain('Claude connectors secure the MCP connections');
+    expect(page).toContain('What this doesn’t protect');
+    expect(page).not.toMatch(/\p{Extended_Pictographic}/u);
+    expect(page).not.toMatch(/localhost|127\.0\.0\.1|host\.docker|workers\.dev/);
+  });
+
   it('has no emoji', () => {
     expect(home).not.toMatch(/\p{Extended_Pictographic}/u);
     expect(readBuiltHtml('achievements/')).not.toMatch(/\p{Extended_Pictographic}/u);
@@ -282,7 +294,7 @@ describe('built site', () => {
     it('shows every topic in the fixed order with its count, empty topics included', () => {
       const headings = [...page.slice(0, page.indexOf('YOUR IDEAS')).matchAll(/<h2[^>]*>(.*?)<\/h2>/gs)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
       expect(headings).toEqual([
-        'AI tools · 11 lessons',
+        'AI tools · 12 lessons',
         'Starting a business · 11 lessons',
         'Content creation · 2 lessons',
         'Job search · 3 lessons',
@@ -370,8 +382,8 @@ describe('level card and level page', () => {
     expect(first).not.toContain('← Level');
     expect(first).toContain('Level 2 →');
     const last = readBuiltHtml(`levels/${numbered.at(-1)!.slug}/`);
-    expect(last).not.toContain('Level 27 →');
-    expect(last).toContain('← Level 26');
+    expect(last).not.toContain('Level 28 →');
+    expect(last).toContain('← Level 27');
   });
 
   it('loads nothing from YouTube until play is pressed, and starts the boss video at 0:41', () => {
@@ -595,11 +607,11 @@ describe.each(['production', 'ghpages'] as const)('profile and demos on %s', (ta
   const prefix = target === 'ghpages' ? '/newjourney' : '';
   const outputs = ['profile/index.html', 'demos/index.html', 'profile.json', 'profile.md', 'llms.txt'];
 
-  it('links Profile in the top nav and Demos as the fourth tab', () => {
+  it('links Profile in the top nav and Workbench and Demos as the last tabs', () => {
     const home = read(target, 'index.html');
     expect(home).toContain(`href="${prefix}/profile/"`);
     const tabs = [...home.matchAll(/<nav aria-label="Views".*?<\/nav>/gs)][0][0];
-    expect([...tabs.matchAll(/>\s*(\w+)\s*<\/a>/g)].map((m) => m[1])).toEqual(['Timeline', 'Lessons', 'Achievements', 'Demos']);
+    expect([...tabs.matchAll(/>\s*(\w+)\s*<\/a>/g)].map((m) => m[1])).toEqual(['Timeline', 'Lessons', 'Achievements', 'Workbench', 'Demos']);
     expect(read(target, 'demos/index.html')).toMatch(new RegExp(`href="${prefix}/demos/"[^>]*aria-current="page"`));
   });
 
