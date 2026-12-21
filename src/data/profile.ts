@@ -21,14 +21,15 @@ export const profile: Profile = {
     {
       name: 'MyNewWish LLC',
       position: 'Founder',
-      keywords: ['Python', 'TypeScript', 'AI coding agents', 'MCP'],
+      keywords: ['TypeScript', 'Python', 'AI coding agents', 'MCP', 'Cloudflare Workers', 'Docker'],
       url: 'https://mynewwish.com',
       startDate: '2026-11',
-      summary: 'Self-employed. Prototyping and shipping products built with AI coding agents, in public.',
+      summary: 'Self-employed. Building MCP tools, games and AI-made videos with AI coding agents, in public, on a workbench secured against AI supply-chain attacks.',
       highlights: [
-        'Built comfy-gateway (Python, open source), which exposes local ComfyUI workflows as an OpenAI-compatible API and MCP server for image, video, and audio generation.',
-        'Shipped ad-free browser games (TypeScript) and a HackerRank-style Python practice tool.',
-        "Run YouTube channels, including Kids' Bedtime Picture Book Stories and The AI Engineer Interview.",
+        'Designed a secure AI workbench: agents run in restricted devcontainers and throwaway Claude cloud sessions, and reach the outside world only through small MCP servers that hold the logins, so no agent sees a password.',
+        'Built and open-sourced five MCP servers: Fanout (TypeScript on Cloudflare Workers), a social media scheduler that posts to LinkedIn, Facebook and more; yt-mcp (Node and Docker), YouTube uploads with Google logins kept inside; wishbox-mcp (Cloudflare Workers), notes carried between AI sessions; and comfy-gateway and chorus-tts (Python), image, video, music and speech on my own GPU.',
+        'Shipped free browser games: Bear Bright, a circuit puzzle with 5,000 levels; Billionaire Race, a battle game on real market data; and Sleigh Drop, built with Claude Code in under two hours and published with its full making-of.',
+        "Run YouTube channels made with my own AI pipeline, including Kids' Bedtime Picture Book Stories and The AI Engineer Interview.",
       ],
     },
     {
@@ -88,6 +89,23 @@ export const profile: Profile = {
     { name: 'Datang Mobile', position: 'Software Engineer', location: 'Beijing', startDate: '2003', endDate: '2004', highlights: [] },
   ],
   projects: [
+    {
+      name: 'Secure AI workbench, MCP tools and games',
+      description: 'December 2026: a secure setup for AI agents, the MCP servers that power it (Fanout, yt-mcp, wishbox-mcp), and two new browser games, including Sleigh Drop, built with Claude Code in under two hours. All open source.',
+      url: 'https://newjourney.mynewwish.com/workbench/',
+      startDate: '2026',
+      endDate: '2026',
+      keywords: ['AI agents', 'TypeScript', 'MCP', 'Full stack'],
+      world: 4,
+      links: [
+        { label: 'Workbench map', href: 'https://newjourney.mynewwish.com/workbench/' },
+        { label: 'Fanout', href: 'https://github.com/MyNewWish/fanout' },
+        { label: 'yt-mcp', href: 'https://github.com/MyNewWish/yt-mcp' },
+        { label: 'wishbox-mcp', href: 'https://github.com/MyNewWish/wishbox-mcp' },
+        { label: 'Sleigh Drop', href: 'https://lab.mynewwish.com/sleigh-drop/' },
+        { label: 'Billionaire Race', href: 'https://billionaire-race.mynewwish.com/' },
+      ],
+    },
     {
       name: 'newjourney.mynewwish.com',
       description: 'My restart after a layoff, built in public as a game map: every date, dollar and mistake is real. Static Astro site on Cloudflare.',
