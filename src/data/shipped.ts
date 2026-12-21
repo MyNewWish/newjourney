@@ -36,6 +36,7 @@ export const tools: ShippedTool[] = [
     url: 'https://github.com/MyNewWish/yt-mcp',
     action: 'Get yt-mcp',
     highlights: ['Free', 'Docker · 55 MB', 'MCP'],
+    links: [{ label: 'Watch the video', href: 'https://www.youtube.com/watch?v=rVcf_DGHLw4' }],
   },
   {
     name: 'Fanout',
