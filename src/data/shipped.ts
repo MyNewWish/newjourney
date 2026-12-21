@@ -18,15 +18,25 @@ export interface ShippedTool {
   url: string;
   action: string; // the button text
   highlights: string[];
+  links?: { label: string; href: string }[]; // extra links after the button, such as a video
 }
 
 export const tools: ShippedTool[] = [
+  {
+    name: 'wishbox-mcp',
+    description: 'Carry notes between your AI sessions and clients, from Claude Code to claude.ai on your phone, with no copy and paste. Four tools, used only when a message starts with "wishbox".',
+    url: 'https://github.com/MyNewWish/wishbox-mcp',
+    action: 'Get wishbox-mcp',
+    highlights: ['Free', 'Cloudflare', 'MCP'],
+    links: [{ label: 'Watch the video', href: 'https://www.youtube.com/watch?v=WrF9-QFwxMo' }],
+  },
   {
     name: 'yt-mcp',
     description: 'Upload videos to your YouTube channels from Claude Code or any MCP client. Runs on your machine in Docker, and your Google logins stay inside it.',
     url: 'https://github.com/MyNewWish/yt-mcp',
     action: 'Get yt-mcp',
     highlights: ['Free', 'Docker · 55 MB', 'MCP'],
+    links: [{ label: 'Watch the video', href: 'https://www.youtube.com/watch?v=rVcf_DGHLw4' }],
   },
   {
     name: 'Fanout',

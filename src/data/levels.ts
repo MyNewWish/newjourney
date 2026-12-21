@@ -1323,7 +1323,11 @@ Nothing new. The GPU was mine before Day 0, Cloudflare's free plan covers the tw
 ## If you want to build one
 
 Start with the box, then add one tool at a time. When a project needs something from outside, don't hand it a password. Put the password in a small MCP server, and let the project ask that server to do the one job.`,
-    links: [{ label: 'See the Workbench map', href: 'https://newjourney.mynewwish.com/workbench/' }],
+    video: { id: 'UaLxE4WxciA' },
+    links: [
+      { label: 'See the Workbench map', href: 'https://newjourney.mynewwish.com/workbench/' },
+      { label: 'Watch the Workbench video', href: 'https://www.youtube.com/watch?v=UaLxE4WxciA' },
+    ],
     lessons: [
       {
         text: 'Isolate every AI project, then connect them through small MCP servers that hold the logins, so each tool is built once and no agent sees a password.',

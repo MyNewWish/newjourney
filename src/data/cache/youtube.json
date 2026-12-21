@@ -1,5 +1,26 @@
 [
   {
+    "id": "R7QYojIhYo0",
+    "channel": "UCCud0I7c6AQeJiM5qVUMjUw",
+    "title": "Let Claude Post Everywhere Without Your Passwords: Fanout, a Free Self-Hosted MCP on Cloudflare",
+    "url": "https://www.youtube.com/watch?v=R7QYojIhYo0",
+    "published": "2026-12-21T00:33:45+00:00"
+  },
+  {
+    "id": "WrF9-QFwxMo",
+    "channel": "UCCud0I7c6AQeJiM5qVUMjUw",
+    "title": "I Compared 11 AI Memory MCP Servers, Then Built a Simple One (wishbox-mcp)",
+    "url": "https://www.youtube.com/watch?v=WrF9-QFwxMo",
+    "published": "2026-12-21T00:06:59+00:00"
+  },
+  {
+    "id": "UaLxE4WxciA",
+    "channel": "UCCud0I7c6AQeJiM5qVUMjUw",
+    "title": "6 AI Supply-Chain Attacks, and the Secure AI Workbench I Built (Claude, MCP, Devcontainers)",
+    "url": "https://www.youtube.com/watch?v=UaLxE4WxciA",
+    "published": "2026-12-20T22:38:39+00:00"
+  },
+  {
     "id": "rVcf_DGHLw4",
     "channel": "UCCud0I7c6AQeJiM5qVUMjUw",
     "title": "🚀 yt-mcp: Upload to YouTube from Claude Code | Free & Open Source 🐳",
