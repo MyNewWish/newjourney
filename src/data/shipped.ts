@@ -6,6 +6,7 @@ import { shippedGames } from '../lib/shipped';
 import bearBrightShot from '../assets/achievements/bearbright.jpg';
 import billionaireRaceShot from '../assets/achievements/billionaire-race.jpg';
 import fanoutShot from '../assets/shipped/fanout.jpg';
+import wishboxMcpShot from '../assets/shipped/wishbox-mcp.jpg';
 import ytMcpShot from '../assets/shipped/yt-mcp.jpg';
 
 export const shipped = shippedGames(demos, GAMES_HUB);
@@ -44,11 +45,13 @@ export const tools: ShippedTool[] = [
     url: 'https://github.com/MyNewWish/fanout',
     action: 'Get Fanout',
     highlights: ['Free', 'Tested', 'MCP'],
+    links: [{ label: 'Watch the video', href: 'https://www.youtube.com/watch?v=R7QYojIhYo0' }],
   },
 ];
 
 // Optional screenshots by game or tool URL; one without gets a plain title card.
 export const screenshots: Record<string, ImageMetadata> = {
+  'https://github.com/MyNewWish/wishbox-mcp': wishboxMcpShot,
   'https://github.com/MyNewWish/yt-mcp': ytMcpShot,
   'https://github.com/MyNewWish/fanout': fanoutShot,
   'https://billionaire-race.mynewwish.com/': billionaireRaceShot,
