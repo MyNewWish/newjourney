@@ -136,6 +136,7 @@ describe('seed demos (regression)', () => {
   it('lists the public demos since Day 0, newest first', () => {
     const result = buildDemos({ startDate, levels: seedLevels, repos: seedRepos as Repo[], channels: seedChannels });
     expect(result.map((d) => [d.date, d.kind, d.url])).toEqual([
+      ['2026-12-21', 'game', 'https://lab.mynewwish.com/sleigh-drop/'],
       ['2026-12-19', 'repo', 'https://github.com/MyNewWish/wishbox-mcp'],
       ['2026-12-18', 'repo', 'https://github.com/MyNewWish/yt-mcp'],
       ['2026-12-17', 'repo', 'https://github.com/MyNewWish/fanout'],

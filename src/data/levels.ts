@@ -1341,6 +1341,61 @@ Start with the box, then add one tool at a time. When a project needs something 
     },
   },
 
+  {
+    slug: 'shipped-sleigh-drop',
+    date: '2026-12-21',
+    title: 'Shipped Sleigh Drop',
+    type: 'cleared',
+    opens: 'game',
+    url: 'https://lab.mynewwish.com/sleigh-drop/',
+    summary: 'A free Christmas arcade game: fly Santa’s sleigh and drop presents down chimneys, alone, with a friend or against the computer.',
+    body: `Sleigh Drop is a free Christmas arcade game. You fly Santa's sleigh over the rooftops and drop presents down chimneys. Two people can play side by side on one screen, or one person can play against the computer. It is the first game in MyNewWish Lab, a new home for games built by Claude, each shipped with its receipts.
+
+## How it plays
+
+Santa flies over a scrolling skyline. Hits in a row build a combo multiplier, and the middle of a chimney scores double. Coins float along the flight line, and good and bad things fly through the sky.
+
+In a two-player match, you play two rounds and swap seats in between. Against the computer, you pick its skill: Robo-Elf, Robo-Santa or Mega-Robo. It plays by the same rules, and it sends things at you too.
+
+It works with a keyboard on a laptop and with touch on tablets and phones. On a tablet lying flat, the top lane turns around, so two players can sit facing each other.
+
+## How it was built
+
+The idea started as a design doc in sketchboard. Claude Code built the game in about 1 hour 53 minutes, from 13 messages of mine, and I asked for the changes while play-testing it the same day. Everything, including the art, the sound and the match video, is made in code in one HTML file.
+
+## MyNewWish Lab
+
+The game lives in a new open-source repo, lab, and on lab.mynewwish.com. Each game there comes with a making-of page: the design doc, the whole conversation with Claude, how long it took and what it cost. I want anyone who wonders how far one person and Claude can get in an afternoon to see exactly how it was done.
+
+## What it cost
+
+The making-of page counts $11.13 of Claude usage. That is the usage price, not a new bill: Claude Code ran on the subscription I already pay for, so nothing new goes in the ledger. Lab is a subdomain of mynewwish.com, so the game costs a DNS record, not another purchase.
+
+## Play it
+
+The link is on this level. Grab someone to play with, or see whether you can beat Mega-Robo.
+
+## If you want to build a game with AI
+
+Write the design down first, then play the game as soon as it runs and ask for changes while you play. And keep the receipts. A making-of page with the real conversation, time and cost shows what the work took.`,
+    links: [
+      { label: 'Play Sleigh Drop', href: 'https://lab.mynewwish.com/sleigh-drop/' },
+      { label: 'Making-of', href: 'https://lab.mynewwish.com/sleigh-drop/making-of/' },
+      { label: 'Source', href: 'https://github.com/MyNewWish/lab' },
+    ],
+    lessons: [
+      {
+        text: 'Play-test an AI-built game the day it runs, and ask for changes while you play. Sleigh Drop’s combo multiplier and its double points for the middle of a chimney came from that.',
+        topic: 'ai-tools',
+      },
+    ],
+    seo: {
+      title: 'Shipped Sleigh Drop: A Free Christmas Game Built with Claude',
+      description: 'A free browser game: drop presents down chimneys with a friend or against the computer. Built with Claude Code in under two hours.',
+      keyphrase: 'christmas browser game',
+    },
+  },
+
   // Goals: not numbered, shown at the top of the timeline.
   {
     slug: 'publish-bear-bright-on-google-play',
@@ -1396,12 +1451,12 @@ Three out of four steps: web, itch.io and the Android build. One to go.`,
     type: 'goal',
     opens: 'link',
     url: 'https://www.youtube.com/@KidsBedtimePictureBookStories',
-    summary: '568 / 1,000 as of Dec 13 · unlocks YouTube monetization',
-    body: `Kids' Bedtime Picture Book Stories needs 1,000 subscribers for YouTube monetization. As of December 13 it has 568.
+    summary: '576 / 1,000 as of Dec 21 · unlocks YouTube monetization',
+    body: `Kids' Bedtime Picture Book Stories needs 1,000 subscribers for YouTube monetization. As of December 21 it has 576.
 
 ## The goal
 
-YouTube monetization needs 1,000 subscribers. Kids' Bedtime Picture Book Stories, my crayon-style channel of bedtime picture-book stories for young kids, is at 568 as of December 13. That is a little over halfway.
+YouTube monetization needs 1,000 subscribers. Kids' Bedtime Picture Book Stories, my crayon-style channel of bedtime picture-book stories for young kids, is at 576 as of December 21. That is a little over halfway.
 
 ## Why this channel
 
@@ -1421,8 +1476,8 @@ The subscriber number is typed in by hand with an "as of" date, because the publ
 
 ## Progress
 
-568 out of 1,000, as of December 13.`,
-    goal: { progress: 568, target: 1000, unit: 'subscribers' },
+576 out of 1,000, as of December 21.`,
+    goal: { progress: 576, target: 1000, unit: 'subscribers' },
     lessons: [
       {
         text: 'Pick the channel the data favors, then give it a clear number to aim for.',
