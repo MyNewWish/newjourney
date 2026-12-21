@@ -6,6 +6,7 @@ import { shippedGames } from '../lib/shipped';
 import bearBrightShot from '../assets/achievements/bearbright.jpg';
 import billionaireRaceShot from '../assets/achievements/billionaire-race.jpg';
 import fanoutShot from '../assets/shipped/fanout.jpg';
+import sleighDropShot from '../assets/shipped/sleigh-drop.gif';
 import wishboxMcpShot from '../assets/shipped/wishbox-mcp.jpg';
 import ytMcpShot from '../assets/shipped/yt-mcp.jpg';
 
@@ -54,6 +55,7 @@ export const screenshots: Record<string, ImageMetadata> = {
   'https://github.com/MyNewWish/wishbox-mcp': wishboxMcpShot,
   'https://github.com/MyNewWish/yt-mcp': ytMcpShot,
   'https://github.com/MyNewWish/fanout': fanoutShot,
+  'https://lab.mynewwish.com/sleigh-drop/': sleighDropShot,
   'https://billionaire-race.mynewwish.com/': billionaireRaceShot,
   'https://bearbright.mynewwish.com/': bearBrightShot,
 };

@@ -35,8 +35,9 @@ describe('shippedGames', () => {
 });
 
 describe('seed shipped games (regression)', () => {
-  it('lists Billionaire Race, then Bear Bright', () => {
+  it('lists Sleigh Drop, then Billionaire Race, then Bear Bright', () => {
     expect(shippedGames(demos, GAMES_HUB).map((g) => [g.name, g.url])).toEqual([
+      ['Sleigh Drop', 'https://lab.mynewwish.com/sleigh-drop/'],
       ['Billionaire Race', 'https://billionaire-race.mynewwish.com/'],
       ['Bear Bright', 'https://bearbright.mynewwish.com/'],
     ]);

@@ -90,9 +90,9 @@ describe('built site', () => {
   });
 
   it('shows the current World open and past Worlds collapsed, with their level text still in the HTML', () => {
+    expect(home).toContain('World · Dec 21–27');
     expect(home).toContain('World · Dec 14–20');
-    expect(home).toContain('World · Dec 7–13');
-    expect(home.match(/class="world-toggle[^>]*aria-expanded="false"/g)).toHaveLength(4);
+    expect(home.match(/class="world-toggle[^>]*aria-expanded="false"/g)).toHaveLength(5);
     expect(home).toContain('Laid off from Microsoft');
   });
 
@@ -257,7 +257,7 @@ describe('built site', () => {
     const [, earned] = page.match(/(\d+) earned · \d+ still locked/) ?? [];
     expect(Number(earned)).toBeGreaterThan(0);
     expect(page).toContain('Company founded');
-    expect(page).toContain('568 / 1,000');
+    expect(page).toContain('576 / 1,000');
     expect(page).toContain('Picked up automatically');
     expect(page).toContain('href="https://github.com/MyNewWish/hackerrank"');
     expect(page).not.toContain('iv-studio'); // a fork
@@ -294,7 +294,7 @@ describe('built site', () => {
     it('shows every topic in the fixed order with its count, empty topics included', () => {
       const headings = [...page.slice(0, page.indexOf('YOUR IDEAS')).matchAll(/<h2[^>]*>(.*?)<\/h2>/gs)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
       expect(headings).toEqual([
-        'AI tools · 12 lessons',
+        'AI tools · 13 lessons',
         'Starting a business · 11 lessons',
         'Content creation · 2 lessons',
         'Job search · 3 lessons',
@@ -382,8 +382,8 @@ describe('level card and level page', () => {
     expect(first).not.toContain('← Level');
     expect(first).toContain('Level 2 →');
     const last = readBuiltHtml(`levels/${numbered.at(-1)!.slug}/`);
-    expect(last).not.toContain('Level 28 →');
-    expect(last).toContain('← Level 27');
+    expect(last).not.toContain('Level 29 →');
+    expect(last).toContain('← Level 28');
   });
 
   it('loads nothing from YouTube until play is pressed, and starts the boss video at 0:41', () => {
