@@ -54,7 +54,7 @@ describe('built site', () => {
 
   it('links every internal page with the trailing slash its canonical URL has', () => {
     for (const path of pagePaths('production')) {
-      const links = readBuiltHtml(path.slice(1)).match(/href="\/(levels|worlds|lessons|achievements|workbench|demos)[^"#]*/g) ?? [];
+      const links = readBuiltHtml(path.slice(1)).match(/href="\/(levels|worlds|lessons|achievements|workbench|demos|jobs)[^"#]*/g) ?? [];
       expect(links.filter((l) => !l.endsWith('/')), path).toEqual([]);
     }
   });
@@ -607,12 +607,21 @@ describe.each(['production', 'ghpages'] as const)('profile and demos on %s', (ta
   const prefix = target === 'ghpages' ? '/newjourney' : '';
   const outputs = ['profile/index.html', 'demos/index.html', 'profile.json', 'profile.md', 'llms.txt'];
 
-  it('links Profile in the top nav and Workbench and Demos as the last tabs', () => {
+  it('links Profile in the top nav and Workbench, Demos and Job search as the last tabs', () => {
     const home = read(target, 'index.html');
     expect(home).toContain(`href="${prefix}/profile/"`);
     const tabs = [...home.matchAll(/<nav aria-label="Views".*?<\/nav>/gs)][0][0];
-    expect([...tabs.matchAll(/>\s*(\w+)\s*<\/a>/g)].map((m) => m[1])).toEqual(['Timeline', 'Lessons', 'Achievements', 'Workbench', 'Demos']);
+    expect([...tabs.matchAll(/>\s*([^<]+?)\s*<\/a>/g)].map((m) => m[1])).toEqual(['Timeline', 'Lessons', 'Achievements', 'Workbench', 'Demos', 'Job search']);
     expect(read(target, 'demos/index.html')).toMatch(new RegExp(`href="${prefix}/demos/"[^>]*aria-current="page"`));
+  });
+
+  it('has a Job search page with the totals, both funnels and the dated reports as tables', () => {
+    const page = read(target, 'jobs/index.html');
+    expect(page).toMatch(new RegExp(`href="${prefix}/jobs/"[^>]*aria-current="page"`));
+    expect(page).toContain('Applications I sent');
+    expect(page).toContain('People who reached out');
+    expect(page).toContain('<time datetime="2026-12-21">');
+    expect(page.match(/<table\b/g)?.length).toBeGreaterThanOrEqual(2);
   });
 
   it('builds /profile/ standalone in the old profile design, with a ProfilePage and every section', () => {

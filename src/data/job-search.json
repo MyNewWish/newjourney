@@ -1,0 +1,54 @@
+{
+  "reports": [
+    {
+      "date": "2026-12-21",
+      "note": "The first report fills in everything since Day 5: my own applications, and the people who reached out after I launched this site and posted about it on LinkedIn.",
+      "entries": [
+        {
+          "channel": "applications",
+          "from": "2026-10-26",
+          "to": "2026-11-18",
+          "applied": 19,
+          "hrScreens": 5,
+          "assessments": 1,
+          "devInterviews": 2,
+          "ctoInterviews": 2,
+          "offers": 0,
+          "rejections": 14
+        },
+        {
+          "channel": "applications",
+          "from": "2026-11-19",
+          "to": "2026-12-14",
+          "applied": 24,
+          "hrScreens": 3,
+          "assessments": 0,
+          "devInterviews": 0,
+          "ctoInterviews": 0,
+          "offers": 0,
+          "rejections": 17
+        },
+        {
+          "channel": "applications",
+          "from": "2026-12-15",
+          "to": "2026-12-18",
+          "applied": 0,
+          "hrScreens": 0,
+          "assessments": 0,
+          "devInterviews": 0,
+          "ctoInterviews": 0,
+          "offers": 0,
+          "rejections": 0
+        },
+        {
+          "channel": "inbound",
+          "from": "2026-12-08",
+          "to": "2026-12-21",
+          "messages": 5,
+          "hrScreens": 1,
+          "nextSteps": 0
+        }
+      ]
+    }
+  ]
+}
