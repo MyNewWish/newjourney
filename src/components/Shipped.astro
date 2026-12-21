@@ -6,7 +6,7 @@ import { GAMES_HUB } from '../lib/links';
 import { withBase } from '../lib/seo';
 
 const cards = [
-  ...tools.map((t) => ({ name: t.name, description: t.description, url: t.url, action: t.action, highlights: t.highlights, links: [] as { label: string; href: string }[] })),
+  ...tools.map((t) => ({ name: t.name, description: t.description, url: t.url, action: t.action, highlights: t.highlights, links: t.links ?? [] })),
   ...shipped.map((g) => ({ ...g, action: `Play ${g.name}`, highlights: [] as string[] })),
 ];
 ---
