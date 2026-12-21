@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hud from '../components/Hud.astro';
+import Tabs from '../components/Tabs.astro';
+import JobFunnel from '../components/JobFunnel.astro';
+import { jobSearch, reports } from '../data/jobSearch';
+import type { Entry } from '../lib/jobSearch';
+import { formatDate, monthDay } from '../lib/format';
+
+const { applications, inbound, interviews, offers } = jobSearch;
+const kpis = [
+  { value: applications.stages[0].count, label: 'applications sent' },
+  { value: inbound.stages[0].count, label: 'people reached out' },
+  { value: interviews, label: 'interviews' },
+  { value: offers, label: 'offers' },
+];
+const period = (e: Entry) => `${monthDay(e.from)} – ${monthDay(e.to)}`;
+const appCols = [
+  ['applied', 'Applied'], ['hrScreens', 'HR screens'], ['assessments', 'Assessments'], ['devInterviews', 'Dev interviews'],
+  ['ctoInterviews', 'CTO interviews'], ['offers', 'Offers'], ['rejections', 'Rejections'],
+] as const;
+const inCols = [['messages', 'Messages'], ['hrScreens', 'HR screens'], ['nextSteps', 'Next steps']] as const;
+const tables = (entries: Entry[]) => [
+  { title: 'Applications I sent', cols: appCols, rows: entries.filter((e) => e.channel === 'applications') },
+  { title: 'People who reached out', cols: inCols, rows: entries.filter((e) => e.channel === 'inbound') },
+].filter((t) => t.rows.length);
+const th = 'border-b border-line px-3 py-2 text-left font-semibold whitespace-nowrap';
+const td = 'border-b border-line px-3 py-2 whitespace-nowrap';
+---
+
+<Layout
+  title="My AI Engineer Job Search After a Microsoft Layoff: Applications and Replies | Canhua Li"
+  description="Every job application and reply since a Microsoft layoff, in dated weekly reports: applications sent, HR screens, interviews, offers and rejections."
+>
+  <Hud><Tabs current="jobs" /></Hud>
+
+  <div class="mt-7 flex flex-col gap-10">
+    <section>
+      <h1 class="m-0 mb-3 font-display text-[clamp(28px,5vw,40px)] leading-tight font-bold">My job search, in numbers</h1>
+      <p class="m-0 mb-6 max-w-[680px] text-[17px] text-body">
+        Every application I send and every reply I get, in dated weekly reports. Replies come two ways: from the applications I send, and from people who reach out after seeing this site or my LinkedIn posts. A report is never edited once it is out: a late reply counts in the week it arrives.
+      </p>
+      <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3 p-0">
+        {kpis.map((k) => (
+          <li class="rounded-card border border-line bg-surface p-4">
+            <span class="block font-display text-[40px] leading-none font-bold">{k.value}</span>
+            <span class="mt-1 block text-sm text-muted">{k.label}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="where">
+      <h2 id="where" class="m-0 mb-3 font-display text-2xl font-bold">Where each one got to</h2>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-4">
+        <JobFunnel
+          summary={applications}
+          footnote={`${applications.rejections} ended in a rejection email. ${applications.noRejection} never got one.`}
+        />
+        <JobFunnel summary={inbound} footnote="Since I launched this site and posted about it on LinkedIn." />
+      </div>
+    </section>
+
+    <section aria-labelledby="reports">
+      <h2 id="reports" class="m-0 mb-3 font-display text-2xl font-bold">Weekly reports</h2>
+      <ol class="m-0 flex list-none flex-col gap-4 p-0">
+        {[...reports].reverse().map((r) => (
+          <li class="rounded-card border border-line bg-surface p-5">
+            <h3 class="m-0 font-display text-lg font-bold"><time datetime={r.date}>{formatDate(r.date)}</time></h3>
+            {r.note && <p class="m-0 mt-1 max-w-[680px] text-body">{r.note}</p>}
+            {tables(r.entries).map((t) => (
+              <div class="mt-4 overflow-x-auto">
+                <table class="w-full border-collapse text-sm">
+                  <caption class="mb-1 text-left font-semibold">{t.title}</caption>
+                  <thead>
+                    <tr><th scope="col" class={th}>Period</th>{t.cols.map(([, label]) => <th scope="col" class={`${th} text-right`}>{label}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {t.rows.map((e) => (
+                      <tr>
+                        <th scope="row" class={`${td} text-left font-normal`}>{period(e)}</th>
+                        {t.cols.map(([key]) => <td class={`${td} text-right tabular-nums`}>{(e as unknown as Record<string, number>)[key]}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ))}
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</Layout>

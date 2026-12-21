@@ -1,0 +1,66 @@
+---
+// One channel of the job search as stage bars on a shared baseline, longest first.
+// Stages are ordinal, so the bars step through one blue ramp, dark to light (light to dark in dark mode).
+// Validated with the dataviz palette script (--ordinal) on the light and dark card surfaces.
+import type { ChannelSummary } from '../lib/jobSearch';
+import { monthDay } from '../lib/format';
+
+interface Props {
+  summary: ChannelSummary;
+  footnote?: string;
+}
+const { summary, footnote } = Astro.props;
+const top = summary.stages[0]?.count ?? 0;
+const max = Math.max(1, ...summary.stages.map((s) => s.count));
+const share = (n: number) => (top ? `${Math.round((n / top) * 100)}%` : '–');
+const id = `funnel-${summary.title.toLowerCase().replace(/\W+/g, '-')}`;
+---
+
+<section class="rounded-card border border-line bg-surface p-5" aria-labelledby={id}>
+  <h3 id={id} class="m-0 font-display text-lg font-bold">{summary.title}</h3>
+  <p class="m-0 mb-4 text-sm text-muted">{monthDay(summary.since)} – {monthDay(summary.until)}</p>
+  <ol class="m-0 flex list-none flex-col gap-2.5 p-0">
+    {
+      summary.stages.map((s, i) => (
+        <li class="stage" style={`--w: ${(s.count / max) * 100}%; --c: var(--step-${i})`}>
+          <span class="flex items-baseline justify-between gap-3 text-sm">
+            <span class="font-semibold text-ink">{s.label}</span>
+            <span class="whitespace-nowrap">
+              <span class="font-display text-base font-bold text-ink">{s.count}</span>
+              {i > 0 && <span class="text-muted"> · {share(s.count)} of {summary.shareOf}</span>}
+            </span>
+          </span>
+          <span class="track" aria-hidden="true">
+            <span class="bar" />
+          </span>
+          {s.note && <span class="block text-[13px] text-muted">{s.note}</span>}
+          <span class="tip" aria-hidden="true">
+            {s.label}: {s.count}
+            {i > 0 && ` (${share(s.count)} of ${top})`}
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+  {footnote && <p class="mt-4 mb-0 text-sm text-body">{footnote}</p>}
+</section>
+
+<style>
+  section {
+    --step-0: #0e3d7e; --step-1: #1757ac; --step-2: #257de0; --step-3: #519ced; --step-4: #84b9f3;
+  }
+  @media (prefers-color-scheme: dark) {
+    section { --step-0: #cce3fd; --step-1: #9dc8f7; --step-2: #6aabf1; --step-3: #338ced; --step-4: #1757ac; }
+  }
+  .stage { position: relative; }
+  .track { display: block; height: 12px; margin-top: 4px; border-radius: 4px; background: var(--color-track); }
+  /* A zero still shows a sliver, so the stage reads as 0, not as missing. */
+  .bar { display: block; height: 100%; width: max(var(--w), 2px); border-radius: 4px; background: var(--c); }
+  .tip {
+    position: absolute; left: 0; bottom: calc(100% + 4px); z-index: 1; display: none;
+    padding: 4px 8px; border-radius: 6px; background: var(--color-ink); color: var(--color-paper);
+    font-size: 13px; white-space: nowrap; pointer-events: none;
+  }
+  .stage:hover .tip { display: block; }
+  @media (forced-colors: active) { .bar { background: CanvasText; } }
+</style>
