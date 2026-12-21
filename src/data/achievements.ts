@@ -47,6 +47,13 @@ export const achievements: Achievement[] = [
     url: 'https://newjourney.mynewwish.com/workbench/',
   },
   {
+    mark: 'Note',
+    title: 'Cloud MCP server released',
+    note: 'wishbox-mcp: notes between AI sessions',
+    date: '2026-12-19',
+    url: 'https://github.com/MyNewWish/wishbox-mcp',
+  },
+  {
     mark: '1K',
     title: '1,000 subscribers',
     note: 'On one YouTube channel',
