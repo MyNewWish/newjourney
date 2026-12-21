@@ -622,7 +622,7 @@ describe.each(['production', 'ghpages'] as const)('profile and demos on %s', (ta
     expect(page).not.toContain('aria-label="Views"');
     const h2s = [...page.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map((m) => m[1]);
     expect(h2s).toEqual(['Level select', 'Impact at a glance', 'Selected work', 'Now: MyNewWish LLC', 'Experience', 'Skills', 'Contact']);
-    expect(page.match(/class="level w\d/g)).toHaveLength(13);
+    expect(page.match(/class="level w\d/g)).toHaveLength(14);
     expect(page).toContain('href="https://learn.microsoft.com/en-us/copilot/manage/workforce-insights-agent"');
     expect(page).toContain(`href="${prefix}/demos/"`);
   });
