@@ -1142,6 +1142,8 @@ It has already posted to real accounts on Facebook, LinkedIn and YouTube, includ
 
 Update, December 22 (Day 62): I finished end-to-end testing on Threads, TikTok, Bluesky and Instagram, so real posts now go out there too. And posts can now come from any MCP client, not only Claude.
 
+The same day, TikTok rejected my app's request to publish automatically. Until it's approved, posts through the API can only go out with "Only me" visibility. The reviewer's reason: a valid Terms of Service link must be clearly visible on the website's homepage, without signing in. I added a Terms of Service page to this site that day, linked from the footer of every page.
+
 ## How it was built
 
 I wrote no code and reviewed no pull requests. My part was 77 messages in total: setting up the repo, defining the specs, and answering questions while we tested and validated it. Everything else ran by itself.
@@ -1174,6 +1176,10 @@ Put your effort into the loop, not into reviewing what comes out. A clear spec, 
       {
         text: 'Before you run a heavy open-source tool, check whether a small one built for your exact need would be simpler. An agent can build it.',
         topic: 'ai-tools',
+      },
+      {
+        text: 'Before you ask TikTok for automated publishing, put a Terms of Service link on your homepage, visible without signing in. Until the app is approved, API posts can only be "Only me".',
+        topic: 'business',
       },
     ],
     seo: {

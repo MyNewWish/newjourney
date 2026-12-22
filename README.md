@@ -35,6 +35,7 @@ You don't have to choose between "find a job" and "build something". I did both,
 |---|---|---|
 | next | | 🎯 Publish Bear Bright on Google Play (waiting for a D-U-N-S number) |
 | next | | 🎯 1,000 subscribers on Kids' Bedtime Stories (568 now) |
+| 62 | Dec 22 | 🪤 **TikTok rejected Fanout's automated publishing.** The reviewer wanted a Terms of Service link visible on the homepage, without signing in. Until it's approved, posts can only be "Only me". I added [Terms of Service](https://newjourney.mynewwish.com/terms/) the same day. |
 | 62 | Dec 22 | ✅ **[Fanout](https://github.com/MyNewWish/fanout) passed end-to-end tests on Threads, TikTok, Bluesky and Instagram.** Posts can now come from any MCP client, not only Claude. |
 | 62 | Dec 22 | ✅ **Bought a Mac mini (24 GB) for iOS apps and games.** $1,314.26 at Best Buy, my first hardware purchase. Xcode runs only on a Mac. |
 | 59 | Dec 19 | 🪤 **Stopped the closed test for Bear Bright.** A free tester exchange showed 10 testers in its app; Google counted 4. Keeping strangers opted in for 14 days is hard, so I'm waiting for the D-U-N-S number instead. |
@@ -87,6 +88,7 @@ Things I already had before Day 0 and didn't count: an RTX 4080 GPU, two kids' Y
 
 ### Lessons, written down so you don't have to pay for them
 
+- 📜 **Put a Terms of Service link on your homepage before you ask TikTok for automated publishing.** Without approval, API posts can only be "Only me".
 - 🖥️ **Buy hardware only when the next thing you ship needs it.** iOS apps need Xcode, and Xcode runs only on a Mac.
 - 💵 **Log what you actually pay.** Claude Pro is $20 on the price list and $22.06 on my card.
 - 🏢 **In Washington, filing the LLC is only step one.** The Department of Revenue step is separate, and it costs another $82.37.
