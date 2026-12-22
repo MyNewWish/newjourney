@@ -100,7 +100,7 @@ describe('built site', () => {
     expect(home).toContain('Publish Bear Bright on Google Play');
     expect(home).toMatch(/In progress · Day \d+/);
     expect(home).toMatch(
-      /Waiting for a D-U-N-S number to publish <a href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.mynewwish\.bearbright"[^>]*>Bear Bright on Google Play<\/a>\. Trying Fanout/,
+      /Waiting for a D-U-N-S number to publish <a href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.mynewwish\.bearbright"[^>]*>Bear Bright on Google Play<\/a>\. Setting up a Mac mini/,
     );
     expect(home).toContain('Starting inventory');
   });

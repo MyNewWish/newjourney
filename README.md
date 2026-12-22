@@ -35,6 +35,7 @@ You don't have to choose between "find a job" and "build something". I did both,
 |---|---|---|
 | next | | 🎯 Publish Bear Bright on Google Play (waiting for a D-U-N-S number) |
 | next | | 🎯 1,000 subscribers on Kids' Bedtime Stories (568 now) |
+| 62 | Dec 22 | ✅ **[Fanout](https://github.com/MyNewWish/fanout) passed end-to-end tests on Threads, TikTok, Bluesky and Instagram.** Posts can now come from any MCP client, not only Claude. |
 | 62 | Dec 22 | ✅ **Bought a Mac mini (24 GB) for iOS apps and games.** $1,314.26 at Best Buy, my first hardware purchase. Xcode runs only on a Mac. |
 | 59 | Dec 19 | 🪤 **Stopped the closed test for Bear Bright.** A free tester exchange showed 10 testers in its app; Google counted 4. Keeping strangers opted in for 14 days is hard, so I'm waiting for the D-U-N-S number instead. |
 | 59 | Dec 19 | ✅ **Released [yt-mcp](https://github.com/MyNewWish/yt-mcp).** A free MCP server so Claude can upload to YouTube, in one 55 MB Docker container that keeps the Google logins inside. [Its demo video](https://www.youtube.com/watch?v=rVcf_DGHLw4) was uploaded through it. |

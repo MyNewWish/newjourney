@@ -1140,6 +1140,8 @@ Fanout is a lightweight alternative to Postiz and TryPost. There's no server, no
 
 It has already posted to real accounts on Facebook, LinkedIn and YouTube, including company pages. The other networks pass their automated tests but haven't posted for real yet.
 
+Update, December 22 (Day 62): I finished end-to-end testing on Threads, TikTok, Bluesky and Instagram, so real posts now go out there too. And posts can now come from any MCP client, not only Claude.
+
 ## How it was built
 
 I wrote no code and reviewed no pull requests. My part was 77 messages in total: setting up the repo, defining the specs, and answering questions while we tested and validated it. Everything else ran by itself.
