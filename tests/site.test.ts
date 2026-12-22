@@ -227,6 +227,15 @@ describe('built site', () => {
     expect(home).toMatch(/<footer[\s\S]*href="\/privacy\/"[^>]*>Privacy<\/a>/);
   });
 
+  it('has a terms of service page, linked from the footer of every page', () => {
+    const page = readBuiltHtml('terms/');
+    expect(page).toContain('<h1 class="m-0 font-display text-[34px] font-bold">Terms of Service</h1>');
+    expect(page).toContain('State of Washington');
+    expect(page).toContain('href="/privacy/"');
+    expect(page).toContain('href="mailto:social@mynewwish.com"');
+    expect(home).toMatch(/<footer[\s\S]*href="\/terms\/"[^>]*>Terms<\/a>/);
+  });
+
   it('has a Workbench page with the map linked to the repos, the tasks and the limits', () => {
     const page = readBuiltHtml('workbench/');
     const map = page.slice(page.indexOf('id="workbench-map"'), page.indexOf('>How each task gets done<'));
