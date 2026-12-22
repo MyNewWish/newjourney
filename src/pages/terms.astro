@@ -1,0 +1,113 @@
+---
+// The terms of service: the rules for using this static site. Keep it true to the site: read-only pages, no accounts,
+// no purchases, no license file in the repo (so all rights reserved), real costs shared as a personal record, not advice.
+import Layout from '../layouts/Layout.astro';
+import { COMPANY_EMAIL, REPO } from '../lib/links';
+import { withBase } from '../lib/seo';
+
+const UPDATED = 'December 22, 2026';
+const base = import.meta.env.BASE_URL;
+const h2 = 'mt-8 mb-2 font-display text-[22px] font-bold';
+const p = 'm-0 mt-2';
+const a = 'inline-flex min-h-11 items-center font-semibold text-accent no-underline hover:underline';
+---
+
+<Layout
+  title="Terms of Service | New Journey · Canhua Li"
+  description="The terms for using newjourney.mynewwish.com: free to read and share, shared as a personal record and not as advice, provided as is."
+  ideas={false}
+>
+  <article class="mx-auto mt-8 max-w-[680px] leading-relaxed">
+    <h1 class="m-0 font-display text-[34px] font-bold">Terms of Service</h1>
+    <p class="m-0 mt-1 text-muted">Last updated {UPDATED}</p>
+
+    <p class="mt-4 mb-0">
+      This site, newjourney.mynewwish.com, is the public journal of Canhua Li and MyNewWish LLC ("we", "us"). By using it, you agree to these terms. If you don't
+      agree, please don't use the site.
+    </p>
+
+    <h2 class={h2}>The short version</h2>
+    <ul class="m-0 mt-2 list-disc pl-5">
+      <li>The site is free to read. There are no accounts and nothing to buy here.</li>
+      <li>Share links to it freely. Ask before you copy large parts of it.</li>
+      <li>It's one person's record, not legal, financial, tax or career advice.</li>
+      <li>It's provided as is, and it may change or go away.</li>
+    </ul>
+
+    <h2 class={h2}>Using the site</h2>
+    <p class={p}>
+      You may read the site for your own personal or professional use. Please don't use it in a way that breaks the law, harms the site or its host, or gets in other
+      people's way, for example by trying to break in, overloading it with automated requests, or passing off its content as your own.
+    </p>
+
+    <h2 class={h2}>Content and ownership</h2>
+    <p class={p}>
+      The writing, pictures, videos, logos and design on this site belong to Canhua Li and MyNewWish LLC, unless a page says otherwise. You're welcome to link to any
+      page, share it, and quote short parts with a link back. For anything more, such as republishing a whole level, email us first.
+    </p>
+    <p class={p}>
+      The site's source code is public on GitHub so anyone can see how it's built. Seeing it there doesn't grant a license to reuse it. Our open-source projects,
+      such as Fanout and yt-mcp, come with their own licenses in their own repos, and those licenses apply to them.
+    </p>
+    <p class={p}>
+      Names and logos of other companies and products, such as Claude, Google, YouTube and Cloudflare, belong to their owners. Mentioning them doesn't mean they
+      endorse this site.
+    </p>
+
+    <h2 class={h2}>Not advice</h2>
+    <p class={p}>
+      The site shares what was done, what it cost and what was learned: the LLC filing, licenses, prices, tools and job search. It's a personal record from Washington
+      state in 2026, not professional advice. Rules, prices and products change, and your situation is different. Check the official sources, and talk to a lawyer,
+      accountant or other professional before you make decisions that matter.
+    </p>
+    <p class={p}>
+      Numbers such as costs, subscribers and views are typed in by hand with an "as of" date. We try to keep them right, but they can be out of date or wrong.
+    </p>
+
+    <h2 class={h2}>Ideas you share</h2>
+    <p class={p}>
+      The "share your idea" link takes you to GitHub, where GitHub's terms apply. If you send us an idea or feedback there or by email, you agree that we may use it
+      without owing you anything. Please don't send anything confidential.
+    </p>
+
+    <h2 class={h2}>Other sites and games</h2>
+    <p class={p}>
+      The site links to other sites, including YouTube, GitHub, social networks and our own games, such as Bear Bright, Billionaire Race and Sleigh Drop. Those
+      sites have their own terms, and we aren't responsible for sites we don't run. These terms cover newjourney.mynewwish.com only.
+    </p>
+
+    <h2 class={h2}>No warranty</h2>
+    <p class={p}>
+      The site is provided "as is" and "as available", without warranties of any kind, express or implied, including that it's accurate, complete or always online.
+      We may change, pause or remove any part of it at any time.
+    </p>
+
+    <h2 class={h2}>Limit of liability</h2>
+    <p class={p}>
+      To the extent the law allows, Canhua Li and MyNewWish LLC aren't liable for any indirect, incidental or consequential loss, or for any loss that comes from
+      relying on the site's content. The site is free, so our total liability for anything related to it is limited to $0, or the lowest amount the law allows.
+    </p>
+
+    <h2 class={h2}>Governing law</h2>
+    <p class={p}>
+      These terms are governed by the laws of the State of Washington, USA, without regard to its conflict-of-law rules. Any dispute goes to the state or federal
+      courts in Washington.
+    </p>
+
+    <h2 class={h2}>Privacy</h2>
+    <p class={p}>The site collects no personal data of its own. The privacy page has the details.</p>
+    <a class={a} href={withBase('/privacy/', base)}>Privacy</a>
+
+    <h2 class={h2}>Changes</h2>
+    <p class={p}>
+      We may update these terms. The date at the top changes when we do, and the site is open source, so every change is public in its GitHub repo. Using the site after a change means you accept the new terms.
+    </p>
+    <a class={a} href={REPO}>The site's source on GitHub</a>
+
+    <h2 class={h2}>Contact</h2>
+    <p class={p}>Questions? Email us. MyNewWish LLC, Washington, USA.</p>
+    <a class={a} href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a>
+
+    <p class="mt-8 mb-0"><a class={a} href={withBase('/', base)}>Back to the timeline</a></p>
+  </article>
+</Layout>
