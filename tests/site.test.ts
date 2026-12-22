@@ -100,7 +100,7 @@ describe('built site', () => {
     expect(home).toContain('Publish Bear Bright on Google Play');
     expect(home).toMatch(/In progress · Day \d+/);
     expect(home).toMatch(
-      /Waiting for a D-U-N-S number to publish <a href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.mynewwish\.bearbright"[^>]*>Bear Bright on Google Play<\/a>\. Trying Fanout/,
+      /Waiting for a D-U-N-S number to publish <a href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.mynewwish\.bearbright"[^>]*>Bear Bright on Google Play<\/a>\. Setting up a Mac mini/,
     );
     expect(home).toContain('Starting inventory');
   });
@@ -165,7 +165,7 @@ describe('built site', () => {
   it('has the compact bar with HUD numbers and Share level on a level page, sharing its production URL', () => {
     const page = readBuiltHtml('levels/enrolled-in-claude-pro/');
     expect(page).toMatch(/Day \d+/);
-    expect(page).toContain('$505.87');
+    expect(page).toContain('$1,820.13');
     expect(page).toContain(IDEAS);
     expect(page).toContain(REPO);
     expect(page).toContain('Share level');
@@ -186,7 +186,7 @@ describe('built site', () => {
 
   it('shows the HUD tiles from the ledger, with Day N and the build date', () => {
     const hud = home.slice(home.indexOf('id="hud"'));
-    expect(hud).toContain('$505.87');
+    expect(hud).toContain('$1,820.13');
     expect(hud).not.toMatch(/incl\. \$[\d.,]+ disputed/);
     expect(hud).toMatch(/<span[^>]*data-day-n[^>]*>\d+<\/span>/);
     expect(text(hud)).toContain('Earned $0 — so far');
@@ -298,7 +298,7 @@ describe('built site', () => {
         'Starting a business · 11 lessons',
         'Content creation · 2 lessons',
         'Job search · 3 lessons',
-        'Money · 3 lessons',
+        'Money · 4 lessons',
       ]);
     });
 
@@ -382,8 +382,8 @@ describe('level card and level page', () => {
     expect(first).not.toContain('← Level');
     expect(first).toContain('Level 2 →');
     const last = readBuiltHtml(`levels/${numbered.at(-1)!.slug}/`);
-    expect(last).not.toContain('Level 29 →');
-    expect(last).toContain('← Level 28');
+    expect(last).not.toContain('Level 30 →');
+    expect(last).toContain('← Level 29');
   });
 
   it('loads nothing from YouTube until play is pressed, and starts the boss video at 0:41', () => {

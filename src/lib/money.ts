@@ -20,6 +20,7 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   'company-legal': 'Company & legal',
   'domain-web': 'Domain & web',
   publishing: 'Publishing & stores',
+  hardware: 'Hardware',
   traps: 'Traps',
 };
 

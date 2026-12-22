@@ -30,7 +30,7 @@ export interface SiteSettings {
   startingInventory: { name: string; note: string }[]; // owned before Day 0, $0 counted
 }
 
-export type Category = 'ai-tools' | 'company-legal' | 'domain-web' | 'publishing' | 'traps';
+export type Category = 'ai-tools' | 'company-legal' | 'domain-web' | 'publishing' | 'hardware' | 'traps';
 
 // Income uses the same shape as a charge, without a category.
 export interface Income {
