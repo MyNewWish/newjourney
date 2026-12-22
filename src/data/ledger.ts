@@ -24,5 +24,5 @@ export const ledger: Charge[] = [
     level: 'gemini-sent-me-to-the-wrong-google-console',
     status: 'refunded', // Google refunded it on 2026-12-17
   },
-  { date: '2026-12-22', item: 'Mac mini, 24 GB (Best Buy)', amount: 1314.26, category: 'hardware' },
+  { date: '2026-12-22', item: 'Mac mini, 24 GB (Best Buy)', amount: 1314.26, category: 'hardware', level: 'bought-a-mac-mini' },
 ];

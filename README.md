@@ -35,6 +35,7 @@ You don't have to choose between "find a job" and "build something". I did both,
 |---|---|---|
 | next | | 🎯 Publish Bear Bright on Google Play (waiting for a D-U-N-S number) |
 | next | | 🎯 1,000 subscribers on Kids' Bedtime Stories (568 now) |
+| 62 | Dec 22 | ✅ **Bought a Mac mini (24 GB) for iOS apps and games.** $1,314.26 at Best Buy, my first hardware purchase. Xcode runs only on a Mac. |
 | 59 | Dec 19 | 🪤 **Stopped the closed test for Bear Bright.** A free tester exchange showed 10 testers in its app; Google counted 4. Keeping strangers opted in for 14 days is hard, so I'm waiting for the D-U-N-S number instead. |
 | 59 | Dec 19 | ✅ **Released [yt-mcp](https://github.com/MyNewWish/yt-mcp).** A free MCP server so Claude can upload to YouTube, in one 55 MB Docker container that keeps the Google logins inside. [Its demo video](https://www.youtube.com/watch?v=rVcf_DGHLw4) was uploaded through it. |
 | 57 | Dec 17 | ✅ **Built [Fanout](https://github.com/MyNewWish/fanout) without writing code.** A lightweight Postiz: one post to 10 social networks, from desktop, phone or MCP. Claude ran about 9.5 hours ($128 of usage, covered by my subscription); I sent 77 messages. |
@@ -85,6 +86,7 @@ Things I already had before Day 0 and didn't count: an RTX 4080 GPU, two kids' Y
 
 ### Lessons, written down so you don't have to pay for them
 
+- 🖥️ **Buy hardware only when the next thing you ship needs it.** iOS apps need Xcode, and Xcode runs only on a Mac.
 - 💵 **Log what you actually pay.** Claude Pro is $20 on the price list and $22.06 on my card.
 - 🏢 **In Washington, filing the LLC is only step one.** The Department of Revenue step is separate, and it costs another $82.37.
 - 🌐 **Buy one domain, then give each project a subdomain.** A new project then costs a DNS record, not another purchase.

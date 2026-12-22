@@ -298,7 +298,7 @@ describe('built site', () => {
         'Starting a business · 11 lessons',
         'Content creation · 2 lessons',
         'Job search · 3 lessons',
-        'Money · 3 lessons',
+        'Money · 4 lessons',
       ]);
     });
 
@@ -382,8 +382,8 @@ describe('level card and level page', () => {
     expect(first).not.toContain('← Level');
     expect(first).toContain('Level 2 →');
     const last = readBuiltHtml(`levels/${numbered.at(-1)!.slug}/`);
-    expect(last).not.toContain('Level 29 →');
-    expect(last).toContain('← Level 28');
+    expect(last).not.toContain('Level 30 →');
+    expect(last).toContain('← Level 29');
   });
 
   it('loads nothing from YouTube until play is pressed, and starts the boss video at 0:41', () => {

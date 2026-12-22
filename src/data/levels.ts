@@ -1396,6 +1396,47 @@ Write the design down first, then play the game as soon as it runs and ask for c
     },
   },
 
+  {
+    slug: 'bought-a-mac-mini',
+    date: '2026-12-22',
+    title: 'Bought a Mac mini for iOS apps and games',
+    type: 'cleared',
+    opens: 'card',
+    summary: 'My first hardware purchase: a 24 GB Mac mini, $1,314.26 at Best Buy, so I can build iOS apps and games.',
+    body: `On Day 62 I bought a Mac mini with 24 GB of memory at Best Buy. The charge was $1,314.26. It is the biggest single cost on this site so far, and the first one in a new Hardware category.
+
+## Why a Mac
+
+I plan to use it for iOS app and game development. Building and shipping an app for iPhone and iPad needs Xcode, and Xcode runs only on macOS. My dev machine runs Windows with an RTX 4080, which is great for the video and AI work but cannot build an iOS app.
+
+So far every game I have shipped runs in a browser or on Android: games.mynewwish.com, Bear Bright, Billionaire Race and Sleigh Drop. iPhone and iPad are the part of the audience I could not reach. A Mac is the entry ticket.
+
+## Why a Mac mini
+
+It is the least expensive way into a Mac that can run Xcode and the iOS simulator well. I went with 24 GB of memory because Xcode, a simulator or two, a browser and Claude Code all run at the same time while I build, and memory is the one thing on a Mac mini you cannot add later.
+
+## What it cost
+
+$1,314.26, to the cent, in the ledger under Hardware. That brings Spent to $1,820.13. The Earned number at the top of this site still says $0, and I am writing this down as plainly as everything else.
+
+It is not the last cost on this road. Publishing on the App Store needs a membership in the Apple Developer Program, which is a yearly fee. I have not paid it yet. When I do, it goes in the ledger on the day it is charged, like everything else.
+
+## How I think about it
+
+Before this, I used what I already owned. I bought the Mac only when the next thing I want to ship needs one. Now it has to earn its place: the record will show what gets built on it.`,
+    lessons: [
+      {
+        text: 'Buy hardware only when the next thing you ship needs it. iOS apps need Xcode, and Xcode runs only on a Mac.',
+        topic: 'money',
+      },
+    ],
+    seo: {
+      title: 'Bought a Mac mini for iOS App and Game Development',
+      description: 'Why I spent $1,314.26 on a 24 GB Mac mini while building a one-person company after a layoff: Xcode runs only on macOS.',
+      keyphrase: 'Mac mini for iOS development',
+    },
+  },
+
   // Goals: not numbered, shown at the top of the timeline.
   {
     slug: 'publish-bear-bright-on-google-play',
