@@ -78,7 +78,7 @@ export const tiers: { label: string; zones: WorkbenchZone[] }[] = [
         access: 'Cloud MCP: any session can call it',
         column: 1,
         nodes: [
-          { id: 'fanout', name: 'Fanout', note: 'Posts to social networks', repo: `${ORG}/fanout`, mine: true },
+          { id: 'fanout', name: 'Fanout', note: 'Posts to social networks, from any MCP client', repo: `${ORG}/fanout`, mine: true },
           { id: 'wishbox', name: 'wishbox-mcp', note: 'Carries notes between sessions', repo: `${ORG}/wishbox-mcp`, mine: true },
         ],
       },
@@ -107,7 +107,7 @@ export const tiers: { label: string; zones: WorkbenchZone[] }[] = [
   {
     label: 'Where it ends up',
     zones: [
-      { id: 'social', name: 'Social networks', access: 'Through Fanout', column: 1, nodes: [{ id: 'social-posts', name: 'LinkedIn and Facebook', note: 'Posts' }] },
+      { id: 'social', name: 'Social networks', access: 'Through Fanout', column: 1, nodes: [{ id: 'social-posts', name: 'LinkedIn, Facebook, Instagram, Threads, TikTok and Bluesky', note: 'Posts' }] },
       { id: 'youtube', name: 'YouTube', access: 'Through yt-mcp', column: 2, nodes: [{ id: 'channels', name: 'My channels', note: 'Videos' }] },
     ],
   },
@@ -177,7 +177,7 @@ export const tasks: WorkbenchTask[] = [
     name: 'Announce it',
     steps: [
       { text: 'I ask any session, in the cloud or on my machine, to write the post.', nodes: ['phone', 'terminal'] },
-      { text: 'Fanout sends it to LinkedIn and Facebook. The social logins never leave Fanout.', nodes: ['fanout', 'social-posts'] },
+      { text: 'Fanout sends it to LinkedIn, Facebook, Instagram, Threads, TikTok and Bluesky. The social logins never leave Fanout.', nodes: ['fanout', 'social-posts'] },
     ],
     edges: [
       'anywhere--claude-cloud', 'desk--local', 'desk--devcontainers',
