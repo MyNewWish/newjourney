@@ -78,7 +78,8 @@ Actual charges, to the cent, not list prices (Washington state, fall 2026):
 | Claude Max upgrade | $94.82 |
 | Google Play Console account | $25.00 |
 | Wrong Google developer account (a trap) | ~~$25.00~~ refunded |
-| **Total in the first 57 days** | **$505.87** |
+| Mac mini, 24 GB (Best Buy) | $1,314.26 |
+| **Total in the first 62 days** | **$1,820.13** |
 
 Things I already had before Day 0 and didn't count: an RTX 4080 GPU, two kids' YouTube channels, and a video pipeline. Use what you already own before you buy anything.
 

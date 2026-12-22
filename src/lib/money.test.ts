@@ -70,12 +70,13 @@ describe('seed ledger regression', () => {
   const journey = buildJourney({ site, levels }, new Date('2026-12-13T12:00:00Z'));
   const money = buildMoney({ startDate: site.startDate, ledger, income: [] }, journey);
 
-  it('spends $505.87, leaving out the refunded $25 trap', () => {
-    expect(money.spent).toEqual({ amount: 505.87, disputed: 0 });
+  it('spends $1,820.13, leaving out the refunded $25 trap', () => {
+    expect(money.spent).toEqual({ amount: 1820.13, disputed: 0 });
   });
 
   it('has the category totals', () => {
     expect(money.categories.map((c) => [c.label, c.amount])).toEqual([
+      ['Hardware', 1314.26],
       ['Company & legal', 282.37],
       ['AI tools', 138.94],
       ['Domain & web', 59.56],

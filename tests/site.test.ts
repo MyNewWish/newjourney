@@ -165,7 +165,7 @@ describe('built site', () => {
   it('has the compact bar with HUD numbers and Share level on a level page, sharing its production URL', () => {
     const page = readBuiltHtml('levels/enrolled-in-claude-pro/');
     expect(page).toMatch(/Day \d+/);
-    expect(page).toContain('$505.87');
+    expect(page).toContain('$1,820.13');
     expect(page).toContain(IDEAS);
     expect(page).toContain(REPO);
     expect(page).toContain('Share level');
@@ -186,7 +186,7 @@ describe('built site', () => {
 
   it('shows the HUD tiles from the ledger, with Day N and the build date', () => {
     const hud = home.slice(home.indexOf('id="hud"'));
-    expect(hud).toContain('$505.87');
+    expect(hud).toContain('$1,820.13');
     expect(hud).not.toMatch(/incl\. \$[\d.,]+ disputed/);
     expect(hud).toMatch(/<span[^>]*data-day-n[^>]*>\d+<\/span>/);
     expect(text(hud)).toContain('Earned $0 — so far');

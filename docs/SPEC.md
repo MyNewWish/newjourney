@@ -148,7 +148,7 @@ interface Level {
   seo: { title: string; description: string; keyphrase: string };
 }
 
-type Category = 'ai-tools' | 'company-legal' | 'domain-web' | 'publishing' | 'traps';
+type Category = 'ai-tools' | 'company-legal' | 'domain-web' | 'publishing' | 'hardware' | 'traps';
 interface Charge {
   date: string; item: string; amount: number; category: Category;
   level?: string;            // slug
@@ -172,6 +172,8 @@ interface Charge {
 | | | **Total** | **530.87** | | incl. $25 pending |
 
 Update 2026-12-17 (Day 57): Google refunded the $25 Traps charge. The ledger marks it `refunded`, so Spent is now $505.87 with nothing disputed.
+
+Update 2026-12-22 (Day 62): bought a Mac mini (24 GB) at Best Buy for $1,314.26, in a new Hardware category. Spent is now $1,820.13.
 
 Starting inventory ($0, owned before Day 0): RTX 4080 GPU (powers video creation and the YouTube channels), the Doodle Family Sing-Along and Kids' Bedtime Picture Book Stories channels, and the OpenMontage pipeline.
 
