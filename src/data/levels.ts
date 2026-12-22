@@ -929,6 +929,12 @@ The X and LinkedIn icons sit in the top bar of every page on this site, next to 
 
 Nothing. Both accounts are free. They use the MyNewWish logo that went up on this site the day before.
 
+## The logo is code
+
+When I asked Claude to add a brand logo to this site, it didn't draw a picture. It wrote a small script that builds every logo file from one shape: the icon, the share cards, and the 300×300 picture LinkedIn asked for. I didn't know a logo could be made that way.
+
+Update, December 22 (Day 62): TikTok's app request wanted a 1024×1024 logo, and other stores ask for 512×512. I expected Claude to stretch an image with an AI tool. Instead it added one line to the same script and gave me a sharp 1024×1024 file in seconds.
+
 ## If you are starting a company
 
 Claim the company's name on the social sites early, even before you have much to post. A handle is free today, and it may not be free later. Keep your personal account for your career, and give the company its own place to talk about what it makes.`,
@@ -940,6 +946,10 @@ Claim the company's name on the social sites early, even before you have much to
       {
         text: 'Give the company its own X and LinkedIn accounts early. A handle is free, and it keeps product news off your personal job-search feed.',
         topic: 'business',
+      },
+      {
+        text: 'Build your logo with code. App stores and APIs ask for 1024×1024, 512×512 and other sizes, and a brand script makes each one sharp in seconds instead of stretching an image.',
+        topic: 'ai-tools',
       },
     ],
     seo: {

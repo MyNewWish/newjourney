@@ -89,6 +89,7 @@ Things I already had before Day 0 and didn't count: an RTX 4080 GPU, two kids' Y
 ### Lessons, written down so you don't have to pay for them
 
 - 📜 **Put a Terms of Service link on your homepage before you ask TikTok for automated publishing.** Without approval, API posts can only be "Only me".
+- 🎨 **Build your logo with code.** TikTok wanted 1024×1024, other stores 512×512. A brand script makes each size sharp in seconds, so you never stretch an image.
 - 🖥️ **Buy hardware only when the next thing you ship needs it.** iOS apps need Xcode, and Xcode runs only on a Mac.
 - 💵 **Log what you actually pay.** Claude Pro is $20 on the price list and $22.06 on my card.
 - 🏢 **In Washington, filing the LLC is only step one.** The Department of Revenue step is separate, and it costs another $82.37.
