@@ -1154,6 +1154,8 @@ Update, December 22 (Day 62): I finished end-to-end testing on Threads, TikTok, 
 
 The same day, TikTok rejected my app's request to publish automatically. Until it's approved, posts through the API can only go out with "Only me" visibility. The reviewer's reason: a valid Terms of Service link must be clearly visible on the website's homepage, without signing in. I added a Terms of Service page to this site that day, linked from the footer of every page.
 
+Update, December 23 (Day 63): TikTok rejected the request again. This time the reviewer asked for the app's name in both the title and the body of the Terms of Service and the Privacy Policy. I'm not fixing it yet. TikTok's guidelines also say apps for private or personal use, and apps still in development or testing, won't be approved. I only wanted to test Fanout's TikTok connection, so it would be rejected anyway. I'll submit again when there's a real product to launch.
+
 ## How it was built
 
 I wrote no code and reviewed no pull requests. My part was 77 messages in total: setting up the repo, defining the specs, and answering questions while we tested and validated it. Everything else ran by itself.
@@ -1189,6 +1191,10 @@ Put your effort into the loop, not into reviewing what comes out. A clear spec, 
       },
       {
         text: 'Before you ask TikTok for automated publishing, put a Terms of Service link on your homepage, visible without signing in. Until the app is approved, API posts can only be "Only me".',
+        topic: 'business',
+      },
+      {
+        text: 'Don\'t ask TikTok to review an app you only use to test. Apps for personal use or still in testing won\'t be approved. When you do submit, name the app in the title and body of its Terms of Service and Privacy Policy.',
         topic: 'business',
       },
     ],

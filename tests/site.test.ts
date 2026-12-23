@@ -304,7 +304,7 @@ describe('built site', () => {
       const headings = [...page.slice(0, page.indexOf('YOUR IDEAS')).matchAll(/<h2[^>]*>(.*?)<\/h2>/gs)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
       expect(headings).toEqual([
         'AI tools · 14 lessons',
-        'Starting a business · 12 lessons',
+        'Starting a business · 13 lessons',
         'Content creation · 2 lessons',
         'Job search · 3 lessons',
         'Money · 4 lessons',
