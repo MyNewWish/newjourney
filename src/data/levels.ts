@@ -1154,6 +1154,10 @@ Update, December 22 (Day 62): I finished end-to-end testing on Threads, TikTok, 
 
 The same day, TikTok rejected my app's request to publish automatically. Until it's approved, posts through the API can only go out with "Only me" visibility. The reviewer's reason: a valid Terms of Service link must be clearly visible on the website's homepage, without signing in. I added a Terms of Service page to this site that day, linked from the footer of every page.
 
+Also on December 22, a security review of Fanout found some smaller gaps, and Claude closed them the same day. A sign-in in progress now stays in an encrypted browser cookie instead of the database. Only the person who started connecting an account can finish it. An AI client's approval page asks you to sign in first. And each day only a limited number of new AI clients can register, so strangers can't use up the free plan's storage.
+
+Update, December 23 (Day 63): TikTok rejected the request again. This time the reviewer asked for the app's name in both the title and the body of the Terms of Service and the Privacy Policy. I'm not fixing it yet. TikTok's guidelines also say apps for private or personal use, and apps still in development or testing, won't be approved. I only wanted to test Fanout's TikTok connection, so it would be rejected anyway. I'll submit again when there's a real product to launch.
+
 ## How it was built
 
 I wrote no code and reviewed no pull requests. My part was 77 messages in total: setting up the repo, defining the specs, and answering questions while we tested and validated it. Everything else ran by itself.
@@ -1189,6 +1193,10 @@ Put your effort into the loop, not into reviewing what comes out. A clear spec, 
       },
       {
         text: 'Before you ask TikTok for automated publishing, put a Terms of Service link on your homepage, visible without signing in. Until the app is approved, API posts can only be "Only me".',
+        topic: 'business',
+      },
+      {
+        text: 'Don\'t ask TikTok to review an app you only use to test. Apps for personal use or still in testing won\'t be approved. When you do submit, name the app in the title and body of its Terms of Service and Privacy Policy.',
         topic: 'business',
       },
     ],
@@ -1239,7 +1247,9 @@ Nothing new. Claude Code ran on the subscription I already pay for, and yt-mcp r
 
 ## If you want to automate your own channel
 
-Keep the keys in a box the AI can't open. Give the AI a narrow tool that can do the one job, posting a video, and keep the Google logins where only that tool can reach them.`,
+Keep the keys in a box the AI can't open. Give the AI a narrow tool that can do the one job, posting a video, and keep the Google logins where only that tool can reach them.
+
+Update, December 21 (Day 61): version 2.2.0 tells YouTube on every upload that the video has altered or synthetic (AI-made) content. It's on by default.`,
     video: { id: 'rVcf_DGHLw4' },
     links: [
       { label: 'yt-mcp on GitHub', href: 'https://github.com/MyNewWish/yt-mcp' },
@@ -1510,12 +1520,12 @@ Three out of four steps: web, itch.io and the Android build. One to go.`,
     type: 'goal',
     opens: 'link',
     url: 'https://www.youtube.com/@KidsBedtimePictureBookStories',
-    summary: '576 / 1,000 as of Dec 21 · unlocks YouTube monetization',
-    body: `Kids' Bedtime Picture Book Stories needs 1,000 subscribers for YouTube monetization. As of December 21 it has 576.
+    summary: '580 / 1,000 as of Dec 24 · unlocks YouTube monetization',
+    body: `Kids' Bedtime Picture Book Stories needs 1,000 subscribers for YouTube monetization. As of December 24 it has 580.
 
 ## The goal
 
-YouTube monetization needs 1,000 subscribers. Kids' Bedtime Picture Book Stories, my crayon-style channel of bedtime picture-book stories for young kids, is at 576 as of December 21. That is a little over halfway.
+YouTube monetization needs 1,000 subscribers. Kids' Bedtime Picture Book Stories, my crayon-style channel of bedtime picture-book stories for young kids, is at 580 as of December 24. That is a little over halfway.
 
 ## Why this channel
 
@@ -1535,8 +1545,8 @@ The subscriber number is typed in by hand with an "as of" date, because the publ
 
 ## Progress
 
-576 out of 1,000, as of December 21.`,
-    goal: { progress: 576, target: 1000, unit: 'subscribers' },
+580 out of 1,000, as of December 24.`,
+    goal: { progress: 580, target: 1000, unit: 'subscribers' },
     lessons: [
       {
         text: 'Pick the channel the data favors, then give it a clear number to aim for.',

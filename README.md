@@ -34,7 +34,8 @@ You don't have to choose between "find a job" and "build something". I did both,
 | Day | Date | Level |
 |---|---|---|
 | next | | 🎯 Publish Bear Bright on Google Play (waiting for a D-U-N-S number) |
-| next | | 🎯 1,000 subscribers on Kids' Bedtime Stories (568 now) |
+| next | | 🎯 1,000 subscribers on Kids' Bedtime Stories (580 now) |
+| 63 | Dec 23 | 🪤 **TikTok rejected Fanout again.** The reviewer wanted the app's name in the title and body of the Terms of Service and Privacy Policy. I won't resubmit yet: TikTok doesn't approve apps for personal use or still in testing, and I was only testing. |
 | 62 | Dec 22 | 🪤 **TikTok rejected Fanout's automated publishing.** The reviewer wanted a Terms of Service link visible on the homepage, without signing in. Until it's approved, posts can only be "Only me". I added [Terms of Service](https://newjourney.mynewwish.com/terms/) the same day. |
 | 62 | Dec 22 | ✅ **[Fanout](https://github.com/MyNewWish/fanout) passed end-to-end tests on Threads, TikTok, Bluesky and Instagram.** Posts can now come from any MCP client, not only Claude. |
 | 62 | Dec 22 | ✅ **Bought a Mac mini (24 GB) for iOS apps and games.** $1,314.26 at Best Buy, my first hardware purchase. Xcode runs only on a Mac. |
@@ -88,6 +89,7 @@ Things I already had before Day 0 and didn't count: an RTX 4080 GPU, two kids' Y
 
 ### Lessons, written down so you don't have to pay for them
 
+- 🧪 **Don't ask TikTok to review an app you only test with.** Apps for personal use or still in testing won't be approved. When you do submit, name the app in the title and body of its Terms of Service and Privacy Policy.
 - 📜 **Put a Terms of Service link on your homepage before you ask TikTok for automated publishing.** Without approval, API posts can only be "Only me".
 - 🎨 **Build your logo with code.** TikTok wanted 1024×1024, other stores 512×512. A brand script makes each size sharp in seconds, so you never stretch an image.
 - 🖥️ **Buy hardware only when the next thing you ship needs it.** iOS apps need Xcode, and Xcode runs only on a Mac.

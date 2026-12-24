@@ -266,7 +266,7 @@ describe('built site', () => {
     const [, earned] = page.match(/(\d+) earned · \d+ still locked/) ?? [];
     expect(Number(earned)).toBeGreaterThan(0);
     expect(page).toContain('Company founded');
-    expect(page).toContain('576 / 1,000');
+    expect(page).toContain('580 / 1,000');
     expect(page).toContain('Picked up automatically');
     expect(page).toContain('href="https://github.com/MyNewWish/hackerrank"');
     expect(page).not.toContain('iv-studio'); // a fork
@@ -304,7 +304,7 @@ describe('built site', () => {
       const headings = [...page.slice(0, page.indexOf('YOUR IDEAS')).matchAll(/<h2[^>]*>(.*?)<\/h2>/gs)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
       expect(headings).toEqual([
         'AI tools · 14 lessons',
-        'Starting a business · 12 lessons',
+        'Starting a business · 13 lessons',
         'Content creation · 2 lessons',
         'Job search · 3 lessons',
         'Money · 4 lessons',
