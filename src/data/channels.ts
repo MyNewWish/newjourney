@@ -6,8 +6,8 @@ export const channels: Channel[] = [
     name: 'Kids’ Bedtime Picture Book Stories',
     url: 'https://www.youtube.com/@KidsBedtimePictureBookStories',
     started: '2025-02-23',
-    subscribers: 576,
-    asOf: '2026-12-21',
+    subscribers: 580,
+    asOf: '2026-12-24',
   },
   {
     id: 'UC4Qgws6QnEx38m4jKxpWQBg',

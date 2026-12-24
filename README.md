@@ -34,7 +34,7 @@ You don't have to choose between "find a job" and "build something". I did both,
 | Day | Date | Level |
 |---|---|---|
 | next | | 🎯 Publish Bear Bright on Google Play (waiting for a D-U-N-S number) |
-| next | | 🎯 1,000 subscribers on Kids' Bedtime Stories (568 now) |
+| next | | 🎯 1,000 subscribers on Kids' Bedtime Stories (580 now) |
 | 63 | Dec 23 | 🪤 **TikTok rejected Fanout again.** The reviewer wanted the app's name in the title and body of the Terms of Service and Privacy Policy. I won't resubmit yet: TikTok doesn't approve apps for personal use or still in testing, and I was only testing. |
 | 62 | Dec 22 | 🪤 **TikTok rejected Fanout's automated publishing.** The reviewer wanted a Terms of Service link visible on the homepage, without signing in. Until it's approved, posts can only be "Only me". I added [Terms of Service](https://newjourney.mynewwish.com/terms/) the same day. |
 | 62 | Dec 22 | ✅ **[Fanout](https://github.com/MyNewWish/fanout) passed end-to-end tests on Threads, TikTok, Bluesky and Instagram.** Posts can now come from any MCP client, not only Claude. |

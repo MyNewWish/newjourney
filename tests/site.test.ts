@@ -266,7 +266,7 @@ describe('built site', () => {
     const [, earned] = page.match(/(\d+) earned · \d+ still locked/) ?? [];
     expect(Number(earned)).toBeGreaterThan(0);
     expect(page).toContain('Company founded');
-    expect(page).toContain('576 / 1,000');
+    expect(page).toContain('580 / 1,000');
     expect(page).toContain('Picked up automatically');
     expect(page).toContain('href="https://github.com/MyNewWish/hackerrank"');
     expect(page).not.toContain('iv-studio'); // a fork

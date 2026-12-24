@@ -1,5 +1,68 @@
 [
   {
+    "id": "2BhG_MYFUsc",
+    "channel": "UCGc3PFBRDfDtz7T5mWi8RxA",
+    "title": "Baa, Baa, Black Sheep | Crayon Family Sing-Along with Colors & Counting for Kids (Ages 2-6)",
+    "url": "https://www.youtube.com/watch?v=2BhG_MYFUsc",
+    "published": "2026-12-24T06:07:40+00:00"
+  },
+  {
+    "id": "tZ8mp3DrsKg",
+    "channel": "UC4Qgws6QnEx38m4jKxpWQBg",
+    "title": "The Elephant Song: Trunk and Ears and Feet and Tail | Animal Body Parts for Kids (Ages 2-6)",
+    "url": "https://www.youtube.com/watch?v=tZ8mp3DrsKg",
+    "published": "2026-12-24T02:37:58+00:00"
+  },
+  {
+    "id": "sxJ6aqCpzp0",
+    "channel": "UC4Qgws6QnEx38m4jKxpWQBg",
+    "title": "The Horse Song: Mane and Ears and Hooves and Tail | Animal Body Parts for Kids (Ages 2-6)",
+    "url": "https://www.youtube.com/watch?v=sxJ6aqCpzp0",
+    "published": "2026-12-23T15:00:03+00:00"
+  },
+  {
+    "id": "ajAEQWgLtAs",
+    "channel": "UCCud0I7c6AQeJiM5qVUMjUw",
+    "title": "How to Evaluate AI Agents: Evals for Production (AI Engineer Interview)",
+    "url": "https://www.youtube.com/watch?v=ajAEQWgLtAs",
+    "published": "2026-12-23T04:46:39+00:00"
+  },
+  {
+    "id": "FjT8zk7q_q4",
+    "channel": "UC4Qgws6QnEx38m4jKxpWQBg",
+    "title": "The Duck Song: Bill and Wings and Feet and Tail | Animal Body Parts for Kids (Ages 2-6)",
+    "url": "https://www.youtube.com/watch?v=FjT8zk7q_q4",
+    "published": "2026-12-23T02:26:30+00:00"
+  },
+  {
+    "id": "UpJih_na_vw",
+    "channel": "UC4Qgws6QnEx38m4jKxpWQBg",
+    "title": "The Pig Song: Snout and Ears and Trotters and Tail | Animal Body Parts for Kids (Ages 2-6)",
+    "url": "https://www.youtube.com/watch?v=UpJih_na_vw",
+    "published": "2026-12-23T00:05:37+00:00"
+  },
+  {
+    "id": "ZrInNBY7uKk",
+    "channel": "UC4Qgws6QnEx38m4jKxpWQBg",
+    "title": "The Cow Song: Horns and Ears and Hooves and Tail | Animal Body Parts for Kids (Ages 2-6)",
+    "url": "https://www.youtube.com/watch?v=ZrInNBY7uKk",
+    "published": "2026-12-23T00:03:53+00:00"
+  },
+  {
+    "id": "J_pJ1b0VWTo",
+    "channel": "UCGc3PFBRDfDtz7T5mWi8RxA",
+    "title": "Head, Shoulders, Knees and Toes | Sing-Along for Kids with Mom, Lily, Max & Bunny (Ages 2-6)",
+    "url": "https://www.youtube.com/watch?v=J_pJ1b0VWTo",
+    "published": "2026-12-22T06:05:13+00:00"
+  },
+  {
+    "id": "8Q529O_gtyc",
+    "channel": "UCCud0I7c6AQeJiM5qVUMjUw",
+    "title": "MCP Explained: Why It Matters for Production Agents (AI Engineer Interview)",
+    "url": "https://www.youtube.com/watch?v=8Q529O_gtyc",
+    "published": "2026-12-21T21:17:37+00:00"
+  },
+  {
     "id": "jsvRX6gdPBk",
     "channel": "UCCud0I7c6AQeJiM5qVUMjUw",
     "title": "Sleigh Drop: a 2-player Christmas game built with Claude in 113 minutes",

@@ -13,7 +13,7 @@ export const site: SiteSettings = {
   startingInventory: [
     { name: 'RTX 4080 GPU', note: 'Powers my video creation and YouTube channels' },
     { name: 'Doodle Family Sing-Along', note: 'Ink style · 194 subscribers' },
-    { name: "Kids' Bedtime Picture Book Stories", note: 'Crayon style · 576 subscribers' },
+    { name: "Kids' Bedtime Picture Book Stories", note: 'Crayon style · 580 subscribers' },
     { name: 'OpenMontage pipeline', note: 'Turns stories into videos' },
   ],
 };
