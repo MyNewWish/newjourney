@@ -103,6 +103,8 @@ Nothing new. The channel runs on what I already had before Day 0: my own compute
 
 As of December 13, the channel has 13 videos and 4 subscribers. Those numbers are small, and I am putting them here as they are. A new channel starts at zero, and most of the work at the start is just showing up and publishing. The numbers on this site are typed in by hand with an "as of" date, so when they change, the page will say when.
 
+Update, December 25 (Day 65): 6 subscribers. The newest videos cover MCP for production agents and how to evaluate AI agents.
+
 ## How it compares
 
 This is not my only channel. My two kids' channels, Doodle Family Sing-Along and Kids' Bedtime Picture Book Stories, were already running before the layoff, and later in December they turned into an experiment of their own. The interview channel is different. It is about my own field, aimed at people doing the same job search I am doing.
@@ -110,7 +112,7 @@ This is not my only channel. My two kids' channels, Doodle Family Sing-Along and
 ## If you are thinking about starting one
 
 Starting is cheap. The hard part is the long stretch where very few people are watching. Write down your numbers with dates from the beginning, so that you can see real progress later instead of guessing at it.`,
-    stats: [{ label: 'Videos', value: '13', asOf: '2026-12-13' }, { label: 'Subscribers', value: '4', asOf: '2026-12-13' }],
+    stats: [{ label: 'Videos', value: '13', asOf: '2026-12-13' }, { label: 'Subscribers', value: '6', asOf: '2026-12-25' }],
     lessons: [
       {
         text: 'A new channel starts at zero. Record your numbers with an "as of" date so you can see real progress.',
@@ -1616,12 +1618,12 @@ Three out of four steps: web, itch.io and the Android build. One to go.`,
     type: 'goal',
     opens: 'link',
     url: 'https://www.youtube.com/@KidsBedtimePictureBookStories',
-    summary: '580 / 1,000 as of Dec 24 · unlocks YouTube monetization',
-    body: `Kids' Bedtime Picture Book Stories needs 1,000 subscribers for YouTube monetization. As of December 24 it has 580.
+    summary: '580 / 1,000 as of Dec 25 · unlocks YouTube monetization',
+    body: `Kids' Bedtime Picture Book Stories needs 1,000 subscribers for YouTube monetization. As of December 25 it has 580.
 
 ## The goal
 
-YouTube monetization needs 1,000 subscribers. Kids' Bedtime Picture Book Stories, my crayon-style channel of bedtime picture-book stories for young kids, is at 580 as of December 24. That is a little over halfway.
+YouTube monetization needs 1,000 subscribers. Kids' Bedtime Picture Book Stories, my crayon-style channel of bedtime picture-book stories for young kids, is at 580 as of December 25. That is a little over halfway.
 
 ## Why this channel
 
@@ -1641,7 +1643,7 @@ The subscriber number is typed in by hand with an "as of" date, because the publ
 
 ## Progress
 
-580 out of 1,000, as of December 24.`,
+580 out of 1,000, as of December 25.`,
     goal: { progress: 580, target: 1000, unit: 'subscribers' },
     lessons: [
       {

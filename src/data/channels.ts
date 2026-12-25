@@ -7,7 +7,7 @@ export const channels: Channel[] = [
     url: 'https://www.youtube.com/@KidsBedtimePictureBookStories',
     started: '2025-02-23',
     subscribers: 580,
-    asOf: '2026-12-24',
+    asOf: '2026-12-25',
   },
   {
     id: 'UC4Qgws6QnEx38m4jKxpWQBg',
@@ -15,14 +15,14 @@ export const channels: Channel[] = [
     url: 'https://www.youtube.com/@DoodleFamilySingAlong',
     started: '2025-01-19',
     subscribers: 194,
-    asOf: '2026-12-13',
+    asOf: '2026-12-25',
   },
   {
     id: 'UCCud0I7c6AQeJiM5qVUMjUw',
     name: 'The AI Engineer Interview',
     url: 'https://www.youtube.com/@TheAIEngineerInterview',
     started: '2026-10-26',
-    subscribers: 4,
-    asOf: '2026-12-13',
+    subscribers: 6,
+    asOf: '2026-12-25',
   },
 ];
