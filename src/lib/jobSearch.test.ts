@@ -46,11 +46,11 @@ describe('summarize', () => {
 });
 
 describe('seed log (regression)', () => {
-  it('is valid and has the totals through Dec 21', () => {
+  it('is valid and has the totals through Dec 25', () => {
     expect(checkReports(seed)).toEqual([]);
     const s = summarize(seed);
-    expect(s.applications.stages.map((x) => x.count)).toEqual([43, 8, 1, 4, 0]);
-    expect([s.applications.rejections, s.applications.noRejection]).toEqual([31, 12]);
-    expect(s.inbound.stages.map((x) => x.count)).toEqual([5, 1, 0]);
+    expect(s.applications.stages.map((x) => x.count)).toEqual([48, 8, 1, 4, 0]);
+    expect([s.applications.rejections, s.applications.noRejection]).toEqual([31, 17]);
+    expect(s.inbound.stages.map((x) => x.count)).toEqual([9, 1, 0]);
   });
 });
