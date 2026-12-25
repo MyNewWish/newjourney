@@ -303,7 +303,7 @@ describe('built site', () => {
     it('shows every topic in the fixed order with its count, empty topics included', () => {
       const headings = [...page.slice(0, page.indexOf('YOUR IDEAS')).matchAll(/<h2[^>]*>(.*?)<\/h2>/gs)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
       expect(headings).toEqual([
-        'AI tools · 14 lessons',
+        'AI tools · 15 lessons',
         'Starting a business · 13 lessons',
         'Content creation · 2 lessons',
         'Job search · 3 lessons',
@@ -391,8 +391,8 @@ describe('level card and level page', () => {
     expect(first).not.toContain('← Level');
     expect(first).toContain('Level 2 →');
     const last = readBuiltHtml(`levels/${numbered.at(-1)!.slug}/`);
-    expect(last).not.toContain('Level 30 →');
-    expect(last).toContain('← Level 29');
+    expect(last).not.toContain('Level 31 →');
+    expect(last).toContain('← Level 30');
   });
 
   it('loads nothing from YouTube until play is pressed, and starts the boss video at 0:41', () => {

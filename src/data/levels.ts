@@ -103,6 +103,8 @@ Nothing new. The channel runs on what I already had before Day 0: my own compute
 
 As of December 13, the channel has 13 videos and 4 subscribers. Those numbers are small, and I am putting them here as they are. A new channel starts at zero, and most of the work at the start is just showing up and publishing. The numbers on this site are typed in by hand with an "as of" date, so when they change, the page will say when.
 
+Update, December 25 (Day 65): 6 subscribers. The newest videos cover MCP for production agents and how to evaluate AI agents.
+
 ## How it compares
 
 This is not my only channel. My two kids' channels, Doodle Family Sing-Along and Kids' Bedtime Picture Book Stories, were already running before the layoff, and later in December they turned into an experiment of their own. The interview channel is different. It is about my own field, aimed at people doing the same job search I am doing.
@@ -110,7 +112,7 @@ This is not my only channel. My two kids' channels, Doodle Family Sing-Along and
 ## If you are thinking about starting one
 
 Starting is cheap. The hard part is the long stretch where very few people are watching. Write down your numbers with dates from the beginning, so that you can see real progress later instead of guessing at it.`,
-    stats: [{ label: 'Videos', value: '13', asOf: '2026-12-13' }, { label: 'Subscribers', value: '4', asOf: '2026-12-13' }],
+    stats: [{ label: 'Videos', value: '13', asOf: '2026-12-13' }, { label: 'Subscribers', value: '6', asOf: '2026-12-25' }],
     lessons: [
       {
         text: 'A new channel starts at zero. Record your numbers with an "as of" date so you can see real progress.',
@@ -1465,7 +1467,103 @@ Before this, I used what I already owned. I bought the Mac only when the next th
     },
   },
 
+  {
+    slug: 'losing-my-own-thinking-to-ai',
+    date: '2026-12-25',
+    title: 'Caught myself letting AI do my thinking',
+    type: 'trap',
+    opens: 'card',
+    summary: 'Two projects stalled on steps I never checked. AI made them technically easy, so I skipped asking whether they fit reality.',
+    body: `I noticed something about how I work with AI tools: I'm losing some of my own thinking. It happens in small steps, so it's easy to miss. I need to be more careful.
+
+## What happened
+
+Two projects this month went the same way.
+
+- **Publishing an Android app.** When I started to publish Bear Bright on Google Play, I didn't take the time to learn the process first. Only later did I find out about the 12 testers who must stay opted in for 14 days, and that an organization account needs a D-U-N-S number.
+- **TikTok automated publishing.** When I wanted Fanout to publish to TikTok automatically, I registered an app under my company without checking what TikTok expects from the company and the app. TikTok rejected it twice. Its guidelines say apps for personal use, or still in testing, won't be approved, and that's what mine was.
+
+Both were technically doable, and an AI agent could build every part. But both had steps that come before any code, and those steps are about the real world: rules, reviews, companies and people.
+
+## Why it happens
+
+AI makes building so fast that "can I build it?" stops being the hard question. I skipped the questions that still need me. What does the process ask for? Does this fit my company and where it is now? What has to be true before I start?
+
+There are also too many things I want to do. Each one looks small when an agent can build it in an afternoon, so I start the next one before thinking the last one through.
+
+## What I'm changing
+
+Before I start something new, I'll read the process and the rules myself, and check them against where my company and my product really are. Then I'll let the agent build.
+
+I'm also narrowing what I do to one clear goal: develop an app that uses a native AI SDK, and publish it on both the App Store and Google Play. It's now at the top of the timeline.
+
+## What it cost
+
+Nothing in money. Time, and two rejections I could have seen coming.`,
+    lessons: [
+      {
+        text: 'AI makes building easy, so it\'s easy to stop thinking. Before you start, learn the process and its prerequisites yourself, and check that the plan fits your real company and product.',
+        topic: 'ai-tools',
+      },
+    ],
+    seo: {
+      title: 'Losing My Own Thinking to AI Tools',
+      description: 'Two projects stalled on steps I never checked. AI made them easy to build, so I skipped checking whether they fit reality.',
+      keyphrase: 'losing critical thinking to AI tools',
+    },
+  },
+
   // Goals: not numbered, shown at the top of the timeline.
+  {
+    slug: 'native-ai-app-on-both-stores',
+    date: '',
+    title: 'Publish a native AI app on the App Store and Google Play',
+    type: 'goal',
+    opens: 'card',
+    summary: 'One app with a native AI SDK, on both stores · not started',
+    body: `Develop an app that uses a native AI SDK, and publish it on both the App Store and Google Play.
+
+## Why this goal
+
+There are too many things I want to do, and I've started some of them before checking what they really need. This goal narrows my work to one thing that ties the rest together: a real app, built with AI on the device, that real people can download from both stores.
+
+## What it needs first
+
+This time I'll learn the steps before I build:
+
+- the App Store and Google Play review rules, and what each store needs from a company account;
+- the D-U-N-S number for MyNewWish LLC, already on its way;
+- Xcode, which needs a Mac, so I bought a Mac mini on Day 62;
+- a native AI SDK that runs on both platforms, chosen for what the app needs.
+
+## What "native AI SDK" means here
+
+The app should use AI through a native SDK on iOS and on Android, built into a real phone app rather than a web page in a wrapper. Which SDK, and what the app does with it, is the first thing to decide, and I'll decide it by reading the docs and the store rules, not by asking an agent to start building.
+
+## Why both stores
+
+Bear Bright taught me that Google Play has its own rules, like the 12 testers for 14 days on a personal account. The App Store has its own review too. Publishing the same app on both is the real test: two sets of rules, two reviews, one product. If I can do it once with care, I can do it again.
+
+## How I'll know it's done
+
+When anyone can search for the app on the App Store and on Google Play, install it, and use its AI feature on their phone. Then this goal becomes a level with a real date.
+
+## Progress
+
+Not started. Zero of two stores.`,
+    goal: { progress: 0, target: 2, unit: 'stores' },
+    lessons: [
+      {
+        text: 'When you want to do too many things, pick one goal that ties them together, and learn its steps before you build.',
+        topic: 'business',
+      },
+    ],
+    seo: {
+      title: 'Goal: Publish a Native AI App on the App Store and Google Play',
+      description: 'The next goal: one app built with a native AI SDK, published on both the App Store and Google Play.',
+      keyphrase: 'publish AI app on App Store and Google Play',
+    },
+  },
   {
     slug: 'publish-bear-bright-on-google-play',
     date: '',
@@ -1520,12 +1618,12 @@ Three out of four steps: web, itch.io and the Android build. One to go.`,
     type: 'goal',
     opens: 'link',
     url: 'https://www.youtube.com/@KidsBedtimePictureBookStories',
-    summary: '580 / 1,000 as of Dec 24 · unlocks YouTube monetization',
-    body: `Kids' Bedtime Picture Book Stories needs 1,000 subscribers for YouTube monetization. As of December 24 it has 580.
+    summary: '580 / 1,000 as of Dec 25 · unlocks YouTube monetization',
+    body: `Kids' Bedtime Picture Book Stories needs 1,000 subscribers for YouTube monetization. As of December 25 it has 580.
 
 ## The goal
 
-YouTube monetization needs 1,000 subscribers. Kids' Bedtime Picture Book Stories, my crayon-style channel of bedtime picture-book stories for young kids, is at 580 as of December 24. That is a little over halfway.
+YouTube monetization needs 1,000 subscribers. Kids' Bedtime Picture Book Stories, my crayon-style channel of bedtime picture-book stories for young kids, is at 580 as of December 25. That is a little over halfway.
 
 ## Why this channel
 
@@ -1545,7 +1643,7 @@ The subscriber number is typed in by hand with an "as of" date, because the publ
 
 ## Progress
 
-580 out of 1,000, as of December 24.`,
+580 out of 1,000, as of December 25.`,
     goal: { progress: 580, target: 1000, unit: 'subscribers' },
     lessons: [
       {
