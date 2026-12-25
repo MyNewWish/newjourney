@@ -20,11 +20,11 @@ export const profile: Profile = {
   work: [
     {
       name: 'MyNewWish LLC',
-      position: 'Founder',
+      position: 'Principal Software Engineer | Founder',
       keywords: ['TypeScript', 'Python', 'AI coding agents', 'MCP', 'Cloudflare Workers', 'Docker'],
       url: 'https://mynewwish.com',
       startDate: '2026-11',
-      summary: 'Self-employed. Building MCP tools, games and AI-made videos with AI coding agents, in public, on a workbench secured against AI supply-chain attacks.',
+      summary: 'Founded MyNewWish LLC as an independent engineering venture to prototype and ship products using AI coding agents.',
       highlights: [
         'Designed a secure AI workbench: agents run in restricted devcontainers and throwaway Claude cloud sessions, and reach the outside world only through small MCP servers that hold the logins, so no agent sees a password.',
         'Built and open-sourced five MCP servers: Fanout (TypeScript on Cloudflare Workers), a social media scheduler that posts to LinkedIn, Facebook and more; yt-mcp (Node and Docker), YouTube uploads with Google logins kept inside; wishbox-mcp (Cloudflare Workers), notes carried between AI sessions; and comfy-gateway and chorus-tts (Python), image, video, music and speech on my own GPU.',
