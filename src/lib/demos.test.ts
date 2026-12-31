@@ -136,6 +136,8 @@ describe('seed demos (regression)', () => {
   it('lists the public demos since Day 0, newest first', () => {
     const result = buildDemos({ startDate, levels: seedLevels, repos: seedRepos as Repo[], channels: seedChannels });
     expect(result.map((d) => [d.date, d.kind, d.url])).toEqual([
+      ['2026-12-31', 'repo', 'https://github.com/MyNewWish/apps'],
+      ['2026-12-30', 'repo', 'https://github.com/MyNewWish/ComfyUI-Workflow-Endpoints'],
       ['2026-12-21', 'game', 'https://lab.mynewwish.com/sleigh-drop/'],
       ['2026-12-19', 'repo', 'https://github.com/MyNewWish/wishbox-mcp'],
       ['2026-12-18', 'repo', 'https://github.com/MyNewWish/yt-mcp'],
@@ -147,7 +149,6 @@ describe('seed demos (regression)', () => {
       ['2026-12-13', 'repo', 'https://github.com/MyNewWish/newjourney'],
       ['2026-12-12', 'repo', 'https://github.com/MyNewWish/bear-bright'],
       ['2026-12-12', 'game', 'https://bearbright.mynewwish.com/'],
-      ['2026-12-10', 'repo', 'https://github.com/licanhuadev/OpenMontage'],
       ['2026-12-09', 'repo', 'https://github.com/MyNewWish/chorus-tts'],
       ['2026-12-08', 'repo', 'https://github.com/licanhuadev/profile'],
       ['2026-12-04', 'game', 'https://games.mynewwish.com'],

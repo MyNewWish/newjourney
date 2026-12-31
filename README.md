@@ -33,9 +33,12 @@ You don't have to choose between "find a job" and "build something". I did both,
 
 | Day | Date | Level |
 |---|---|---|
-| next | | 🎯 Publish a native AI app on the App Store and Google Play
-| next | | 🎯 Publish Bear Bright on Google Play (waiting for a D-U-N-S number) |
+| next | | 🎯 Publish a native AI app on the App Store and Google Play (SayReady, in internal testing) |
+| next | | 🎯 Publish Bear Bright on Google Play (waiting for a D-U-N-S number; the iOS version is in progress) |
 | next | | 🎯 1,000 subscribers on Kids' Bedtime Stories (580 now) |
+| 71 | Dec 31 | ✅ **SayReady is in internal testing, my first iOS app.** A native AI app for iPhone and Android, using each platform's own AI features: rehearse your English out loud, then see your pauses, pitch and stress next to a paired voice. Works offline. The idea came from my wife. The iPhone version waits for the D-U-N-S number. It will ship at [apps.mynewwish.com/sayready](https://apps.mynewwish.com/sayready/), on [MyNewWish apps](https://apps.mynewwish.com/). |
+| 70 | Dec 30 | ✅ **Published [ComfyUI-Workflow-Endpoints](https://github.com/MyNewWish/ComfyUI-Workflow-Endpoints).** A ComfyUI custom node that exposes official templates and your own workflows as a REST API and an MCP server, safely: only `.safetensors` from Hugging Face, only built-in nodes, an optional API key. |
+| 69 | Dec 29 | ✅ **[chorus-tts](https://github.com/MyNewWish/chorus-tts) got smaller and learned sound effects.** The Docker image went from 7.56 GB to 4.54 GB compressed, and Stable Audio models now turn a description into a sound. |
 | 65 | Dec 25 | 🪤 **Caught myself letting AI do my thinking.** Publishing on Google Play and TikTok's automated publishing were both technically doable, but I skipped learning their prerequisites. Now one goal: a native AI app on both stores. |
 | 63 | Dec 23 | 🪤 **TikTok rejected Fanout again.** The reviewer wanted the app's name in the title and body of the Terms of Service and Privacy Policy. I won't resubmit yet: TikTok doesn't approve apps for personal use or still in testing, and I was only testing. |
 | 62 | Dec 22 | 🪤 **TikTok rejected Fanout's automated publishing.** The reviewer wanted a Terms of Service link visible on the homepage, without signing in. Until it's approved, posts can only be "Only me". I added [Terms of Service](https://newjourney.mynewwish.com/terms/) the same day. |
@@ -91,6 +94,11 @@ Things I already had before Day 0 and didn't count: an RTX 4080 GPU, two kids' Y
 
 ### Lessons, written down so you don't have to pay for them
 
+- 🎛️ **With AI, restyling the UI is easy; changing the user interaction is not.** Polish the interaction with your user before you build screens.
+- 🧪 **In an AI project, prototype the risky part before you break down the work.** SayReady's grammar-mistake check looked easy and evaluated very badly.
+- 🗣️ **Build for someone you can watch use it.** SayReady started as my wife's request, and she's the tester who tells me the truth.
+- 🔒 **Decide what you'll refuse to run first.** Letting other programs call AI models on your machine is safe only with strict rules: `.safetensors` from Hugging Face, built-in nodes, checksums.
+- 📦 **Don't bake every AI model into a Docker image.** Ship the program and let people install the models they use.
 - 🧠 **Don't let AI do your thinking.** Before you build, learn the process and its prerequisites yourself, and check the plan fits your real company and product.
 - 🧪 **Don't ask TikTok to review an app you only test with.** Apps for personal use or still in testing won't be approved. When you do submit, name the app in the title and body of its Terms of Service and Privacy Policy.
 - 📜 **Put a Terms of Service link on your homepage before you ask TikTok for automated publishing.** Without approval, API posts can only be "Only me".

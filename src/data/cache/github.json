@@ -9,6 +9,14 @@
   },
   {
     "owner": "MyNewWish",
+    "name": "apps",
+    "url": "https://github.com/MyNewWish/apps",
+    "createdAt": "2026-12-31T02:21:17Z",
+    "fork": false,
+    "private": false
+  },
+  {
+    "owner": "MyNewWish",
     "name": "bear-bright",
     "url": "https://github.com/MyNewWish/bear-bright",
     "createdAt": "2026-12-12T21:09:32Z",
@@ -36,6 +44,14 @@
     "name": "comfy-gateway",
     "url": "https://github.com/MyNewWish/comfy-gateway",
     "createdAt": "2026-12-04T23:42:24Z",
+    "fork": false,
+    "private": false
+  },
+  {
+    "owner": "MyNewWish",
+    "name": "ComfyUI-Workflow-Endpoints",
+    "url": "https://github.com/MyNewWish/ComfyUI-Workflow-Endpoints",
+    "createdAt": "2026-12-29T23:26:49Z",
     "fork": false,
     "private": false
   },
@@ -101,14 +117,6 @@
     "url": "https://github.com/MyNewWish/yt-mcp",
     "createdAt": "2026-12-18T22:19:54Z",
     "fork": false,
-    "private": false
-  },
-  {
-    "owner": "licanhuadev",
-    "name": "billionaire-race",
-    "url": "https://github.com/licanhuadev/billionaire-race",
-    "createdAt": "2026-12-16T00:36:07Z",
-    "fork": true,
     "private": false
   },
   {
@@ -213,14 +221,6 @@
     "url": "https://github.com/licanhuadev/newsnow",
     "createdAt": "2025-11-25T22:44:02Z",
     "fork": true,
-    "private": false
-  },
-  {
-    "owner": "licanhuadev",
-    "name": "OpenMontage",
-    "url": "https://github.com/licanhuadev/OpenMontage",
-    "createdAt": "2026-12-10T02:16:27Z",
-    "fork": false,
     "private": false
   },
   {
