@@ -2,6 +2,7 @@ import { channels } from './channels';
 import type { Achievement } from './types';
 import bearBrightShot from '../assets/achievements/bearbright.jpg';
 import newJourneyShot from '../assets/achievements/newjourney.jpg';
+import sayReadyShot from '../assets/achievements/sayready.jpg';
 
 // Hand-entered achievements. Add `date` when one is earned.
 export const achievements: Achievement[] = [
@@ -52,6 +53,14 @@ export const achievements: Achievement[] = [
     note: 'wishbox-mcp: notes between AI sessions',
     date: '2026-12-19',
     url: 'https://github.com/MyNewWish/wishbox-mcp',
+  },
+  {
+    mark: 'iOS',
+    title: 'First iOS app',
+    note: 'SayReady: native AI on iOS and Android, in internal testing',
+    date: '2026-12-31',
+    url: 'https://newjourney.mynewwish.com/levels/sayready-in-internal-testing/',
+    image: sayReadyShot,
   },
   {
     mark: '1K',

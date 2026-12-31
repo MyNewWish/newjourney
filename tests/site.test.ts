@@ -90,9 +90,9 @@ describe('built site', () => {
   });
 
   it('shows the current World open and past Worlds collapsed, with their level text still in the HTML', () => {
+    expect(home).toContain('World · Dec 28–31');
     expect(home).toContain('World · Dec 21–27');
-    expect(home).toContain('World · Dec 14–20');
-    expect(home.match(/class="world-toggle[^>]*aria-expanded="false"/g)).toHaveLength(5);
+    expect(home.match(/class="world-toggle[^>]*aria-expanded="false"/g)).toHaveLength(6);
     expect(home).toContain('Laid off from Microsoft');
   });
 
@@ -100,7 +100,7 @@ describe('built site', () => {
     expect(home).toContain('Publish Bear Bright on Google Play');
     expect(home).toMatch(/In progress · Day \d+/);
     expect(home).toMatch(
-      /Waiting for a D-U-N-S number to publish <a href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.mynewwish\.bearbright"[^>]*>Bear Bright on Google Play<\/a>\. Setting up a Mac mini/,
+      /Waiting for a D-U-N-S number to publish <a href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.mynewwish\.bearbright"[^>]*>Bear Bright on Google Play<\/a>\. Building the iOS version of Bear Bright. Testing SayReady/,
     );
     expect(home).toContain('Starting inventory');
   });
@@ -303,8 +303,8 @@ describe('built site', () => {
     it('shows every topic in the fixed order with its count, empty topics included', () => {
       const headings = [...page.slice(0, page.indexOf('YOUR IDEAS')).matchAll(/<h2[^>]*>(.*?)<\/h2>/gs)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
       expect(headings).toEqual([
-        'AI tools · 15 lessons',
-        'Starting a business · 13 lessons',
+        'AI tools · 19 lessons',
+        'Starting a business · 14 lessons',
         'Content creation · 2 lessons',
         'Job search · 3 lessons',
         'Money · 4 lessons',
@@ -391,8 +391,8 @@ describe('level card and level page', () => {
     expect(first).not.toContain('← Level');
     expect(first).toContain('Level 2 →');
     const last = readBuiltHtml(`levels/${numbered.at(-1)!.slug}/`);
-    expect(last).not.toContain('Level 31 →');
-    expect(last).toContain('← Level 30');
+    expect(last).not.toContain('Level 34 →');
+    expect(last).toContain('← Level 33');
   });
 
   it('loads nothing from YouTube until play is pressed, and starts the boss video at 0:41', () => {

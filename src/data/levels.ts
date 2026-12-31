@@ -1513,6 +1513,187 @@ Nothing in money. Time, and two rejections I could have seen coming.`,
     },
   },
 
+  {
+    slug: 'chorus-tts-smaller-image-and-sound-effects',
+    date: '2026-12-29',
+    title: 'chorus-tts: a smaller image, and sound effects',
+    type: 'cleared',
+    opens: 'card',
+    url: 'https://github.com/MyNewWish/chorus-tts',
+    summary: 'The Docker image went from 7.56 GB to 4.54 GB compressed, and chorus-tts now makes sound effects too.',
+    body: `On Day 69 I came back to chorus-tts, the text-to-speech server I released on Day 49. Two changes: the Docker image is much smaller, and it can now make sound effects, not only voices.
+
+## A smaller image
+
+The image was 7.56 GB compressed. Now it is 4.54 GB, about 40% smaller. Most of the weight came from engines and models baked into the image, whether you used them or not.
+
+So I changed how engines are managed. The image ships lean, and the engine page at /ui now has four simple controls for each engine: Install, Test, Uninstall, and Enable or Disable. Install sets up the engine and downloads its model, with a live log. If a download is interrupted, the button becomes Repair, and a failed download is never shown as installed. Cancel stops a running install or test. Every local engine can now be installed this way, so you only pull down what you really use.
+
+The next day I also removed an unused 4.9 GB download, and engine cards now show just the model size, so you can see what an install will cost on your disk before you click.
+
+## Sound effects
+
+Bedtime stories need more than a voice: a door creaking, rain, footsteps. chorus-tts now turns a text description into a stereo sound with two Stability AI models: Stable Audio 3 Small-SFX, for effects up to 120 seconds, and Stable Audio Open 1.0, for effects and short music loops up to 47 seconds.
+
+They work the same way as the voices: through the HTTP API, one at a time or as a batch that comes back as a zip, and as MCP tools called generate_sound_effect and batch_generate_sound_effects. The two tools appear once a sound model is installed. Stability AI only lets signed-in Hugging Face users download these models, so the install dialog walks you through it.
+
+## Sharing one GPU
+
+With voices and sounds on the same RTX 4080, two jobs could fight over its memory. Now every job goes through one GPU queue, so they take turns instead of crashing each other.
+
+## What it cost
+
+Nothing new. The same RTX 4080 I owned before Day 0, and the Claude subscription I already pay for. This adds $0 to the Spent total.
+
+## If you ship a Docker image with AI models
+
+Don't bake every model into the image. Ship the program, and let people install the models they need. The image gets smaller, updates get faster, and nobody downloads gigabytes they'll never use.`,
+    links: [{ label: 'chorus-tts on GitHub', href: 'https://github.com/MyNewWish/chorus-tts' }],
+    lessons: [
+      {
+        text: 'Don\'t bake every AI model into a Docker image. Ship the program and let people install the models they use: chorus-tts went from 7.56 GB to 4.54 GB.',
+        topic: 'ai-tools',
+      },
+    ],
+    seo: {
+      title: 'chorus-tts: A 40% Smaller Docker Image and AI Sound Effects',
+      description: 'Shrinking a self-hosted TTS Docker image from 7.56 GB to 4.54 GB, and adding sound effects with Stable Audio.',
+      keyphrase: 'self-hosted AI sound effects',
+    },
+  },
+
+  {
+    slug: 'comfyui-workflow-endpoints',
+    date: '2026-12-30',
+    title: 'ComfyUI-Workflow-Endpoints: workflows as an API and MCP, safely',
+    type: 'cleared',
+    opens: 'link',
+    url: 'https://github.com/MyNewWish/ComfyUI-Workflow-Endpoints',
+    summary: 'A ComfyUI custom node that turns official templates and your own workflows into a REST API and an MCP server, with safe model downloads.',
+    body: `On Day 70 I published ComfyUI-Workflow-Endpoints, an open-source ComfyUI custom node. It gives people an easy, safe way to export a ComfyUI workflow as an API endpoint and an MCP tool. It is in early development.
+
+## Why another ComfyUI project
+
+On Day 44 I released comfy-gateway, which puts ComfyUI workflows behind an OpenAI-compatible API and MCP. It works, but it runs beside ComfyUI, and you have to bring your own workflows and models. Most ComfyUI users start from the official templates, and the hard part is not calling them. It's getting the right models, knowing whether they fit your GPU, and not downloading something unsafe.
+
+So this one runs inside ComfyUI itself, and it starts from the official templates.
+
+## What it does
+
+Click Endpoints in ComfyUI's top bar, and you get one page to:
+
+- browse the official templates, and see whether each one fits your GPU: Fits, Slow, Blocked, or Works here once it has run on your computer;
+- download a template's models straight into ComfyUI's model folders;
+- expose a template, or your own API-format workflow, as a REST endpoint and an HTTP MCP tool;
+- test it on the page, and update it when a ComfyUI update changes the template.
+
+It also writes an OpenAPI spec for the endpoints you have, and instructions that Claude, Codex and similar tools can follow to write the API calls.
+
+## Why "safe"
+
+Exporting a workflow means letting other programs run things on your machine, so I kept the rules strict:
+
+- Models come only from Hugging Face, and only as .safetensors files, which can't run code when they load. Files download to a temporary name and move into place only after their size, header and, when Hugging Face provides one, SHA-256 checks pass.
+- Only templates that use ComfyUI's built-in nodes can be exposed. A node from a custom node package counts as missing, and the template is blocked.
+- An optional API key protects the API, MCP and the page. Only a salted hash of it is stored.
+- An uploaded file's type comes from its content, never from the name the caller gives.
+- It adds no Python dependencies.
+
+## What it cost
+
+Nothing new. The RTX 4080 I already owned, and the Claude subscription I already pay for. $0 added to Spent.
+
+## If you build tools on top of ComfyUI
+
+Start where your users start. For most of them that's the official templates, not a hand-built workflow. And decide what you'll refuse to run before you decide what you'll run.`,
+    links: [
+      { label: 'ComfyUI-Workflow-Endpoints on GitHub', href: 'https://github.com/MyNewWish/ComfyUI-Workflow-Endpoints' },
+    ],
+    lessons: [
+      {
+        text: 'When you let other programs run AI models on your machine, decide first what you\'ll refuse: only .safetensors from Hugging Face, only built-in nodes, checksums before anything is used.',
+        topic: 'ai-tools',
+      },
+    ],
+    seo: {
+      title: 'ComfyUI-Workflow-Endpoints: ComfyUI Workflows as a REST API and MCP Server',
+      description: 'An open-source ComfyUI custom node that exposes official templates and your own workflows as a REST API and MCP tools, with safe downloads.',
+      keyphrase: 'ComfyUI workflow as MCP server',
+    },
+  },
+
+  {
+    slug: 'sayready-in-internal-testing',
+    date: '2026-12-31',
+    title: 'SayReady, my native AI app, is in internal testing',
+    type: 'cleared',
+    opens: 'card',
+    summary: 'Rehearse your English out loud, then see how close you were to a paired voice. It started as my wife\'s request.',
+    body: `On Day 71, the last day of 2026, SayReady went into internal testing. It is the first app toward my goal of a native AI app on both the App Store and Google Play.
+
+## Where the idea came from
+
+The requirement came from my wife. She wanted a way to practice speaking English out loud before it counts, and to get honest feedback on how she did, not just a score. I listened to what she needed, wrote it down, and made it into an app.
+
+This is the opposite of the trap I wrote about on Day 65. That time I let AI decide what to build, and I skipped the real-world steps. This time the idea came from a real person with a real need, sitting at the same table.
+
+## What it does
+
+SayReady's tagline is "Rehearse your words. Walk in ready." It's for the moments when your English counts: a presentation, an interview, a phone call.
+
+You pick your own text, typed, pasted or photographed from a page, or a ready scene from the Library, such as travel, shopping or a job interview. You listen to a sentence, say it yourself, and see how close you were. The evaluation is paired: your pauses, your pitch line and the words you stressed sit next to the voice you practice with. You get tips instead of a score, and you can keep your recordings to hear how you improve.
+
+Practice works without the internet. There is no account, no ads and no tracking. It's for iPhone and Android, with the app in English and Simplified Chinese.
+
+## Why "native AI"
+
+The goal I set on Day 65 was an app that uses AI through a native SDK, built into a real phone app rather than a web page in a wrapper. SayReady is that app. It uses the AI features built into iOS and Android themselves, so the listening and the evaluation run on the phone, and the voice you practice with comes from your phone. That's why practice works offline.
+
+It's also my first iOS app. Every game I shipped before ran in a browser or on Android. I had never built for iPhone, so this one counts as an achievement, not just a level. Building it native also means I have to go through each store's real rules and reviews, not avoid them.
+
+## What I learned building it
+
+**Changing the look is easy. Changing how it works is not.** With AI help, I rewrote the whole UI in a different style more than once, and each time it was quick. Changing the user interaction was a different story: what you tap, when the app listens, what it shows after you speak. Every change there touched the logic underneath. Next time I'll polish the user interaction first, on paper and with my wife, before any screen gets built.
+
+**In an AI project, find the risk before you plan the work.** I broke the app into tasks too early. One feature I wanted was to catch grammar mistakes in what you say. In practice, the evaluation was very bad, and the tasks built around it were wasted. Now I ask first: which part might the AI not be able to do well? Then I build a quick prototype to check just that part, and only break down the work once it holds up.
+
+## Where it stands
+
+Internal testing means a small group of testers can install it, and the public can't yet. That's on purpose. This time I'm learning the store steps before I need them: testers, review rules, and what each store wants from a company account.
+
+The goal still counts zero of two stores. Internal testing is not published. It moves when anyone can find SayReady in a store and install it. The iPhone version is still waiting for the D-U-N-S number for MyNewWish LLC, the same one Bear Bright is waiting for on Google Play.
+
+When it ships, its page will be at apps.mynewwish.com/sayready, on the new apps site where each MyNewWish phone app gets its own page, privacy policy and support page.
+
+## What it cost
+
+Nothing new yet. It's built with the Claude subscription I already pay for. Store fees go in the ledger on the day they're charged, like everything else.
+
+## If you're looking for your first app idea
+
+Look at the people around you. A need you can watch someone have every day is easier to get right than one you imagined, and you get a tester who will tell you the truth.`,
+    links: [{ label: 'MyNewWish apps', href: 'https://apps.mynewwish.com/' }],
+    lessons: [
+      {
+        text: 'Build for someone you can watch use it. SayReady started as my wife\'s request, and she is the tester who will tell me the truth.',
+        topic: 'business',
+      },
+      {
+        text: 'With AI, restyling a whole UI is easy, but changing the user interaction is not. Polish the interaction with your user before you build screens.',
+        topic: 'ai-tools',
+      },
+      {
+        text: 'In an AI project, don\'t break the work into tasks too early. Ask which part the AI might do badly, and prototype that first. SayReady\'s grammar-mistake check looked easy and evaluated very badly.',
+        topic: 'ai-tools',
+      },
+    ],
+    seo: {
+      title: 'SayReady: A Native AI App to Improve English Speaking',
+      description: 'SayReady, a native AI app for iPhone and Android that compares your spoken English with a paired voice, is in internal testing.',
+      keyphrase: 'AI app to improve English speaking',
+    },
+  },
+
   // Goals: not numbered, shown at the top of the timeline.
   {
     slug: 'native-ai-app-on-both-stores',
@@ -1520,7 +1701,7 @@ Nothing in money. Time, and two rejections I could have seen coming.`,
     title: 'Publish a native AI app on the App Store and Google Play',
     type: 'goal',
     opens: 'card',
-    summary: 'One app with a native AI SDK, on both stores · not started',
+    summary: 'One app with a native AI SDK, on both stores · SayReady in internal testing',
     body: `Develop an app that uses a native AI SDK, and publish it on both the App Store and Google Play.
 
 ## Why this goal
@@ -1550,7 +1731,7 @@ When anyone can search for the app on the App Store and on Google Play, install 
 
 ## Progress
 
-Not started. Zero of two stores.`,
+Started. The app is SayReady, which helps you rehearse your English out loud and compares your voice with a paired one, on the phone. It went into internal testing on Day 71. Still zero of two stores: it counts when the public can install it. The iPhone version waits for the D-U-N-S number.`,
     goal: { progress: 0, target: 2, unit: 'stores' },
     lessons: [
       {
@@ -1570,7 +1751,7 @@ Not started. Zero of two stores.`,
     title: 'Publish Bear Bright on Google Play',
     type: 'goal',
     opens: 'card',
-    summary: 'Closed test stopped · waiting for a D-U-N-S number',
+    summary: 'Closed test stopped · waiting for a D-U-N-S number · iOS version in progress',
     body: `The Android build is ready. Next: the Google Play listing and review. Three of the four steps to put Bear Bright everywhere are done.
 
 ## Where it stands
@@ -1587,6 +1768,8 @@ So the account is in place, and the build is ready.
 
 On Day 55, December 15, Bear Bright went into closed testing on Google Play. Because the Play Console is a personal account, Google needs 12 testers who stay opted in for 14 days before I can apply for production. At the same time, I'm converting the account to an organization account, which skips that rule but needs a D-U-N-S number. I expect that to take about half a month. On Day 56 I started finding testers through TheClosedTest, a free exchange where Android developers test each other's apps. On Day 59 I stopped the closed test: the app showed 10 testers, but Google counted only 4. Now I'm waiting for the D-U-N-S number, and I'm in no hurry. When the goal is cleared, it will become a level with a real date.
 
+Meanwhile, an iOS version of Bear Bright is in progress, so the game can reach iPhone and iPad too. That's what I bought the Mac mini for on Day 62.
+
 ## Why it matters
 
 The web and itch.io are great for people at a computer. A lot of people play games on their phones, and Google Play is where many Android users look. Getting Bear Bright there puts it in front of people who would never find it otherwise.
@@ -1597,7 +1780,7 @@ Goals sit at the top of the timeline, above the In progress strip, because they 
 
 ## Progress
 
-Three out of four steps: web, itch.io and the Android build. One to go.`,
+Three out of four steps: web, itch.io and the Android build. One to go. The iOS version is in progress alongside.`,
     goal: { progress: 3, target: 4, unit: 'steps' },
     lessons: [
       {
