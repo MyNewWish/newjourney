@@ -86,6 +86,7 @@ describe('seed ledger regression', () => {
 
   it('has the World totals', () => {
     expect(journey.worlds.map((w) => [w.label, money.worlds[w.id]?.amount])).toEqual([
+      ['January 2027', undefined],
       ['Dec 28–31', undefined],
       ['Dec 21–27', undefined],
       ['Dec 14–20', undefined],

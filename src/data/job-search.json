@@ -75,6 +75,32 @@
           "nextSteps": 0
         }
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "note": "Two HR people reached out to me on LinkedIn with a first message, separate from my résumé. I didn't apply anywhere this week.",
+      "entries": [
+        {
+          "channel": "applications",
+          "from": "2026-12-26",
+          "to": "2027-01-02",
+          "applied": 0,
+          "hrScreens": 0,
+          "assessments": 0,
+          "devInterviews": 0,
+          "ctoInterviews": 0,
+          "offers": 0,
+          "rejections": 0
+        },
+        {
+          "channel": "inbound",
+          "from": "2026-12-26",
+          "to": "2027-01-02",
+          "messages": 2,
+          "hrScreens": 0,
+          "nextSteps": 0
+        }
+      ]
     }
   ]
 }
