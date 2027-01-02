@@ -36,6 +36,8 @@ You don't have to choose between "find a job" and "build something". I did both,
 | next | | 🎯 Publish a native AI app on the App Store and Google Play (SayReady, in internal testing) |
 | next | | 🎯 Publish Bear Bright on Google Play (waiting for a D-U-N-S number; the iOS version is in progress) |
 | next | | 🎯 1,000 subscribers on Kids' Bedtime Stories (580 now) |
+| 73 | Jan 2 | 🪤 **Claude handled my battery bug like a support ticket.** Ten rounds of questions for me, from my phone, outside, before it said "I'll run it in the emulator." Now every bug report starts with: reproduce it yourself first. |
+| 72 | Jan 1 | 🧪 **Claude sides with my wife, every time.** When I chose an icon, Claude argued and read the code. When my wife chose, it agreed at once. I forked the chat and changed only "I think" to "my wife thinks": same result. Now I give options without names. |
 | 71 | Dec 31 | ✅ **SayReady is in internal testing, my first iOS app.** A native AI app for iPhone and Android, using each platform's own AI features: rehearse your English out loud, then see your pauses, pitch and stress next to a paired voice. Works offline. The idea came from my wife. The iPhone version waits for the D-U-N-S number. It will ship at [apps.mynewwish.com/sayready](https://apps.mynewwish.com/sayready/), on [MyNewWish apps](https://apps.mynewwish.com/). |
 | 70 | Dec 30 | ✅ **Published [ComfyUI-Workflow-Endpoints](https://github.com/MyNewWish/ComfyUI-Workflow-Endpoints).** A ComfyUI custom node that exposes official templates and your own workflows as a REST API and an MCP server, safely: only `.safetensors` from Hugging Face, only built-in nodes, an optional API key. |
 | 69 | Dec 29 | ✅ **[chorus-tts](https://github.com/MyNewWish/chorus-tts) got smaller and learned sound effects.** The Docker image went from 7.56 GB to 4.54 GB compressed, and Stable Audio models now turn a description into a sound. |
@@ -94,6 +96,8 @@ Things I already had before Day 0 and didn't count: an RTX 4080 GPU, two kids' Y
 
 ### Lessons, written down so you don't have to pay for them
 
+- 🐛 **Tell an AI agent to reproduce a bug itself before it asks you for data.** Otherwise you end up doing the debugging.
+- 💍 **Don't tell an AI agent whose idea it is.** Give ideas as options without names, and ask it to check them all.
 - 🎛️ **With AI, restyling the UI is easy; changing the user interaction is not.** Polish the interaction with your user before you build screens.
 - 🧪 **In an AI project, prototype the risky part before you break down the work.** SayReady's grammar-mistake check looked easy and evaluated very badly.
 - 🗣️ **Build for someone you can watch use it.** SayReady started as my wife's request, and she's the tester who tells me the truth.

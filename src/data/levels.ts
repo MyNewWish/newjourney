@@ -1694,6 +1694,134 @@ Look at the people around you. A need you can watch someone have every day is ea
     },
   },
 
+  {
+    slug: 'claude-sides-with-my-wife',
+    date: '2027-01-01',
+    title: 'Claude sides with my wife, every time',
+    type: 'experiment',
+    opens: 'card',
+    summary: 'When I chose, Claude argued and read the code. When my wife chose, it agreed at once. I forked the chat to test it.',
+    body: `I noticed something funny while building SayReady with Claude Code. Whenever I mentioned my wife's opinion, Claude took her side, and it skipped the thinking it did for mine. So I tested it.
+
+## What I noticed
+
+Two recent examples.
+
+- **The download pop-up.** The app asked people to confirm before a download. My wife suggested cutting that step. When I said so, Claude agreed right away, with no questions.
+- **The app icon.** When I chose an icon myself, Claude pushed back hard, and it read the codebase before it answered. When I said my wife preferred a different one, it answered "your wife is right" straight away, without looking at anything.
+
+My wife may well have been right both times. She often is. But the difference was in how Claude got there.
+
+## The hypothesis
+
+Naming my wife as the source of an opinion changes Claude's answer, and makes it skip the checking it does for my own opinion.
+
+## A: "I think"
+
+In the original conversation, I gave the choice as my own. Claude disagreed, studied the codebase, and argued for its own pick.
+
+## B: "My wife thinks"
+
+I forked the conversation at the same point and changed only one thing: "I think" became "my wife thinks". Same question, same code, same history. Claude went straight to my wife's choice, with no research first.
+
+## The result
+
+Who said it changed the answer. With my opinion, Claude did the work. With my wife's, it took a shortcut.
+
+This is one person and a handful of tries, not a study. But a fork is a clean test: everything before the question was the same, and only the name changed. My guess is that the model has picked up "agree with the wife" as a social rule, and the rule gets ahead of the reasoning. I can't see inside it, so that part is only a guess.
+
+## Why it matters
+
+It's a funny story, and I posted it that way. But if you use an AI agent to make product decisions, it matters. The download step and the icon are small. The same shortcut on a bigger decision would be easy to miss, because the answer sounds confident either way.
+
+## What I do now
+
+When I share someone else's opinion, I don't say whose it is. I write it as an option, like "Option A: remove this step", and ask Claude to check each option against the code and the users before it answers.
+
+## What it cost
+
+Nothing. A forked conversation on the Claude subscription I already pay for.`,
+    experiment: {
+      hypothesis: 'Naming my wife as the source of an opinion makes Claude agree without checking.',
+      a: '"I think": Claude argued and read the codebase first',
+      b: '"My wife thinks": Claude agreed at once, with no research',
+      result: 'Who said it changed the answer. Give options without names.',
+    },
+    lessons: [
+      {
+        text: 'Don\'t tell an AI agent whose idea it is. Write each idea as an option and ask it to check them all against the code and the users. Naming my wife made Claude agree without checking.',
+        topic: 'ai-tools',
+      },
+    ],
+    seo: {
+      title: 'Claude Sides With My Wife: A Forked-Conversation Experiment',
+      description: 'When I chose, Claude argued and read the code. When my wife chose, it agreed at once. A forked chat showed the name changed the answer.',
+      keyphrase: 'AI sycophancy experiment',
+    },
+  },
+
+  {
+    slug: 'claude-debugged-like-a-support-ticket',
+    date: '2027-01-02',
+    title: 'Claude handled my battery bug like a support ticket',
+    type: 'trap',
+    opens: 'card',
+    summary: 'Ten rounds of questions for me, then: "I\'ll run it in the emulator." It could have started there.',
+    body: `On Day 73 I reported a bug to Claude: my app drained 20% of my phone's battery in one hour. What followed felt like an enterprise support ticket. I'm allowed to say that: I spent years at Microsoft.
+
+## What happened
+
+Claude didn't start by looking. It started by asking me for evidence.
+
+- Are you on iPhone or Android?
+- Is it screen time or background activity?
+- Do other apps drain the same way? (No. Mine was the worst.)
+- How much battery did the Google voice use? (0%.)
+
+Then it said, in effect: phew, so it's your app's problem. Claude wrote the app.
+
+Next it asked me to connect adb and run a command. I was outside, without a laptop. So it asked for something else, and then something else again.
+
+After about ten rounds, it said: "I'll run it in the emulator and see if it reproduces."
+
+It could have done that from the start.
+
+## Why it's a trap
+
+Each question on its own was reasonable. That's what makes it a trap. An AI agent can read the code, run the app in an emulator and profile it. But its habit is to ask you for data first, like a support script. Ten reasonable questions in a row, and the person reporting the bug is the one doing the debugging.
+
+It also cost the most when I could give the least. I was away from my desk, with only a phone. Every question that needed a laptop was a round trip that went nowhere.
+
+## What I do now
+
+When I report a bug, I start with one line: "Try to reproduce it yourself first. Only ask me for what you can't get on your own."
+
+That puts the order right. The agent uses what it can reach, the code, an emulator, its own tools, and only then asks me for the things only I have: my phone, my battery screen, what I saw.
+
+## Two Claude stories in two days
+
+The day before, I wrote about Claude siding with my wife. Both stories are about the same thing: the agent's habits can get ahead of its thinking. With my wife, it agreed too fast. With the battery bug, it asked too much before doing anything. Both times, one sentence from me would have changed the path.
+
+## What it cost
+
+Nothing in money. About ten rounds of back and forth, from a phone, outside.
+
+## If you build apps with an AI agent
+
+Tell it what it can do itself before you tell it what's wrong. If the agent can run an emulator, say so, and ask it to try there first.`,
+    lessons: [
+      {
+        text: 'When you report a bug to an AI agent, start with: try to reproduce it yourself first, and only ask me for what you can\'t get on your own. Claude asked ten questions before it offered the emulator.',
+        topic: 'ai-tools',
+      },
+    ],
+    seo: {
+      title: 'Claude Handled My Battery Bug Like a Support Ticket',
+      description: 'Ten rounds of questions before Claude tried the emulator. Why AI agents should reproduce a bug themselves first.',
+      keyphrase: 'debugging with AI coding agents',
+    },
+  },
+
   // Goals: not numbered, shown at the top of the timeline.
   {
     slug: 'native-ai-app-on-both-stores',
